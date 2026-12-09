@@ -151,6 +151,7 @@
     <string name="offline_mode">Modo offline</string>
     <string name="offline_home_empty">Ainda não há músicas baixadas ou locais</string>
     <string name="offline_home_go_library">Ir para a Biblioteca</string>
+    <string name="offline_recently_played">Reproduzidos recentemente</string>
     <string name="offline_mode_subtitle">Não carregar conteúdo on-line em Início e Pesquisa. As músicas baixadas e locais continuam sendo reproduzidas.</string>
     <string name="spatial_audio">Áudio espacial</string>
     <string name="spatial_audio_subtitle">Amplia as faixas estéreo para uma experiência mais imersiva</string>

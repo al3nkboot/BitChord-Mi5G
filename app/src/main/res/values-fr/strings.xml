@@ -150,6 +150,7 @@
     <string name="offline_mode">Mode hors connexion</string>
     <string name="offline_home_empty">Aucune chanson téléchargée ou locale pour l’instant</string>
     <string name="offline_home_go_library">Aller à la bibliothèque</string>
+    <string name="offline_recently_played">Écoutés récemment</string>
     <string name="offline_mode_subtitle">Ne pas charger de contenu en ligne dans Accueil et Recherche. Les titres téléchargés et locaux continuent d\'être lus.</string>
     <string name="spatial_audio">Audio spatial</string>
     <string name="spatial_audio_subtitle">Élargit les pistes stéréo pour une expérience plus immersive</string>

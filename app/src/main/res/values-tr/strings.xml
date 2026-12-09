@@ -158,6 +158,7 @@
     <string name="offline_mode">Çevrimdışı mod</string>
     <string name="offline_home_empty">Henüz indirilen veya yerel şarkı yok</string>
     <string name="offline_home_go_library">Kitaplığa git</string>
+    <string name="offline_recently_played">Son çalınanlar</string>
     <string name="offline_mode_subtitle">Ana Sayfa ve Arama\'da çevrimiçi içerik yükleme. İndirilen ve yerel şarkılar yine de çalar.</string>
     <string name="convert_to_audio">Sese dönüştür</string>
     <string name="convert_to_video">Videoya dönüştür</string>

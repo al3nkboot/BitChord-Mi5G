@@ -152,6 +152,7 @@
     <string name="offline_mode">โหมดออฟไลน์</string>
     <string name="offline_home_empty">ยังไม่มีเพลงที่ดาวน์โหลดหรือเพลงในเครื่อง</string>
     <string name="offline_home_go_library">ไปที่คลังเพลง</string>
+    <string name="offline_recently_played">เล่นล่าสุด</string>
     <string name="offline_mode_subtitle">ไม่โหลดเนื้อหาออนไลน์ในหน้าแรกและการค้นหา เพลงที่ดาวน์โหลดไว้และเพลงในเครื่องยังเล่นได้ตามปกติ</string>
     <string name="convert_to_audio">แปลงเป็นเสียง</string>
     <string name="convert_to_video">แปลงเป็นวิดีโอ</string>

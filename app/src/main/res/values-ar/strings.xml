@@ -35,6 +35,7 @@
     <string name="downloads">التنزيلات</string>
     <string name="offline_home_empty">لا توجد أغانٍ مُنزَّلة أو محلية بعد</string>
     <string name="offline_home_go_library">الانتقال إلى المكتبة</string>
+    <string name="offline_recently_played">المُشغَّلة مؤخرًا</string>
     <string name="downloaded_songs">الأغاني المُنزَّلة</string>
     <string name="local_music">الموسيقى المحلية</string>
     <string name="search_source_addons">الإضافات</string>

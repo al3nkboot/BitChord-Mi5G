@@ -30,6 +30,7 @@
     <string name="downloads">Downloads</string>
     <string name="offline_home_empty">No downloaded or local songs yet</string>
     <string name="offline_home_go_library">Go to Library</string>
+    <string name="offline_recently_played">Recently played</string>
     <string name="downloaded_songs">Downloaded songs</string>
     <string name="local_music">Local Music</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>

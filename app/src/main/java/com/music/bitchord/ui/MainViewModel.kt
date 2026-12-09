@@ -20,6 +20,7 @@ import com.music.bitchord.data.AppleArtistPhotos
 import com.music.bitchord.data.model.ArtistRef
 import com.music.bitchord.data.model.TopPick
 import com.music.bitchord.data.stats.ListeningStats
+import com.music.bitchord.data.stats.LocalPlayHistory
 import com.music.bitchord.data.stats.ReplayPeriod
 import android.util.Log
 import java.io.File
@@ -1909,13 +1910,32 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         browseId = null,
                     )
                 }
-                _home.value = UiState.Success(
-                    if (items.isEmpty()) {
-                        emptyList()
-                    } else {
-                        listOf(HomeShelf(title = text(R.string.downloads), items = items, layout = ShelfLayout.LIST))
-                    },
-                )
+                val downloadsById = songs.associateBy { it.videoId }
+                val recentItems = LocalPlayHistory.ids()
+                    .asSequence()
+                    .mapNotNull { downloadsById[it] }
+                    .take(20)
+                    .map { song ->
+                        ShelfItem(
+                            title = song.title,
+                            subtitle = song.artist,
+                            thumbnailUrl = song.thumbnailUrl,
+                            videoId = song.videoId,
+                            browseId = null,
+                        )
+                    }
+                    .toList()
+                val recentShelf = recentItems.takeIf { it.isNotEmpty() }?.let {
+                    HomeShelf(
+                        title = text(R.string.offline_recently_played),
+                        items = it,
+                        layout = ShelfLayout.LIST,
+                    )
+                }
+                val downloadShelf = items.takeIf { it.isNotEmpty() }?.let {
+                    HomeShelf(title = text(R.string.downloads), items = it, layout = ShelfLayout.LIST)
+                }
+                _home.value = UiState.Success(listOfNotNull(recentShelf, downloadShelf))
             }
             return
         }

@@ -80,7 +80,10 @@ object ListeningRecorder {
             PLAY_FLOOR_MS
         }
         val counts = !playCounted && playedThisTrack >= threshold
-        if (counts) playCounted = true
+        if (counts) {
+            playCounted = true
+            LocalPlayHistory.record(song.videoId)
+        }
 
         ListeningStats.record(enriched(song), step, counts)
 

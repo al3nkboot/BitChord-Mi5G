@@ -159,6 +159,7 @@
     <string name="offline_mode">Автономный режим</string>
     <string name="offline_home_empty">Пока нет загруженных или локальных песен</string>
     <string name="offline_home_go_library">Перейти в библиотеку</string>
+    <string name="offline_recently_played">Недавно прослушано</string>
     <string name="offline_mode_subtitle">Не загружать онлайн-контент на экранах «Главная» и «Поиск». Скачанные и локальные песни по-прежнему воспроизводятся.</string>
     <string name="spatial_audio">Пространственный звук</string>
     <string name="spatial_audio_subtitle">Расширяет стереодорожки для более глубокого погружения</string>

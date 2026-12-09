@@ -144,6 +144,7 @@
     <string name="offline_mode">Mode offline</string>
     <string name="offline_home_empty">Belum ada lagu unduhan atau lokal</string>
     <string name="offline_home_go_library">Buka Perpustakaan</string>
+    <string name="offline_recently_played">Baru diputar</string>
     <string name="offline_mode_subtitle">Jangan muat konten online di Beranda dan Penelusuran. Lagu yang diunduh dan lagu lokal tetap dapat diputar.</string>
     <string name="spatial_audio">Audio spasial</string>
     <string name="spatial_audio_subtitle">Melebarkan trek stereo untuk pengalaman yang lebih imersif</string>
