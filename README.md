@@ -1,156 +1,77 @@
-<div align="center">
+<div dir="rtl">
 
-<br/>
-<br/>
+# النسخة الخفيفة من بيت كورد
 
-<img src="Logo.png" alt="BitChord app icon" width="200" />
+نسخة خفيفة ومعدّلة من المشغّل الموسيقي مفتوح المصدر الأصلي، صُنعت لمن يريد تطبيقًا سلسًا يركّز على الموسيقى المنزّلة والمحلية، لا على المحتوى عبر الإنترنت.
 
-# BitChord
+الاسم الكامل للتطبيق:
+BitChord Mi5G
 
-### Aesthetic YouTube Music Client
+## ما هي النسخة الخفيفة؟
 
-<br/>
+- تركيز على تنزيل الأغاني وتشغيلها بدون إنترنت، وتظهر الأغاني المنزّلة أولًا في المكتبة.
+- ثلاث صفحات فقط: الرئيسية والمكتبة والبحث.
+- وضع «بدون إنترنت» في الإعدادات: يوقف تحميل محتوى الرئيسية والبحث من الإنترنت، وتبقى الأغاني المنزّلة والمحلية تعمل كالمعتاد.
+- نسخة احتياطية على جوجل درايف لإعداداتك وسجل استماعك.
+- حزمة تطبيق مستقلة واسم مستقل، فتتعايش مع التطبيق الأصلي على نفس الجهاز بدون تعارض.
 
-[![Latest release](https://img.shields.io/github/v/release/kushagrasinghx/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/releases)
-[![License](https://img.shields.io/github/license/kushagrasinghx/BitChord?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/kushagrasinghx/BitChord/total?style=for-the-badge&labelColor=0d1117)](https://github.com/kushagrasinghx/BitChord/releases)
-[![Listening now](https://api.bitchord.kushagrasingh.in/api/stats/live/badge.svg)](https://api.bitchord.kushagrasingh.in/api/stats/live)
+## ما الذي حُذف؟
 
-<br/>
+- صفحة الاستكشاف.
+- صفحة الراديو.
+- الربط مع سبوتيفاي.
+- ظهور النشاط على ديسكورد.
+- تسجيل الاستماع في لاست إف إم وليستن برينز.
+- الاستماع المشترك.
+- ساعة أندرويد الذكية.
+- فحص التحديثات من المشروع الأصلي.
 
-[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Support**](#support) · [**Disclaimer**](#disclaimer)
+أُبقي على ميزة الملخص السنوي لما استمعت إليه.
 
-<br/>
+## النسخة الاحتياطية على جوجل درايف
 
-<a href="https://fmhy.net/mobile#youtube-music" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/cozy.svg" alt="Featured on FMHY" height="55"/></a>
-<a href="https://trendshift.io/repositories/177639?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177639" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177639" alt="kushagrasinghx%2FBitChord | Trendshift" width="250" height="55"/></a>
+تحفظ النسخة الاحتياطية الإعدادات وسجل الاستماع فقط، في مجلد مخفي لا يراه غير التطبيق. لا تُحفظ فيها الأغاني المنزّلة نفسها، ويمكنك إعادة تنزيلها.
 
-</div>
+## التنزيل
 
-> [!IMPORTANT]
-> BitChord is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
+حمّل ملف التثبيت من صفحة الإصدارات:
+https://github.com/al3nkboot/BitChord-Mi5G/releases
 
----
+لتثبيت الملف يلزمك السماح بتثبيت التطبيقات من مصادر غير معروفة. اختر ملف المعالج ذي الستين وأربعة بت لمعظم الهواتف الحديثة، أو الملف الشامل إن لم تكن متأكدًا.
 
-<div align="center">
+## الشكر والترخيص
 
-<img src="Banner.png" alt="BitChord banner" width="100%" />
+هذا المشروع مبني على مشروع بيت كورد الأصلي لصاحبه كوشاغرا سينغ وفريق المساهمين فيه، وكل الفضل في الأصل لهم:
+https://github.com/kushagrasinghx/BitChord
 
-<h1><a id="features"></a>Features</h1>
+المشروع مرخّص برخصة جنو العامة الإصدار الثالث، ونص الرخصة محفوظ كما هو في ملف الرخصة. هذه نسخة معدّلة من الأصل، والتعديلات موثّقة في سجل الإيداعات في هذا المستودع، والشيفرة المصدرية متاحة لكل من يحصل على التطبيق.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
+التطبيق غير تابع ليوتيوب ولا لجوجل ولا مدعوم منهما.
 
-#### Playback
-- **Search, browse and play** anything available on YouTube Music.
-- **Hi-Res lossless audio** — FLAC/ALAC from a configured module source, with YouTube Music as fallback.
-- **Gapless playback with true crossfade**, adjustable 0–12s.
-- **Automix [Beta]** — DJ-style transitions with beat-matching and tempo-stretching.
-- **Offline downloads** — save tracks with embedded metadata.
-- **Local music library** integration.
-- **Background playback** via a proper foreground media session.
-- **Apple-like lyrics animation** — credit to [binimum](https://github.com/binimum/am-lyrics).
+## الدعم
 
-#### Connectivity & Accounts
-- **Sign in with your Google account** for personalized content.
-- **Spotify integration** — connect your account to play your playlists and Liked Songs.
-- **Discord Rich Presence** — in-app login, live track/artist/album and progress.
-- **Scrobbling** to Last.fm and ListenBrainz.
-- **Pluggable sources** — add, edit, test and health-check module sources.
-
-    </td>
-    <td width="50%" valign="top">
-
-#### Experience
-- **Animated album canvas** — motion artwork on the now-playing screen.
-- **Word-synced lyrics** — word/syllable-level highlighting from multiple sources.
-- **Lyrics providers** — credit to [lrc.red](https://lrc.red), [BiniLyrics](https://github.com/binimum), [BetterLyrics](https://github.com/better-lyrics/better-lyrics), [LyricsPlus](https://github.com/ibratabian17/YouLyPlus), [SimpMusic](https://github.com/maxrave-dev/SimpMusic), [Unison](https://unison.boidu.dev), [Megalobiz](https://www.megalobiz.com), [KuGou](https://www.kugou.com), [LRCLIB](https://lrclib.net) and [Genius](https://genius.com).
-- **Dynamic, artwork-driven theming** — Material palette extracted from album art.
-- **Frosted-glass UI** — Telegram-style translucent bars via Haze, Material 3 theming.
-
-#### Controls & Tweaks
-- **Per-network audio quality** — separate quality ceilings for Wi-Fi and mobile data.
-- **Playback speed control** (0.5×–2.0×) and **skip silence**.
-- **Sleep timer** — fixed presets or "stop after this track".
-- **System equalizer** integration.
-- **Bit-perfect USB exclusive output** — sends lossless tracks to a USB DAC unchanged, at each track's own rate and bit depth. Thanks to [Mornye](https://github.com/mornyeapp/Mornye) for the reference.
-- **Stats for nerds** — codec, bit depth, sample rate, and more on the now-playing screen.
-
-    </td>
-  </tr>
-</table>
+إن أعجبك التطبيق ويسّر لك الاستماع، فيمكنك دعم صاحب هذه النسخة @midroid5G عبر باي بال:
+https://paypal.me/Midroid5G
 
 </div>
 
 ---
 
-<div align="center">
+# BitChord Mi5G Lite
 
-<h1><a id="download"></a>Download</h1>
+A lightweight, modified fork of the open-source [BitChord](https://github.com/kushagrasinghx/BitChord) music player, focused on downloading music and playing it offline rather than on online content.
 
-<a href="https://github.com/kushagrasinghx/BitChord/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="55"/></a>
+**What Lite is**
+- Home, Library and Search only; downloads come first in the Library.
+- An **Offline mode** switch in Settings (Content preferences) that stops Home and Search from loading online content. Downloaded and local songs keep playing.
+- Google Drive backup of your settings and listening history (not the downloaded audio itself).
+- Its own package (`com.music.bitchord.mi5g`) and name, so it installs next to the original app.
 
-Grab the latest signed APK from the [Releases](https://github.com/kushagrasinghx/BitChord/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
+**What was removed**
+Explore, Radio, Spotify, Discord Rich Presence, Last.fm / ListenBrainz scrobbling, Listen Together, Wear OS and the upstream update check. Replay is kept.
 
+**Download:** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones.
 
-</div>
+**License and credit:** all credit goes to the upstream [BitChord](https://github.com/kushagrasinghx/BitChord) authors and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), unchanged from upstream; it is a modified version, and the changes are recorded in the git history. Not affiliated with YouTube or Google.
 
----
-
-<div align="center">
-
-<h1><a id="contributing"></a>Contributing</h1>
-
-We welcome contributions to BitChord! Please review our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a Pull Request.
-
-[**Contributing Guide**](CONTRIBUTING.md) · [**Code of Conduct**](CODE_OF_CONDUCT.md) · [**Maintainers**](MAINTAINERS.md) · [**Additional Docs**](ADDITIONAL.md)
-
-### Thanks to all contributors ❤
-
-<a href="https://github.com/kushagrasinghx/BitChord/graphs/contributors">
-  <img src="https://raw.githubusercontent.com/kushagrasinghx/BitChord/contributors/contributors.svg" />
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="support"></a>Support</h1>
-
-BitChord is free and always will be — if it's earned a spot in your rotation, you can chip in here:
-
-<a href="https://ko-fi.com/kushagrasinghx" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/kofi-singular-alt/cozy.svg" alt="Support me on Ko-fi" height="55"/></a>
-<a href="https://paypal.me/kuxhagrasingh" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/donate/paypal-plural/cozy.svg" alt="Support us on PayPal" height="55"/></a>
-
-<br/>
-<img src="upi_support.jpg" alt="UPI Support" width="250" />
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="disclaimer"></a>Disclaimer & Legal Notice</h1>
-
-BitChord is an independent, community-driven third-party audio player and client. It is **not** associated with Google LLC, YouTube Music, Deezer, Telegram, or any of their parent companies.
-
-* **No Media Hosting:** BitChord does not host, upload, or store copyrighted music files. It operates strictly as an interface to scan local device storage or stream media directly from public, public-facing, or user-authenticated APIs.
-* **Fair Use & API Usage:** This software is created solely for personal research, educational, and fair-use purposes. The user is entirely responsible for ensuring their usage aligns with their local copyright laws and YouTube Terms of Service.
-* **No Ad-Blocking Guarantee:** While BitChord focuses on providing a clean listening environment, it does not guarantee permanent bypasses or modifications to commercial third-party platform conditions.
-* **Copyleft:** BitChord is free software under the GPLv3. The license does not let anyone forbid others from selling or redistributing copies, but any distribution must come with the Corresponding Source under the same license.
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="license"></a>License</h1>
-
-This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for details.
-
-</div>
+**Support:** [PayPal](https://paypal.me/Midroid5G) — @midroid5G
