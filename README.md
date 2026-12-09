@@ -11,7 +11,11 @@ BitChord Mi5G
 
 - تركيز على تنزيل الأغاني وتشغيلها بدون إنترنت، وتظهر الأغاني المنزّلة أولًا في المكتبة.
 - ثلاث صفحات فقط: الرئيسية والمكتبة والبحث.
-- وضع «بدون إنترنت» في الإعدادات: يوقف تحميل محتوى الرئيسية والبحث من الإنترنت، وتبقى الأغاني المنزّلة والمحلية تعمل كالمعتاد.
+- وضع «بدون إنترنت» في الإعدادات: يوقف تحميل محتوى الرئيسية والبحث من الإنترنت، وتعرض المكتبة وصفحات القوائم والفنانين والألبومات الأغاني المنزّلة فقط، ولا يجلب التشغيل التلقائي أغاني من الإنترنت.
+- قسم «المُشغَّلة مؤخرًا» في الرئيسية عند العمل بدون إنترنت، من سجل تشغيل محلي على جهازك فقط.
+- واجهة باللغة العربية.
+- وضع الأداء الخفيف: مفتاح واحد يوقف التمويه والزجاج والحركة ومزج ألوان الغلاف والأغلفة المتحركة.
+- حد أقصى لذاكرة الأغاني المؤقتة يبدأ من خمسمئة واثني عشر ميغابايت، ويُحذف الأقدم تلقائيًا دون المساس بالأغاني المنزّلة.
 - نسخة احتياطية على جوجل درايف لإعداداتك وسجل استماعك.
 - حزمة تطبيق مستقلة واسم مستقل، فتتعايش مع التطبيق الأصلي على نفس الجهاز بدون تعارض.
 
@@ -63,7 +67,11 @@ A lightweight, modified fork of the open-source [BitChord](https://github.com/ku
 
 **What Lite is**
 - Home, Library and Search only; downloads come first in the Library.
-- An **Offline mode** switch in Settings (Content preferences) that stops Home and Search from loading online content. Downloaded and local songs keep playing.
+- An **Offline mode** switch in Settings (Content preferences) that stops Home and Search from loading online content. Library, playlist, artist and album pages show only downloaded songs, and autoplay fetches nothing online.
+- A **Recently played** shelf on the offline Home, from a local play history kept on your phone only.
+- Arabic interface.
+- **Light performance mode**: one switch that turns off blur, glass, motion, artwork colour blending and animated artwork.
+- A song cache cap (512 MB by default) with automatic eviction of the oldest songs; downloads are never touched.
 - Google Drive backup of your settings and listening history (not the downloaded audio itself).
 - Its own package (`com.music.bitchord.mi5g`) and name, so it installs next to the original app.
 
