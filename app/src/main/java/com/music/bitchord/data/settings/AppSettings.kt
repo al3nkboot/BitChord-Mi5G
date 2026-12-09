@@ -8,9 +8,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.media3.common.Player
-import com.music.bitchord.BuildConfig
 import com.music.bitchord.auth.AuthStore
-import com.music.bitchord.data.scrobbling.ScrobbleRetry
 import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.sources.SourceKind
@@ -777,27 +775,6 @@ object AppSettings {
     /** How many playlists [pinnedPlaylists] can hold at once. */
     const val MAX_PINNED_PLAYLISTS = 5
 
-    // ── Scrobbling ──────────────────────────────────────────────────────
-
-    /** One release gate shared by the settings UI and the playback service. */
-    val scrobblingAvailable = true
-
-    val lastfmEnabled = MutableStateFlow(false)
-    val lastfmUsername = MutableStateFlow("")
-    val lastfmSessionKey = MutableStateFlow("")
-    val lastfmApiKey = MutableStateFlow("")
-    val lastfmSecret = MutableStateFlow("")
-    val lastfmEndpoint = MutableStateFlow("")
-    val lastfmScrobbleEnabled = MutableStateFlow(false)
-    val lastfmNowPlaying = MutableStateFlow(false)
-    val lastfmPrimaryArtistOnly = MutableStateFlow(false)
-    val scrobbleMinDuration = MutableStateFlow(30)
-    val scrobbleDelayPercent = MutableStateFlow(0.5f)
-    val scrobbleDelaySeconds = MutableStateFlow(180)
-    val listenBrainzEnabled = MutableStateFlow(false)
-    val listenBrainzToken = MutableStateFlow("")
-    val listenBrainzPrimaryArtistOnly = MutableStateFlow(false)
-
     /** Published by PlaybackService so the UI can open the system equalizer. */
     val audioSessionId = MutableStateFlow(0)
 
@@ -954,9 +931,9 @@ object AppSettings {
 
     /**
      * Credentials ([SECRETS]) live in [authStore]'s encrypted file, not this
-     * one: this file is in Android's Auto Backup, so a scrobbler session key
-     * kept here was copied to the cloud in plain text and came back on any
-     * phone restored from it.
+     * one: this file is in Android's Auto Backup, so a session key kept here was
+     * copied to the cloud in plain text and came back on any phone restored
+     * from it.
      *
      * Older versions kept them here, so they are moved once — and also after an
      * Auto Backup restore from such a version, which writes them back. A value
@@ -973,10 +950,6 @@ object AppSettings {
         }
         prefs.edit().apply { stale.forEach { remove(it) } }.apply()
     }
-
-    private fun secret(key: String): String = authStore.settingSecret(key).orEmpty()
-
-    private fun putSecret(key: String, value: String) = authStore.setSettingSecret(key, value)
 
     private fun readAll() {
         migrateSingleQuality()
@@ -1106,21 +1079,6 @@ object AppSettings {
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
         audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         showCacheFolder.value = prefs.getBoolean(KEY_SHOW_CACHE_FOLDER, false)
-        lastfmEnabled.value = prefs.getBoolean(KEY_LASTFM_ENABLED, false)
-        lastfmUsername.value = prefs.getString(KEY_LASTFM_USERNAME, "").orEmpty()
-        lastfmSessionKey.value = secret(KEY_LASTFM_SESSION_KEY)
-        lastfmApiKey.value = secret(KEY_LASTFM_API_KEY).ifBlank { BuildConfig.LASTFM_API_KEY }
-        lastfmSecret.value = secret(KEY_LASTFM_SECRET).ifBlank { BuildConfig.LASTFM_SECRET }
-        lastfmEndpoint.value = prefs.getString(KEY_LASTFM_ENDPOINT, "").orEmpty()
-        lastfmScrobbleEnabled.value = prefs.getBoolean(KEY_LASTFM_SCROBBLE_ENABLED, false)
-        lastfmNowPlaying.value = prefs.getBoolean(KEY_LASTFM_NOW_PLAYING, false) && lastfmScrobbleEnabled.value
-        lastfmPrimaryArtistOnly.value = prefs.getBoolean(KEY_LASTFM_PRIMARY_ARTIST_ONLY, false)
-        scrobbleMinDuration.value = prefs.getInt(KEY_SCROBBLE_MIN_DURATION, 30)
-        scrobbleDelayPercent.value = prefs.getFloat(KEY_SCROBBLE_DELAY_PERCENT, 0.5f)
-        scrobbleDelaySeconds.value = prefs.getInt(KEY_SCROBBLE_DELAY_SECONDS, 180)
-        listenBrainzEnabled.value = prefs.getBoolean(KEY_LISTENBRAINZ_ENABLED, false)
-        listenBrainzToken.value = secret(KEY_LISTENBRAINZ_TOKEN)
-        listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
         replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
@@ -1789,55 +1747,6 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_SHOW_CACHE_FOLDER, value).apply()
     }
 
-    fun setLastfmEnabled(value: Boolean) {
-        lastfmEnabled.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_ENABLED, value).apply()
-    }
-
-    fun setLastfmUsername(value: String) {
-        lastfmUsername.value = value
-        prefs.edit().putString(KEY_LASTFM_USERNAME, value).apply()
-    }
-
-    fun setLastfmSessionKey(value: String) {
-        lastfmSessionKey.value = value
-        putSecret(KEY_LASTFM_SESSION_KEY, value)
-        // Disconnecting is a sign-out: the listens waiting to be delivered
-        // belong to the account that just left and must not be sent under the
-        // next one, nor left on disk for it to find.
-        if (value.isBlank()) ScrobbleRetry.clearLastFm()
-    }
-
-    fun setLastfmApiKey(value: String) {
-        lastfmApiKey.value = value
-        putSecret(KEY_LASTFM_API_KEY, value)
-    }
-
-    fun setLastfmSecret(value: String) {
-        lastfmSecret.value = value
-        putSecret(KEY_LASTFM_SECRET, value)
-    }
-
-    fun setLastfmEndpoint(value: String) {
-        lastfmEndpoint.value = value
-        prefs.edit().putString(KEY_LASTFM_ENDPOINT, value).apply()
-    }
-
-    fun setLastfmScrobbleEnabled(value: Boolean) {
-        lastfmScrobbleEnabled.value = value
-        if (!value) lastfmNowPlaying.value = false
-        prefs.edit()
-            .putBoolean(KEY_LASTFM_SCROBBLE_ENABLED, value)
-            .putBoolean(KEY_LASTFM_NOW_PLAYING, if (value) lastfmNowPlaying.value else false)
-            .apply()
-    }
-
-    fun setLastfmNowPlaying(value: Boolean) {
-        if (!lastfmScrobbleEnabled.value && value) return
-        lastfmNowPlaying.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_NOW_PLAYING, value).apply()
-    }
-
     fun setOutputPcmMode(value: OutputPcmMode) {
         outputPcmMode.value = value
         prefs.edit().putString(KEY_OUTPUT_PCM_MODE, value.name).apply()
@@ -1886,42 +1795,6 @@ object AppSettings {
     fun setDownloadLikedSongs(value: Boolean) {
         downloadLikedSongs.value = value
         prefs.edit().putBoolean(KEY_DOWNLOAD_LIKED_SONGS, value).apply()
-    }
-
-    fun setLastfmPrimaryArtistOnly(value: Boolean) {
-        lastfmPrimaryArtistOnly.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_PRIMARY_ARTIST_ONLY, value).apply()
-    }
-
-    fun setScrobbleMinDuration(value: Int) {
-        scrobbleMinDuration.value = value
-        prefs.edit().putInt(KEY_SCROBBLE_MIN_DURATION, value).apply()
-    }
-
-    fun setScrobbleDelayPercent(value: Float) {
-        scrobbleDelayPercent.value = value
-        prefs.edit().putFloat(KEY_SCROBBLE_DELAY_PERCENT, value).apply()
-    }
-
-    fun setScrobbleDelaySeconds(value: Int) {
-        scrobbleDelaySeconds.value = value
-        prefs.edit().putInt(KEY_SCROBBLE_DELAY_SECONDS, value).apply()
-    }
-
-    fun setListenBrainzEnabled(value: Boolean) {
-        listenBrainzEnabled.value = value
-        prefs.edit().putBoolean(KEY_LISTENBRAINZ_ENABLED, value).apply()
-    }
-
-    fun setListenBrainzToken(value: String) {
-        listenBrainzToken.value = value
-        putSecret(KEY_LISTENBRAINZ_TOKEN, value)
-        if (value.isBlank()) ScrobbleRetry.clearListenBrainz()
-    }
-
-    fun setListenBrainzPrimaryArtistOnly(value: Boolean) {
-        listenBrainzPrimaryArtistOnly.value = value
-        prefs.edit().putBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, value).apply()
     }
 
     fun setReplayGenres(value: Boolean) {
@@ -2118,9 +1991,9 @@ object AppSettings {
      * it is added instead of the day somebody remembers to list it here. What is
      * *left out* is therefore the part worth stating explicitly, and it is
      * [SECRETS]: an export is a file the user is about to put in Drive or a
-     * chat, and a scrobbler session key or an API secret in it is a credential
-     * that has left the device in plain text. Signing back in after a restore is
-     * a minute; a leaked session key is not recoverable at all.
+     * chat, and a credential in it is one that has left the device in plain
+     * text. Signing back in after a restore is a minute; a leaked session key
+     * is not recoverable at all.
      *
      * The YouTube cookie is not here either: it lives in the encrypted store —
      * see [AuthStore] — so it cannot be exported by accident.
@@ -2164,12 +2037,7 @@ object AppSettings {
      * Preferences an export must not carry — credentials, not configuration.
      * See [exportPrefs].
      */
-    private val SECRETS = setOf(
-        KEY_LASTFM_SESSION_KEY,
-        KEY_LASTFM_API_KEY,
-        KEY_LASTFM_SECRET,
-        KEY_LISTENBRAINZ_TOKEN,
-    )
+    private val SECRETS = emptySet<String>()
 
     /**
      * Preferences that describe *this device* rather than this configuration,
@@ -2316,23 +2184,6 @@ object AppSettings {
     private const val KEY_SMB_BASE_PATH = "smb_base_path"
     private const val KEY_SMB_USERNAME = "smb_username"
     private const val KEY_PINNED_PLAYLISTS = "pinned_playlists"
-
-    private const val KEY_LASTFM_ENABLED = "lastfm_enabled"
-    private const val KEY_LASTFM_USERNAME = "lastfm_username"
-    private const val KEY_LASTFM_SESSION_KEY = "lastfm_session_key"
-    private const val KEY_LASTFM_API_KEY = "lastfm_api_key"
-    private const val KEY_LASTFM_SECRET = "lastfm_secret"
-    private const val KEY_LASTFM_ENDPOINT = "lastfm_endpoint"
-    private const val KEY_LASTFM_SCROBBLE_ENABLED = "lastfm_scrobble_enabled"
-    private const val KEY_LASTFM_NOW_PLAYING = "lastfm_now_playing"
-    private const val KEY_LASTFM_PRIMARY_ARTIST_ONLY = "lastfm_primary_artist_only"
-    private const val KEY_SCROBBLE_MIN_DURATION = "scrobble_min_duration"
-    private const val KEY_SCROBBLE_DELAY_PERCENT = "scrobble_delay_percent"
-    private const val KEY_SCROBBLE_DELAY_SECONDS = "scrobble_delay_seconds"
-    private const val KEY_LISTENBRAINZ_ENABLED = "listenbrainz_enabled"
-    private const val KEY_LISTENBRAINZ_TOKEN = "listenbrainz_token"
-    private const val KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY = "listenbrainz_primary_artist_only"
-
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
 }
 

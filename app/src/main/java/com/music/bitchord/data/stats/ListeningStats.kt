@@ -131,7 +131,7 @@ object ListeningStats {
      * minutes are what actually came out of the speaker and are added on every
      * sample; a *play* is a whole listen and is counted once, by whoever is
      * watching the track rather than here — see [ListeningRecorder], which holds
-     * the same threshold the scrobbler uses.
+     * the same play threshold.
      */
     fun record(song: Song, playedMs: Long, countsAsPlay: Boolean) {
         if (!ready) return

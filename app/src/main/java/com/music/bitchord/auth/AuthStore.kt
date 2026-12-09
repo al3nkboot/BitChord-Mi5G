@@ -8,7 +8,7 @@ import android.content.SharedPreferences
  *
  * The YouTube Music session cookie lives here. It is not a password: it is
  * typed into accounts.google.com inside a WebView. But it grants full access
- * to the account, so it doesn't go in the plain prefs the scrobbler tokens use.
+ * to the account, so it doesn't go in the plain prefs other credentials use.
  *
  * A restored file whose keyset this device can't unwrap is recreated, and a
  * Keystore that can't be used at all degrades to plain prefs rather than
@@ -110,11 +110,11 @@ class AuthStore(context: Context) {
         get() = activeSession?.cookie?.let { hasApiSid(it) } == true
 
     /**
-     * A credential that belongs to a setting: a scrobbler session key, a
-     * lyrics API key. Kept here, beside the other
-     * credentials, rather than in the settings file — that file goes into
-     * Android's Auto Backup, and this one never does. Prefixed so a settings
-     * key can never collide with one of this store's own.
+     * A credential that belongs to a setting: a lyrics API key, a server
+     * password. Kept here, beside the other credentials, rather than in the
+     * settings file — that file goes into Android's Auto Backup, and this one
+     * never does. Prefixed so a settings key can never collide with one of
+     * this store's own.
      */
     fun settingSecret(key: String): String? = prefs.getString(SETTING_PREFIX + key, null)
 

@@ -45,7 +45,7 @@ class AppNavigatorTest {
     @Test
     fun backUnwindsAPlaylistOpenedFromARouteUnderSettings() {
         navigator.push(AppRoute.Settings)
-        navigator.push(AppRoute.AccountScrobbling)
+        navigator.push(AppRoute.Account)
         navigator.push(AppRoute.Sources)
         releases += "sources:playlist"
         releases += "artist"
@@ -57,7 +57,7 @@ class AppNavigatorTest {
         assertTrue(navigator.pop())
         assertEquals(AppRoute.Sources, navigator.visibleRoute())
         assertTrue(navigator.pop())
-        assertEquals(AppRoute.AccountScrobbling, navigator.visibleRoute())
+        assertEquals(AppRoute.Account, navigator.visibleRoute())
         assertTrue(navigator.pop())
         assertEquals(AppRoute.Settings, navigator.visibleRoute())
         assertTrue(navigator.pop())

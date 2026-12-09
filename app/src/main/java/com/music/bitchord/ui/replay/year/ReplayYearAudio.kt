@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
  * ## Why not the app's own player
  *
  * The clips must leave no trace. Through the main player they would land in the
- * queue and the history, count towards next year's Replay, scrobble, start
+ * queue and the history, count towards next year's Replay, start
  * Automix analysing them and put each one in the notification. So the clips are
  * read straight off the same cache the lyrics share video cuts its audio from
  * ([AudioCache.opusShareSource]) into two players of their own that nothing else

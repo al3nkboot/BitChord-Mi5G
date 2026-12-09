@@ -546,7 +546,7 @@ fun ListenTogetherScreen(
         // screen has to explain itself continuously: what the Save beside it
         // applies to, why it greys out, what becomes of a half-typed address
         // when the page is scrolled away from. Behind a row there is nothing
-        // half-typed to explain — the same shape as the ListenBrainz token.
+        // half-typed to explain — the same shape as other one-off credentials.
         SettingsGroup(
             header = stringResource(R.string.listen_together_custom_server),
             footer = stringResource(R.string.listen_together_custom_server_footer),

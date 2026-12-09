@@ -39,7 +39,7 @@ import kotlin.math.min
  *
  * Minutes accumulate continuously. A *play* is counted once, when enough of the
  * track has gone by to call it listened to — the same half-or-four-minutes rule
- * the scrobbler uses, so the two never disagree about what a play is.
+ * used everywhere a play is counted.
  */
 object ListeningRecorder {
 
