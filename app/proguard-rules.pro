@@ -43,9 +43,8 @@
 -keep class ai.onnxruntime.** { *; }
 -keep class com.hierynomus.** { *; }
 -keep class net.engio.mbassy.** { *; }
-# BouncyCastle needs no keep rule: SMBJ (BCSecurityProvider), libadb (pairing's
-# HKDF/AES-GCM) and WatchInstaller (the X.509 builder) all call it directly, so
-# R8 traces what they use. Its only lookups by name are inside its JCA provider
+# BouncyCastle needs no keep rule: SMBJ (BCSecurityProvider) and libadb
+# (pairing's HKDF/AES-GCM) both call it directly, so R8 traces what they use. Its only lookups by name are inside its JCA provider
 # packages, and nothing registers BouncyCastleProvider — the certificate is
 # signed through the platform's own providers. Keep an exact class here if a
 # new use reaches it by name.
@@ -85,7 +84,7 @@
 -dontwarn jdk.dynalink.**
 -dontwarn org.ietf.jgss.**
 
-# ---- "BitChord for Wear OS": the ADB client that installs the watch app ----
+# ---- ADB client ----
 # libadb-android drives the pairing and transport through Conscrypt and SPAKE2,
 # both of which reach their native halves by name.
 -keep class io.github.muntashirakon.adb.** { *; }

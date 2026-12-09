@@ -151,7 +151,6 @@ import com.music.bitchord.ui.player.discardBlockedAutoMixAmbient
 import com.music.bitchord.ui.player.prefetchAutoMixArtwork
 import com.music.bitchord.widget.MediaWidget
 import com.music.bitchord.widget.MediaWidgetSnapshot
-import com.music.bitchord.wear.WearBridge
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -212,9 +211,6 @@ const val ACTION_SWAP_VERSION = "com.music.bitchord.action.SWAP_VERSION"
 const val EXTRA_SWAP_MEDIA_ITEM = "bitchord.swap.media_item"
 
 /** Session command used by the media notification's and the 4×1 widget's Favorite button. */
-/** How long the service may stay in the foreground, paused, while the watch plays. */
-private const val WATCH_SESSION_FOREGROUND_MS = 6 * 60 * 60 * 1000L
-
 const val ACTION_TOGGLE_FAVORITE = "com.music.bitchord.action.TOGGLE_FAVORITE"
 
 /** Session command used by the media notification's and the 4×1 widget's Shuffle button. */
@@ -780,17 +776,8 @@ class PlaybackService : MediaLibraryService() {
         say = { message -> Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show() },
     )
 
-    /**
-     * The BitChord watch app as the speaker — the same model as Cast: the phone
-     * keeps the queue paused, the watch plays it and owns the clock. See
-     * [WearBridge.createSpeaker].
-     */
-    private val watchSpeaker by lazy {
-        WearBridge.createSpeaker(this, scope, localPlayer = { player }, onChanged = { publishWidgetState() })
-    }
-
     /** Every remote speaker, as the one the session player reports. */
-    private val speakers by lazy { Speakers(listOf(castPlayback, watchSpeaker)) }
+    private val speakers by lazy { Speakers(listOf(castPlayback)) }
 
     /** Commands exposed as the secondary buttons on the media notification. */
     private val boundedContextCommand = SessionCommand(ACTION_START_BOUNDED_CONTEXT, Bundle.EMPTY)
@@ -828,7 +815,6 @@ class PlaybackService : MediaLibraryService() {
         val sourceConfigs: List<*>,
         val routeRevision: Long,
         val castActive: Boolean,
-        val watchActive: Boolean,
         val outputId: Int?,
         val selectedOutputId: Int?,
     )
@@ -1021,9 +1007,6 @@ class PlaybackService : MediaLibraryService() {
                 invalidateQueueUndo()
                 lastSeekAt = SystemClock.elapsedRealtime()
                 updateLyricSubtitle()
-                // The watch extrapolates its progress ring from the last
-                // position it was given.
-                WearBridge.republish(this@PlaybackService, exoPlayer)
             }
         }
 
@@ -1123,7 +1106,6 @@ class PlaybackService : MediaLibraryService() {
             val previous = lastRepeatMode
             lastRepeatMode = repeatMode
             speakers.onLocalRepeatChanged(repeatMode)
-            player?.let { WearBridge.republish(this@PlaybackService, it) }
             // Repeat-one makes the "next" track this one again.
             player?.let { activeLoudness().nextMediaId = nextMediaIdOf(it) }
             // Repeat-all loops the queue as it stands; AutoPlay's tracks are the
@@ -1354,17 +1336,6 @@ class PlaybackService : MediaLibraryService() {
                     publishWidgetState()
                     (mediaSession?.player as? SessionPlayer)?.onShuffleChanged(enabled)
                 }
-        }
-        // While the watch is the speaker this process serves its audio, and a
-        // paused service drops out of the foreground after ten minutes — after
-        // which Android may freeze the process mid-stream. Held up for the
-        // length of the session instead.
-        scope.launch {
-            WearBridge.watchSession.collect { onWatch ->
-                setForegroundServiceTimeoutMs(
-                    if (onWatch) WATCH_SESSION_FOREGROUND_MS else DEFAULT_FOREGROUND_SERVICE_TIMEOUT_MS,
-                )
-            }
         }
         // Signing in or out adds or removes Like everywhere at once.
         scope.launch {
@@ -1784,8 +1755,6 @@ class PlaybackService : MediaLibraryService() {
             DsdExtractorsFactory(),
         )
             .setLoadErrorHandlingPolicy(PermanentAwareLoadErrorPolicy())
-        // The watch, when it is the speaker, reads tracks through this same chain.
-        WearBridge.attachStreams(AudioCache.playbackFactory(defaultDataSourceFactory))
 
         configuredFloatOutput = shouldEnableFloatOutput()
         val exoPlayer = buildPlayer(
@@ -2301,7 +2270,7 @@ class PlaybackService : MediaLibraryService() {
             TrackLog.d("BitChord", "version swap deferred: Automix is mid-transition", about = currentItem.mediaId)
             return
         }
-        // A receiver or watch owns the audio path; swapping the local player
+        // A receiver owns the audio path; swapping the local player
         // underneath it would restart/desync the remote stream.
         if (shouldDeferVersionSwap(remoteSpeakerActive = speakers.active)) {
             TrackLog.d("BitChord", "version swap deferred: remote speaker is active", about = currentItem.mediaId)
@@ -2812,7 +2781,6 @@ class PlaybackService : MediaLibraryService() {
             sourceConfigs = SourceRegistry.configs.value.toList(),
             routeRevision = queueUndoRouteRevision,
             castActive = castPlayback.active,
-            watchActive = watchSpeaker.active,
             outputId = resolveActiveOutputDevice()?.id,
             selectedOutputId = AudioRouting.selectedId.value,
         )
@@ -2907,7 +2875,6 @@ class PlaybackService : MediaLibraryService() {
         before.sourceConfigs == current.sourceConfigs &&
         before.routeRevision == current.routeRevision &&
         before.castActive == current.castActive &&
-        before.watchActive == current.watchActive &&
         before.outputId == current.outputId &&
         before.selectedOutputId == current.selectedOutputId
 
@@ -6673,7 +6640,7 @@ class PlaybackService : MediaLibraryService() {
         val song = exoPlayer?.currentMediaItem?.toSong()
         if (song == null) {
             // Clearing the queue is a real state: do not leave the launcher
-            // and the watch showing the last track's controls forever.
+            // showing the last track's controls forever.
             MediaWidgetSnapshot.save(this, MediaWidgetSnapshot.EMPTY)
             return
         }
@@ -6692,8 +6659,8 @@ class PlaybackService : MediaLibraryService() {
             artist = song.artist,
             artworkUrl = song.thumbnailUrl,
             // playWhenReady, not isPlaying — see MediaWidgetSnapshot.isPlaying.
-            // Through the session player, which answers for Cast or the watch
-            // while one of them is the speaker.
+            // Through the session player, which answers for Cast while it is
+            // the speaker.
             isPlaying = playing ?: reported.playWhenReady,
             hasPrevious = exoPlayer.hasPreviousMediaItem(),
             hasNext = exoPlayer.hasNextMediaItem(),
@@ -6703,8 +6670,6 @@ class PlaybackService : MediaLibraryService() {
         )
         MediaWidgetSnapshot.save(this, snapshot)
         MediaWidget.refresh(this)
-        // The watch app follows the widget — same moments, same snapshot.
-        WearBridge.publish(this, snapshot, reported, playing)
     }
 
     private var foreignCachePurgeJob: Job? = null
@@ -6741,7 +6706,7 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * The quality ceiling just stopped paying for [lost] — the setting was
-     * lowered, the phone moved onto mobile data, or the watch took the music.
+     * lowered, or the phone moved onto mobile data.
      *
      * [SourceRegistry.activeForPlayback] already keeps those sources out of
      * every resolve from here on, but a lot of playback is never resolved
@@ -7097,7 +7062,7 @@ class PlaybackService : MediaLibraryService() {
                     // pending and nothing is already looking.
                     lookForBetterCopy(player)
                 } else if (speakers.active) {
-                    // On a speaker (Cast, the watch) the phone's player is held paused on
+                    // On a speaker (Cast) the phone's player is held paused on
                     // purpose and the receiver owns the clock, so the branch above never runs and
                     // none of that listening reached the listening record. The receiver's own
                     // isPlaying is the tick here; the phone's current item is the receiver's track
@@ -7131,7 +7096,7 @@ class PlaybackService : MediaLibraryService() {
      */
     /**
      * Pauses through the session wrapper, so a sleep timer stops whichever
-     * destination is actually sounding: the phone, Cast, or the watch.
+     * destination is actually sounding: the phone or Cast.
      */
     private fun pauseActiveForSleep() {
         sleepPauseTarget(mediaSession?.player, player)?.pause()
@@ -7979,8 +7944,6 @@ class PlaybackService : MediaLibraryService() {
         invalidateQueueUndo()
         queueUndoRestoreBatch = null
         queueUndoMutationSettled = null
-        WearBridge.attachStreams(null)
-        WearBridge.releaseSpeaker()
         // Let go of the receiver's player but leave its session alone: a
         // service that idles out while casting is not the listener choosing to
         // stop, and the next one picks the session up where it was.
@@ -8171,7 +8134,7 @@ class PlaybackService : MediaLibraryService() {
          * underneath it.
          */
         private val onUserIntent: () -> Unit,
-        /** Cast or the watch, whichever is the speaker — its clock is what this reports. */
+        /** Cast, the speaker — its clock is what this reports. */
         private val cast: RemoteSpeaker,
         private val onQueueUndoRouteChanged: () -> Unit,
         /** Flips the app's own shuffle — the queue edit in [QueueShuffle]. */
@@ -8670,7 +8633,7 @@ class PlaybackService : MediaLibraryService() {
             // A direct choice of a later queue row bypasses items between
             // current and target (and an AutoPlay row, even the next one,
             // becomes the new context). The in-app queue tap lands here too (as a
-            // controller seek), so the notification, Auto, Wear and the app
+            // controller seek), so the notification, Auto and the app
             // all follow the one plan in [QueueTimeline.computeJumpOrder] —
             // in particular, bypassed USER_QUEUE rows are re-pinned after the
             // target rather than left behind the playhead, where
@@ -8846,7 +8809,7 @@ class PlaybackService : MediaLibraryService() {
                         smoothSwapCurrentTrackVersion(targetSong.toMediaItem())
                     }
                 }
-                // A widget or watch drawn before the track changed can still
+                // A widget drawn before the track changed can still
                 // send this for one the player offers no Like on.
                 ACTION_TOGGLE_FAVORITE -> session.player.currentMediaItem
                     ?.takeIf(::canLike)

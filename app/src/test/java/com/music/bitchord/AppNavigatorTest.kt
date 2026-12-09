@@ -98,9 +98,9 @@ class AppNavigatorTest {
     @Test
     fun pushAllStartsFromWhicheverRouteIsShowing() {
         navigator.push(AppRoute.Settings)
-        navigator.pushAll(AppRoute.Settings, AppRoute.WearOs)
-        assertEquals(listOf(AppRoute.Settings, AppRoute.WearOs), navigator.entries.map { it.route })
-        navigator.pushAll(AppRoute.Settings, AppRoute.WearOs)
+        navigator.pushAll(AppRoute.Settings, AppRoute.Account)
+        assertEquals(listOf(AppRoute.Settings, AppRoute.Account), navigator.entries.map { it.route })
+        navigator.pushAll(AppRoute.Settings, AppRoute.Account)
         assertEquals(2, navigator.entries.size)
     }
 
@@ -114,9 +114,9 @@ class AppNavigatorTest {
         assertFalse(navigator.pop())
 
         releases += "album"
-        navigator.reset(AppRoute.Settings, AppRoute.WearOs)
+        navigator.reset(AppRoute.Settings, AppRoute.Account)
         assertTrue(releases.isEmpty())
-        assertEquals(AppRoute.WearOs, navigator.visibleRoute())
+        assertEquals(AppRoute.Account, navigator.visibleRoute())
     }
 
     @Test
