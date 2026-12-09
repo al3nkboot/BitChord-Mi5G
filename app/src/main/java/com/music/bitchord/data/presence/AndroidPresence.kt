@@ -20,8 +20,7 @@ object AndroidPresence {
         // needs to distinguish concurrent sessions, and a per-process UUID
         // cannot link a user's launches across restarts.
         // No properly localized consent control exists yet, so the
-        // non-essential open-app ping stays off by default. Listen Together
-        // and playback do not depend on it.
+        // non-essential open-app ping stays off by default.
         val presence = Presence(PresencePlatform.Android, UUID.randomUUID().toString(), enabled = false)
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) = presence.setOpen(true)
