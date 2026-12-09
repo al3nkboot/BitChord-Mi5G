@@ -76,6 +76,9 @@ android {
         // the same GitHub release, told apart by file name. See
         // AppUpdateChecker.apkAssetUrl.
         buildConfigField("String", "UPDATE_APK_PREFIX", "\"BitChord-\"")
+        // This private build must not offer the upstream release APK as an
+        // update, so AppUpdateChecker returns early without contacting GitHub.
+        buildConfigField("Boolean", "UPDATE_CHECK_ENABLED", "false")
     }
 
     splits {
@@ -106,7 +109,8 @@ android {
         }
         create("prod") {
             dimension = "env"
-            // Matches defaultConfig — this is the package already shipped/installed.
+            // Installs beside the original BitChord under its own package.
+            applicationIdSuffix = ".mi5g"
         }
     }
 
@@ -187,8 +191,8 @@ android {
             pickFirsts += setOf("META-INF/LICENSE.md", "META-INF/LICENSE.txt", "META-INF/NOTICE.md")
             // BouncyCastle data nothing here reads (~1.2 MB): the Picnic
             // post-quantum signature tables and the certificate-path
-            // reviewer's message bundles. SMBJ, libadb and the watch
-            // installer only use digests, AES/GCM, HKDF and the X.509 builder.
+            // reviewer's message bundles. SMBJ and the watch installer only
+            // use digests, AES/GCM and the X.509 builder.
             excludes += setOf(
                 "org/bouncycastle/pqc/**",
                 "org/bouncycastle/x509/CertPathReviewerMessages*.properties",
@@ -412,14 +416,9 @@ dependencies {
     // lighter than the google-api-services-drive client and its HTTP stack.
     implementation("com.google.android.gms:play-services-auth:21.3.0")
 
-    // ---- ADB client ----
-    // GPL-3.0/Apache-2.0 dual-licensed. Its own BouncyCastle (jdk15to18) is the
-    // same classes as the jdk18on one SMBJ already brings, so it is excluded;
-    // bcpkix supplies the certificate the ADB client identifies itself with.
-    implementation("com.github.MuntashirAkon:libadb-android:3.1.1") {
-        exclude(group = "org.bouncycastle")
-    }
-    implementation("org.conscrypt:conscrypt-android:2.5.3")
+    // ---- Certificates ----
+    // bcpkix supplies the X.509 builder SMBJ's BCSecurityProvider uses; bcprov
+    // and bcutil arrive with it.
     implementation("org.bouncycastle:bcpkix-jdk18on:1.85")
 
     testImplementation("junit:junit:4.13.2")

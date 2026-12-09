@@ -77,6 +77,9 @@ object AppUpdateChecker {
     private var downloadCancelled = false
 
     suspend fun check() = withContext(Dispatchers.IO) {
+        // Private builds are not the upstream release and must never be offered
+        // the upstream APK, so they skip the check entirely.
+        if (!BuildConfig.UPDATE_CHECK_ENABLED) return@withContext
         runCatching {
             val request = Request.Builder().url(LATEST_RELEASE_URL).build()
             val body = Http.client.newCall(request).execute().use { response ->
