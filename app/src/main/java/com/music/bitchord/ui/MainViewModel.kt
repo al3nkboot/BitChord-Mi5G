@@ -1576,6 +1576,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     init {
+        if (AppSettings.offlineMode.value) {
+            _searchSource.value = SearchSource.LIBRARY
+            loadLibrarySongs()
+        }
         startSearchPipeline()
         startSuggestPipeline()
         startTypeaheadMediaPipeline()
@@ -1604,6 +1608,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 if (_detailStack.value.any { page -> page.browseId == "local:all" }) {
                     reloadLocalDetail("local:all")
                 }
+            }
+        }
+        viewModelScope.launch {
+            AppSettings.offlineMode.drop(1).collect { offline ->
+                if (offline) {
+                    _searchSource.value = SearchSource.LIBRARY
+                    _suggestions.value = emptyList()
+                    _typeaheadResults.value = emptyList()
+                    _results.value = null
+                    loadLibrarySongs()
+                }
+                loadHome()
             }
         }
         viewModelScope.launch {
@@ -1663,7 +1679,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * vanish because a track started playing.
      */
     private fun refreshHomeRecents() {
-        if (!_signedIn.value) return
+        if (!_signedIn.value || AppSettings.offlineMode.value) return
         val identity = listenerKey()
         val generation = homeLoadGeneration.get()
         viewModelScope.launch {
@@ -1725,6 +1741,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun refresh(feed: Feed) {
         if (feed in _refreshing.value) return
         if ((feed == Feed.LIBRARY || feed == Feed.MIXES) && !_signedIn.value) return
+        if (feed == Feed.HOME && AppSettings.offlineMode.value) {
+            loadHome()
+            return
+        }
         val identity = listenerKey()
         _refreshing.value = _refreshing.value + feed
         viewModelScope.launch {
@@ -1856,6 +1876,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun loadHome() {
         val identity = listenerKey()
         val generation = homeLoadGeneration.incrementAndGet()
+        if (AppSettings.offlineMode.value) {
+            _home.value = UiState.Success(emptyList())
+            homeContinuation = null
+            homeSeenTitles.clear()
+            _homeLoadingMore.value = false
+            _homeRecentlyPlayedLoading.value = false
+            _homePendingShelves.value = 0
+            loadTopPicks(identity, rebuild = false)
+            return
+        }
         _home.value = UiState.Loading
         homeContinuation = null
         homeSeenTitles.clear()
@@ -1921,6 +1951,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun loadTopPicks(identity: String?, rebuild: Boolean) {
         topPicksJob?.cancel()
+        if (AppSettings.offlineMode.value) {
+            _topPicks.value = emptyList()
+            _topPicksLoading.value = false
+            return
+        }
         val file = File(getApplication<Application>().filesDir, TOP_PICKS_FILE)
         val slot = topPicksSlot()
         topPicksJob = viewModelScope.launch {
@@ -2054,6 +2089,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * loaded — [homeContinuation] covers all three by construction.
      */
     fun loadMoreHome() {
+        if (AppSettings.offlineMode.value) return
         val token = homeContinuation ?: return
         if (_homeLoadingMore.value) return
         val identity = listenerKey()
@@ -2288,6 +2324,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         // Reset the submission gate so typeahead pipelines fire again.
         searchSubmitted = false
+        if (AppSettings.offlineMode.value) return
         // The Library source answers from the device on every keystroke (see
         // [libraryResults]); YouTube's completions have nothing to add to it.
         if (_searchSource.value != SearchSource.YOUTUBE) return
@@ -2303,6 +2340,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun submitSearch() {
         val q = _query.value.trim()
         if (q.isEmpty() || _searchSource.value == SearchSource.LIBRARY) return
+        if (AppSettings.offlineMode.value) return
         searchSubmitted = true
         _suggestions.value = emptyList()
         _typeaheadResults.value = emptyList()
@@ -2319,6 +2357,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * no single catalogue buries the others.
      */
     private fun runAddonSearch(q: String) {
+        if (AppSettings.offlineMode.value) return
         SearchHistory.recordAddonQuery(q)
         addonSearchJob?.cancel()
         _searchScrollReset.value += 1
@@ -2357,12 +2396,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * than a reset.
      */
     fun setSearchSource(source: SearchSource) {
-        if (_searchSource.value == source) return
-        _searchSource.value = source
+        val target = if (AppSettings.offlineMode.value) SearchSource.LIBRARY else source
+        if (_searchSource.value == target) return
+        _searchSource.value = target
         _suggestions.value = emptyList()
         _typeaheadResults.value = emptyList()
         _searchScrollReset.value += 1
-        when (source) {
+        when (target) {
             SearchSource.LIBRARY -> loadLibrarySongs()
             SearchSource.YOUTUBE -> submitSearch()
             SearchSource.ADDONS -> if (_query.value.isNotBlank()) submitSearch()
@@ -2449,6 +2489,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _searchScrollReset.value += 1
         searchSession = null
         _searchLoadingMore.value = false
+        if (AppSettings.offlineMode.value) {
+            _results.value = null
+            return
+        }
         searchRequests.tryEmit(SearchRequest(query, _filter.value, id, refresh))
     }
 
@@ -2474,6 +2518,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun startSearchPipeline() = viewModelScope.launch {
         searchRequests
             .collectLatest { request ->
+                if (AppSettings.offlineMode.value) {
+                    _results.value = null
+                    return@collectLatest
+                }
                 val key = cacheKey(request.query, request.filter)
                 // Something to look at immediately: the exact answer if this
                 // query has been run before, otherwise the closest earlier
@@ -2523,6 +2571,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * continuation was the reason a search sat on a spinner for seconds.
      */
     fun loadMoreSearchResults() {
+        if (AppSettings.offlineMode.value) return
         val session = searchSession ?: return
         val token = session.continuation ?: return
         if (_searchLoadingMore.value) return
@@ -2572,7 +2621,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         suggestRequests
             .debounce(SUGGEST_DEBOUNCE_MS)
             .collectLatest { input ->
-                if (!stillWanted(input)) return@collectLatest
+                if (!stillWanted(input) || AppSettings.offlineMode.value) return@collectLatest
                 val fetched = YtMusicRepository.searchSuggestions(input).getOrNull()
                     ?: return@collectLatest
                 // Asked again on the way back; the field is live throughout.
@@ -2592,6 +2641,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         suggestRequests
             .debounce(TYPEAHEAD_MEDIA_DEBOUNCE_MS)
             .collectLatest { input ->
+                if (AppSettings.offlineMode.value) {
+                    _typeaheadResults.value = emptyList()
+                    return@collectLatest
+                }
                 if (input.isBlank()) {
                     _typeaheadResults.value = emptyList()
                     return@collectLatest

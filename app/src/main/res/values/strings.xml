@@ -203,6 +203,8 @@
     <string name="widget_preview_pill">Song title - Artist</string>
     <string name="download_quality">Download quality</string>
     <string name="download_wifi_only">Download over Wi-Fi only</string>
+    <string name="offline_mode">Offline mode</string>
+    <string name="offline_mode_subtitle">Don\'t load online content in Home and Search. Downloaded and local songs still play.</string>
     <string name="convert_to_audio">Convert to audio</string>
     <string name="convert_to_video">Convert to video</string>
     <string name="converting_to_audio">Converting to audio…</string>
