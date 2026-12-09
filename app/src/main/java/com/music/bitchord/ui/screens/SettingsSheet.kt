@@ -206,7 +206,6 @@ fun SettingsScreen(
     onSources: () -> Unit,
     onListenTogether: () -> Unit,
     onWearOs: () -> Unit,
-    onSpotifyCanvasAuth: () -> Unit,
     onAppLanguage: () -> Unit,
     onEditSignatureApi: () -> Unit,
     /**
@@ -1296,9 +1295,9 @@ fun SettingsScreen(
             }
             val animatedCoverArtTitle = stringResource(R.string.animated_cover_art)
             // Carries the keywords of the rows that only appear once it is on,
-            // so searching "spotify" with animated covers switched off turns up
-            // the switch that brings the Spotify row back rather than nothing.
-            row(animatedCoverArtTitle, "canvas", "video", "spotify") {
+            // so searching "cellular" with animated covers switched off turns up
+            // the switch that brings that row back rather than nothing.
+            row(animatedCoverArtTitle, "canvas", "video", "cellular") {
                 SettingsRow(
                     icon = SfIcons.Animation,
                     title = animatedCoverArtTitle,
@@ -1325,26 +1324,6 @@ fun SettingsScreen(
                         checked = canvasOverCellular,
                         onCheckedChange = AppSettings::setCanvasOverCellular,
                     )
-                }
-                val spotifyCanvasTitle = stringResource(R.string.integrate_spotify_canvas)
-                row(spotifyCanvasTitle, "spotify", "canvas", divided = false) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(onClick = onSpotifyCanvasAuth)
-                            .padding(start = ROW_INSET, end = ROW_INSET, top = 4.dp, bottom = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = spotifyCanvasTitle,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.weight(1f),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Chevron()
-                    }
                 }
             }
             val artistSignaturesTitle = stringResource(R.string.artist_signatures)
@@ -2585,8 +2564,8 @@ private class SettingsGroupScope(
     /**
      * One searchable setting. [keywords] is everything somebody might type
      * looking for it: its title at least, plus whatever its subtitle or the
-     * controls under it say that the title doesn't — "Spotify", say, for the
-     * canvas link that lives under Animated cover art.
+     * controls under it say that the title doesn't — "Cellular", say, for the
+     * row that lives under Animated cover art.
      *
      * [divided] is false for the rows drawn as part of the row above them
      * rather than as settings in their own right, so they keep hugging their

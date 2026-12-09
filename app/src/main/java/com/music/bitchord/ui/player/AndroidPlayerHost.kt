@@ -95,8 +95,8 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val meteredConnection get() = AppSettings.meteredConnection
         override val streamCeilingOverride get() = AppSettings.streamCeilingOverride
         override val preferUsbDac get() = AppSettings.preferUsbDac
-        override val disableSpotifyCanvas get() = AppSettings.disableSpotifyCanvas
-        override val prioritizeSpotifyCanvas get() = AppSettings.effectivePrioritizeSpotifyCanvas
+        override val disableSpotifyCanvas = MutableStateFlow(false)
+        override val prioritizeSpotifyCanvas = MutableStateFlow(false)
         override val reduceAnimation get() = AppSettings.reduceAnimation
         override val reduceDynamicBlur get() = AppSettings.reduceDynamicBlur
         override val disableBlendEffects get() = AppSettings.disableBlendEffects
@@ -113,7 +113,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val smartMixProgress get() = AppSettings.smartMixProgress
         override val smartMixPreview get() = AppSettings.smartMixPreview
         override val smartTransitionWindow get() = AppSettings.smartTransitionWindow
-        override val spotifyCanvasAutoHide get() = AppSettings.effectiveSpotifyCanvasAutoHide
+        override val spotifyCanvasAutoHide = MutableStateFlow(true)
         override val syncedLyrics get() = AppSettings.syncedLyrics
         override val translationLanguage get() = AppSettings.translationLanguage
         override val versionAlignmentInProgress get() = AppSettings.versionAlignmentInProgress

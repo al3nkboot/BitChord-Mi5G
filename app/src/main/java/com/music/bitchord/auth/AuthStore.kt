@@ -118,8 +118,8 @@ class AuthStore(context: Context) {
         set(value) = prefs.edit().putString(KEY_DISCORD_TOKEN, value).apply()
 
     /**
-     * A credential that belongs to a setting: a scrobbler session key, the
-     * Spotify session cookie, a lyrics API key. Kept here, beside the other
+     * A credential that belongs to a setting: a scrobbler session key, a
+     * lyrics API key. Kept here, beside the other
      * credentials, rather than in the settings file — that file goes into
      * Android's Auto Backup, and this one never does. Prefixed so a settings
      * key can never collide with one of this store's own.

@@ -138,7 +138,6 @@ import com.music.bitchord.data.innertube.PlayerClient
 import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.isUnresolvedSpotify
 import com.music.bitchord.data.remote.RemoteArtworkStore
 import com.music.bitchord.data.scrobbling.LastFM
 import com.music.bitchord.data.scrobbling.ListenBrainzManager
@@ -3540,7 +3539,6 @@ class PlaybackService : MediaLibraryService() {
 
         val source = request.source
         val requestedSongs = request.songs
-            .filterNot { it.isUnresolvedSpotify }
             .map { it.copy(
                 queueTier = QueueTier.CONTEXT,
                 playbackSource = source.title,
@@ -10119,11 +10117,9 @@ class PlaybackService : MediaLibraryService() {
                 if (bounded != null) return@future bounded
                 // Cast uses an explicit queue. Resolve browser-only ids to real tracks.
                 val songs = context.page.songs
-                require(!songs[index].isUnresolvedSpotify) { "Selected track is unavailable" }
-                val castIndex = (0 until index).count { !songs[it].isUnresolvedSpotify }
-                val items = songs.filterNot { it.isUnresolvedSpotify }.map { it.toMediaItem() }
+                val items = songs.map { it.toMediaItem() }
                 return@future MediaSession.MediaItemsWithStartPosition(
-                    ImmutableList.copyOf(items), castIndex, startPositionMs.coerceAtLeast(0L),
+                    ImmutableList.copyOf(items), index, startPositionMs.coerceAtLeast(0L),
                 )
             }
             val resolved = resolveMediaItems(mediaItems)
