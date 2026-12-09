@@ -149,6 +149,8 @@
     <string name="download_quality">איכות הורדה</string>
     <string name="download_wifi_only">הורדה ב-Wi-Fi בלבד</string>
     <string name="offline_mode">מצב לא מקוון</string>
+    <string name="offline_home_empty">אין עדיין שירים שהורדו או מקומיים</string>
+    <string name="offline_home_go_library">עבור לספרייה</string>
     <string name="offline_mode_subtitle">אל תטען תוכן מקוון במסך הבית ובחיפוש. שירים שהורדו ושירים מקומיים עדיין יתנגנו.</string>
     <string name="spatial_audio">אודיו מרחבי</string>
     <string name="spatial_audio_subtitle">מרחיב רצועות סטריאו לתחושה סוחפת יותר</string>

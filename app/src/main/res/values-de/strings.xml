@@ -147,6 +147,8 @@
     <string name="download_quality">Download-Qualität</string>
     <string name="download_wifi_only">Nur über WLAN herunterladen</string>
     <string name="offline_mode">Offline-Modus</string>
+    <string name="offline_home_empty">Noch keine heruntergeladenen oder lokalen Songs</string>
+    <string name="offline_home_go_library">Zur Bibliothek</string>
     <string name="offline_mode_subtitle">Online-Inhalte werden in Home und Suche nicht geladen. Heruntergeladene und lokale Titel werden weiterhin abgespielt.</string>
     <string name="spatial_audio">Räumliches Audio</string>
     <string name="spatial_audio_subtitle">Verbreitert Stereo-Tracks für ein intensiveres Klangerlebnis</string>

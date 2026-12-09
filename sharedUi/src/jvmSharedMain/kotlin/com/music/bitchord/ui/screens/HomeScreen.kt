@@ -155,6 +155,13 @@ fun HomeScreen(
     artworkMotion: Boolean = true,
     /** The Replay year story's button beside the wordmark, or null for none. See [ReplayYearButton]. */
     replayYear: ReplayYearBadge? = null,
+    /**
+     * Shown in place of the feed when it has no shelves — offline Home, whose
+     * only shelf is the downloads folder. Null keeps the ordinary empty page.
+     */
+    emptyMessage: String? = null,
+    emptyActionLabel: String? = null,
+    onEmptyAction: (() -> Unit)? = null,
 ) {
     // Top Picks' pictures and motion wait for the feed — see LocalArtworkImages.
     val feedReady = state !is UiState.Loading
@@ -227,15 +234,25 @@ fun HomeScreen(
                     if (recentlyPlayedLoading) {
                         recentlyPlayedSkeleton()
                     }
-                    itemsIndexedShelves(
-                        shelves = state.data,
-                        onMoodClick = onMoodClick,
-                        onMoodsShowAll = onMoodsShowAll,
-                        onItemClick = onItemClick,
-                        onItemLongPress = onItemLongPress,
-                        currentSong = currentSong,
-                        isPlaying = isPlaying,
-                    )
+                    if (state.data.isEmpty() && emptyMessage != null) {
+                        item {
+                            MessageState(
+                                message = emptyMessage,
+                                actionLabel = emptyActionLabel,
+                                onAction = onEmptyAction,
+                            )
+                        }
+                    } else {
+                        itemsIndexedShelves(
+                            shelves = state.data,
+                            onMoodClick = onMoodClick,
+                            onMoodsShowAll = onMoodsShowAll,
+                            onItemClick = onItemClick,
+                            onItemLongPress = onItemLongPress,
+                            currentSong = currentSong,
+                            isPlaying = isPlaying,
+                        )
+                    }
                     if (loadingMore) feedMoreSkeleton()
                 }
             }

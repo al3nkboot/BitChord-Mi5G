@@ -192,6 +192,8 @@
     <string name="download_quality">다운로드 품질</string>
     <string name="download_wifi_only">Wi-Fi에서만 다운로드</string>
     <string name="offline_mode">오프라인 모드</string>
+    <string name="offline_home_empty">아직 다운로드했거나 로컬에 있는 곡이 없습니다</string>
+    <string name="offline_home_go_library">라이브러리로 이동</string>
     <string name="offline_mode_subtitle">홈 및 검색에서 온라인 콘텐츠를 로드하지 않습니다. 다운로드한 곡과 로컬 곡은 계속 재생됩니다.</string>
     <string name="convert_to_audio">오디오로 변환</string>
     <string name="convert_to_video">비디오로 변환</string>

@@ -147,6 +147,8 @@
     <string name="download_quality">डाउनलोड क्वालिटी</string>
     <string name="download_wifi_only">केवल Wi-Fi पर डाउनलोड करें</string>
     <string name="offline_mode">ऑफ़लाइन मोड</string>
+    <string name="offline_home_empty">अभी तक कोई डाउनलोड किया गया या स्थानीय गाना नहीं</string>
+    <string name="offline_home_go_library">लाइब्रेरी पर जाएँ</string>
     <string name="offline_mode_subtitle">होम और खोज में ऑनलाइन सामग्री लोड न करें। डाउनलोड किए गए और स्थानीय गाने अभी भी चलेंगे।</string>
     <string name="spatial_audio">स्पेशियल ऑडियो</string>
     <string name="spatial_audio_subtitle">ज़्यादा इमर्सिव अनुभव के लिए स्टीरियो ट्रैक को चौड़ा करता है</string>

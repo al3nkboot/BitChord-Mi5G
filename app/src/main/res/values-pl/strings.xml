@@ -150,6 +150,8 @@
     <string name="download_quality">Jakość pobierania</string>
     <string name="download_wifi_only">Pobieraj tylko przez Wi-Fi</string>
     <string name="offline_mode">Tryb offline</string>
+    <string name="offline_home_empty">Nie ma jeszcze pobranych ani lokalnych utworów</string>
+    <string name="offline_home_go_library">Przejdź do biblioteki</string>
     <string name="offline_mode_subtitle">Nie ładuj treści online w ekranach Główna i Wyszukiwanie. Pobrane i lokalne utwory nadal będą odtwarzane.</string>
     <string name="spatial_audio">Dźwięk przestrzenny</string>
     <string name="spatial_audio_subtitle">Większa immersja dzięki poszerzeniu utworów stereo</string>

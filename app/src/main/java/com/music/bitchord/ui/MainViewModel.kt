@@ -45,6 +45,7 @@ import com.music.bitchord.data.model.AccountChannel
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.DetailPage
 import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.withoutRepeatsOf
 import com.music.bitchord.data.model.LibraryPage
 import com.music.bitchord.data.model.LibraryState
@@ -1623,6 +1624,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         viewModelScope.launch {
+            // Offline Home is that folder; it changes when a download lands or
+            // is deleted. Online Home has its own requests and is left alone.
+            Downloads.saved.drop(1).collect {
+                if (AppSettings.offlineMode.value) loadHome()
+            }
+        }
+        viewModelScope.launch {
             // Emptied from Settings while the folder sits open underneath.
             AudioCache.contentsChanged.drop(1).collect {
                 if (_detailStack.value.any { page -> page.browseId == CACHE_FOLDER_BROWSE_ID }) {
@@ -1877,13 +1885,38 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val identity = listenerKey()
         val generation = homeLoadGeneration.incrementAndGet()
         if (AppSettings.offlineMode.value) {
-            _home.value = UiState.Success(emptyList())
+            _home.value = UiState.Loading
             homeContinuation = null
             homeSeenTitles.clear()
             _homeLoadingMore.value = false
             _homeRecentlyPlayedLoading.value = false
             _homePendingShelves.value = 0
             loadTopPicks(identity, rebuild = false)
+            viewModelScope.launch {
+                val songs = LocalMediaRepository.getDownloadedSongs(getApplication<Application>())
+                if (!isCurrentHomeLoad(identity, generation)) return@launch
+                val ordered = if (songs.any { it.localDateAddedSeconds != null }) {
+                    songs.sortedByDescending { it.localDateAddedSeconds ?: Long.MIN_VALUE }
+                } else {
+                    songs
+                }
+                val items = ordered.take(50).map { song ->
+                    ShelfItem(
+                        title = song.title,
+                        subtitle = song.artist,
+                        thumbnailUrl = song.thumbnailUrl,
+                        videoId = song.videoId,
+                        browseId = null,
+                    )
+                }
+                _home.value = UiState.Success(
+                    if (items.isEmpty()) {
+                        emptyList()
+                    } else {
+                        listOf(HomeShelf(title = text(R.string.downloads), items = items, layout = ShelfLayout.LIST))
+                    },
+                )
+            }
             return
         }
         _home.value = UiState.Loading

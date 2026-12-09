@@ -142,6 +142,8 @@
     <string name="download_quality">ダウンロード品質</string>
     <string name="download_wifi_only">Wi-Fi接続時のみダウンロード</string>
     <string name="offline_mode">オフラインモード</string>
+    <string name="offline_home_empty">ダウンロード済みまたはローカルの曲はまだありません</string>
+    <string name="offline_home_go_library">ライブラリへ移動</string>
     <string name="offline_mode_subtitle">ホームと検索でオンラインコンテンツを読み込みません。ダウンロード済みの曲とローカルの曲は引き続き再生できます。</string>
     <string name="spatial_audio">空間オーディオ</string>
     <string name="spatial_audio_subtitle">よりイマーシブな体験のためにステレオトラックを広げます</string>

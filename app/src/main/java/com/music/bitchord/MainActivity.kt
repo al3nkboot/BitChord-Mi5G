@@ -828,6 +828,7 @@ private fun BitChordApp(
     val hideHomeVideos by AppSettings.hideHomeVideos.collectAsStateWithLifecycle()
     val hideTopPicks by AppSettings.hideTopPicks.collectAsStateWithLifecycle()
     val hideHomeMoods by AppSettings.hideHomeMoods.collectAsStateWithLifecycle()
+    val offlineMode by AppSettings.offlineMode.collectAsStateWithLifecycle()
     // Only what Home draws: Top Picks reads the unfiltered feed from the view model.
     val visibleHomeState = remember(homeState, hideHomeVideos, hideRecents) {
         val loaded = homeState as? UiState.Success
@@ -3318,6 +3319,26 @@ private fun BitChordApp(
                                 onTopPickClick = openTopPick.takeUnless { hideTopPicks },
                                 onMoodClick = playMood.takeUnless { hideHomeMoods },
                                 onMoodsShowAll = { navigator.push(AppRoute.Moods) },
+                                // Offline Home's only shelf is the downloads folder;
+                                // say so, and offer the Library when it is empty.
+                                emptyMessage = if (offlineMode) {
+                                    stringResource(R.string.offline_home_empty)
+                                } else {
+                                    null
+                                },
+                                emptyActionLabel = if (offlineMode) {
+                                    stringResource(R.string.offline_home_go_library)
+                                } else {
+                                    null
+                                },
+                                onEmptyAction = if (offlineMode) {
+                                    {
+                                        navigator.clear()
+                                        selectedTab = TAB_LIBRARY
+                                    }
+                                } else {
+                                    null
+                                },
                                 // Nothing on Home is seen while the greeting covers it.
                                 artworkMotion = artworkMotion,
                                 replayYear = replayYearBadge,

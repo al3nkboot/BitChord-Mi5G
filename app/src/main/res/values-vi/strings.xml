@@ -156,6 +156,8 @@
     <string name="download_quality">Chất lượng tải xuống</string>
     <string name="download_wifi_only">Chỉ tải xuống qua Wi-Fi</string>
     <string name="offline_mode">Chế độ ngoại tuyến</string>
+    <string name="offline_home_empty">Chưa có bài hát đã tải hoặc cục bộ</string>
+    <string name="offline_home_go_library">Đi tới Thư viện</string>
     <string name="offline_mode_subtitle">Không tải nội dung trực tuyến trong Trang chủ và Tìm kiếm. Các bài hát đã tải xuống và bài hát cục bộ vẫn phát bình thường.</string>
     <string name="convert_to_audio">Chuyển đổi thành âm thanh</string>
     <string name="convert_to_video">Chuyển đổi thành video</string>
