@@ -218,6 +218,8 @@
     <string name="show_nerd_stats">הצגת נתונים לחנונים</string>
     <string name="show_nerd_stats_subtitle">קודק, קצב סיביות ותדר דגימה בנגן</string>
     <string name="theme">ערכת נושא</string>
+    <string name="light_performance_mode">מצב ביצועים קל</string>
+    <string name="light_performance_mode_subtitle">מכבה טשטוש, זכוכית, רקעים מונפשים, מיזוג צבעי עטיפה ועטיפות מונפשות לאפליקציה חלקה וקלה יותר</string>
     <string name="reduce_animation">הפחתת אנימציה</string>
     <string name="reduce_animation_subtitle">מקפיא את הגרדיאנט של הנגן הראשי במקום לתת לו לנוע</string>
     <string name="reduce_dynamic_blur">הפחתת טשטוש דינמי</string>

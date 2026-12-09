@@ -383,6 +383,8 @@
     <string name="font_default_subtitle">SF Pro Display · أوزان Apple Music</string>
     <string name="font_legacy_subtitle">SF Pro Display · الأوزان الثقيلة الأصلية</string>
     <string name="font_footer">يعيد «القديم» الخط الأثقل والأكثر إحكامًا الذي كان التطبيق يستخدمه قبل مطابقته مع Apple Music.</string>
+    <string name="light_performance_mode">وضع الأداء الخفيف</string>
+    <string name="light_performance_mode_subtitle">يوقف التمويه والزجاج والخلفيات المتحركة ومزج ألوان الغلاف والأغلفة المتحركة ليصبح التطبيق أخف وأسلس</string>
     <string name="reduce_animation">تقليل الحركة</string>
     <string name="reduce_animation_subtitle">يجمّد تدرج المشغّل الرئيسي بدلًا من تحركه</string>
     <string name="reduce_dynamic_blur">تقليل الضبابية الديناميكية</string>

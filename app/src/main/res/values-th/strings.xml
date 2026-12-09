@@ -234,6 +234,8 @@
     <string name="show_nerd_stats">แสดงสถิติเชิงลึก</string>
     <string name="show_nerd_stats_subtitle">โคเดก อัตราบิต และอัตราสุ่มตัวอย่างบนหน้าเครื่องเล่น</string>
     <string name="theme">ธีม</string>
+    <string name="light_performance_mode">โหมดประสิทธิภาพเบา</string>
+    <string name="light_performance_mode_subtitle">ปิดการเบลอ กระจก พื้นหลังแบบเคลื่อนไหว การผสมสีปก และปกแบบเคลื่อนไหว เพื่อให้แอปลื่นไหลและเบาลง</string>
     <string name="reduce_animation">ลดแอนิเมชัน</string>
     <string name="reduce_animation_subtitle">หยุดเกรเดียนต์ของเครื่องเล่นหลักแทนการเคลื่อนไหว</string>
     <string name="reduce_dynamic_blur">ลดเบลอแบบไดนามิก</string>

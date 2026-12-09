@@ -228,6 +228,8 @@
     <string name="show_nerd_stats">Mostrar datos técnicos</string>
     <string name="show_nerd_stats_subtitle">Códec, tasa de bits y frecuencia de muestreo en el reproductor</string>
     <string name="theme">Tema</string>
+    <string name="light_performance_mode">Modo de rendimiento ligero</string>
+    <string name="light_performance_mode_subtitle">Desactiva el desenfoque, el cristal, los fondos animados, la mezcla de colores de la portada y las portadas animadas para una app más fluida y ligera</string>
     <string name="reduce_animation">Reducir animaciones</string>
     <string name="reduce_animation_subtitle">Detiene el degradado del reproductor principal</string>
     <string name="reduce_dynamic_blur">Reducir desenfoque dinámico</string>

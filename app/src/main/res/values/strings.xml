@@ -389,6 +389,8 @@
     <string name="font_default_subtitle">SF Pro Display · Apple Music weights</string>
     <string name="font_legacy_subtitle">SF Pro Display · Original heavy weights</string>
     <string name="font_footer">Legacy brings back the heavier, tighter type the app used before it was matched to Apple Music.</string>
+    <string name="light_performance_mode">Light performance mode</string>
+    <string name="light_performance_mode_subtitle">Turns off blur, glass, animated backgrounds, artwork colour blending and animated artwork for a smoother, lighter app</string>
     <string name="reduce_animation">Reduce animation</string>
     <string name="reduce_animation_subtitle">Freezes the main player\'s gradient instead of drifting</string>
     <string name="reduce_dynamic_blur">Reduce dynamic blur</string>

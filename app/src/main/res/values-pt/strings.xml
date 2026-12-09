@@ -220,6 +220,8 @@
     <string name="show_nerd_stats">Mostrar estatísticas técnicas</string>
     <string name="show_nerd_stats_subtitle">Codec, taxa de bits e taxa de amostragem no player</string>
     <string name="theme">Tema</string>
+    <string name="light_performance_mode">Modo de desempenho leve</string>
+    <string name="light_performance_mode_subtitle">Desativa desfoque, vidro, fundos animados, mistura de cores da capa e capas animadas para um app mais fluido e leve</string>
     <string name="reduce_animation">Reduzir animação</string>
     <string name="reduce_animation_subtitle">Congela o gradiente do player principal em vez de mover</string>
     <string name="reduce_dynamic_blur">Reduzir desfoque dinâmico</string>

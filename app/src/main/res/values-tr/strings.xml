@@ -240,6 +240,8 @@
     <string name="show_nerd_stats">Meraklılar için istatistikleri göster</string>
     <string name="show_nerd_stats_subtitle">Oynatıcıda codec, bit hızı ve örnekleme oranı</string>
     <string name="theme">Tema</string>
+    <string name="light_performance_mode">Hafif performans modu</string>
+    <string name="light_performance_mode_subtitle">Uygulamayı daha akıcı ve hafif hale getirmek için bulanıklığı, camı, hareketli arka planları, kapak rengi karışımını ve hareketli kapakları kapatır</string>
     <string name="reduce_animation">Animasyonu azalt</string>
     <string name="reduce_animation_subtitle">Ana oynatıcının gradyanını kaymak yerine dondurur</string>
     <string name="reduce_dynamic_blur">Dinamik bulanıklığı azalt</string>

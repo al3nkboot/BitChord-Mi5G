@@ -243,6 +243,7 @@ fun SettingsScreen(
     val spatialAudio by AppSettings.spatialAudio.collectAsStateWithLifecycle()
     val nerdStats by AppSettings.showNerdStats.collectAsStateWithLifecycle()
     val bestPart by AppSettings.showBestPart.collectAsStateWithLifecycle()
+    val lightPerformanceMode by AppSettings.lightPerformanceMode.collectAsStateWithLifecycle()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val disableBlendEffects by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
@@ -1094,6 +1095,21 @@ fun SettingsScreen(
                     subtitle = appFont.description(),
                     value = appFont.localizedLabel(),
                     onClick = { onOpenChoice(SettingsChoiceKind.FONT) },
+                )
+            }
+            val lightPerformanceModeTitle = stringResource(R.string.light_performance_mode)
+            row(lightPerformanceModeTitle, "performance", "light", "blur", "glass", "motion", "animation", "canvas", "artwork") {
+                SettingsRow(
+                    icon = SfIcons.Performance,
+                    title = lightPerformanceModeTitle,
+                    subtitle = stringResource(R.string.light_performance_mode_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = lightPerformanceMode,
+                            onCheckedChange = AppSettings::setLightPerformanceMode,
+                        )
+                    },
+                    onClick = { AppSettings.setLightPerformanceMode(!lightPerformanceMode) },
                 )
             }
             val reduceAnimationTitle = stringResource(R.string.reduce_animation)

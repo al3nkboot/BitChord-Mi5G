@@ -218,6 +218,8 @@
     <string name="show_nerd_stats">Technische Details anzeigen</string>
     <string name="show_nerd_stats_subtitle">Codec, Bitrate und Abtastrate im Player</string>
     <string name="theme">Design</string>
+    <string name="light_performance_mode">Leichter Leistungsmodus</string>
+    <string name="light_performance_mode_subtitle">Deaktiviert Unschärfe, Glas, animierte Hintergründe, Farbvermischung des CoverArts und animierte Cover für eine flüssigere, leichtere App</string>
     <string name="reduce_animation">Animationen reduzieren</string>
     <string name="reduce_animation_subtitle">Friert den Farbverlauf des Hauptplayers ein, statt ihn treiben zu lassen</string>
     <string name="reduce_dynamic_blur">Dynamische Unschärfe reduzieren</string>

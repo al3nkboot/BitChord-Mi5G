@@ -252,6 +252,14 @@ object AppSettings {
     val offlineMode = MutableStateFlow(false)
 
     /**
+     * A preset over the visual-effect switches: turns off blur, glass,
+     * animated backgrounds, artwork colour blending and animated artwork.
+     * Off by default; the values it overrides are saved so turning it off
+     * puts them back the way they were.
+     */
+    val lightPerformanceMode = MutableStateFlow(false)
+
+    /**
      * Keep ordinary downloads in Music/BitChord where other music apps can see
      * them. Off (the default) keeps downloads in this app's private storage.
      * HLS downloads always stay private because they are a playlist package,
@@ -967,6 +975,7 @@ object AppSettings {
         downloadQuality.value = readDownloadQuality()
         wifiOnlyDownloads.value = prefs.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         offlineMode.value = prefs.getBoolean(KEY_OFFLINE_MODE, false)
+        lightPerformanceMode.value = prefs.getBoolean(KEY_LIGHT_PERFORMANCE_MODE, false)
         exportDownloads.value = prefs.getBoolean(KEY_EXPORT_DOWNLOADS, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
         downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
@@ -1260,6 +1269,41 @@ object AppSettings {
     fun setOfflineMode(value: Boolean) {
         offlineMode.value = value
         prefs.edit().putBoolean(KEY_OFFLINE_MODE, value).apply()
+    }
+
+    /**
+     * Turns the light performance preset on or off. On, the current values of
+     * every switch it touches are saved under "light_prev_" keys, then those
+     * switches are set to their lighter values. Off, the saved values are put
+     * back through the same setters, so a later change to any of their side
+     * effects applies here too.
+     */
+    fun setLightPerformanceMode(value: Boolean) {
+        if (value) {
+            prefs.edit()
+                .putBoolean(KEY_LIGHT_PREV_REDUCE_ANIMATION, reduceAnimation.value)
+                .putBoolean(KEY_LIGHT_PREV_REDUCE_DYNAMIC_BLUR, reduceDynamicBlur.value)
+                .putBoolean(KEY_LIGHT_PREV_DISABLE_BLEND_EFFECTS, disableBlendEffects.value)
+                .putBoolean(KEY_LIGHT_PREV_LIQUID_GLASS, liquidGlass.value)
+                .putBoolean(KEY_LIGHT_PREV_LYRICS_BLUR, lyricsBlur.value)
+                .putBoolean(KEY_LIGHT_PREV_ANIMATED_CANVAS, animatedCanvas.value)
+                .apply()
+            setReduceAnimation(true)
+            setReduceDynamicBlur(true)
+            setDisableBlendEffects(true)
+            setLiquidGlass(false)
+            setLyricsBlur(false)
+            setAnimatedCanvas(false)
+        } else {
+            setReduceAnimation(prefs.getBoolean(KEY_LIGHT_PREV_REDUCE_ANIMATION, false))
+            setReduceDynamicBlur(prefs.getBoolean(KEY_LIGHT_PREV_REDUCE_DYNAMIC_BLUR, false))
+            setDisableBlendEffects(prefs.getBoolean(KEY_LIGHT_PREV_DISABLE_BLEND_EFFECTS, false))
+            setLiquidGlass(prefs.getBoolean(KEY_LIGHT_PREV_LIQUID_GLASS, false))
+            setLyricsBlur(prefs.getBoolean(KEY_LIGHT_PREV_LYRICS_BLUR, true))
+            setAnimatedCanvas(prefs.getBoolean(KEY_LIGHT_PREV_ANIMATED_CANVAS, true))
+        }
+        lightPerformanceMode.value = value
+        prefs.edit().putBoolean(KEY_LIGHT_PERFORMANCE_MODE, value).apply()
     }
 
     fun setCrossfadeSeconds(value: Int) {
@@ -2091,6 +2135,13 @@ object AppSettings {
     private const val KEY_QUALITY_DOWNLOAD = "audio_quality_download"
     private const val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
     private const val KEY_OFFLINE_MODE = "offline_mode"
+    private const val KEY_LIGHT_PERFORMANCE_MODE = "light_performance_mode"
+    private const val KEY_LIGHT_PREV_REDUCE_ANIMATION = "light_prev_reduce_animation"
+    private const val KEY_LIGHT_PREV_REDUCE_DYNAMIC_BLUR = "light_prev_reduce_dynamic_blur"
+    private const val KEY_LIGHT_PREV_DISABLE_BLEND_EFFECTS = "light_prev_disable_blend_effects"
+    private const val KEY_LIGHT_PREV_LIQUID_GLASS = "light_prev_liquid_glass"
+    private const val KEY_LIGHT_PREV_LYRICS_BLUR = "light_prev_lyrics_blur"
+    private const val KEY_LIGHT_PREV_ANIMATED_CANVAS = "light_prev_animated_canvas"
     private const val KEY_EXPORT_DOWNLOADS = "export_downloads"
     private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
     private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"

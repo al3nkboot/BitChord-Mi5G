@@ -213,6 +213,8 @@
     <string name="show_nerd_stats">技術情報を表示</string>
     <string name="show_nerd_stats_subtitle">プレイヤーにコーデック、ビットレート、サンプルレートを表示</string>
     <string name="theme">テーマ</string>
+    <string name="light_performance_mode">軽量パフォーマンスモード</string>
+    <string name="light_performance_mode_subtitle">ぼかし、ガラス、アニメーション背景、アートワークの色合成、アニメーションアートワークをオフにして、アプリをより滑らかで軽快にします</string>
     <string name="reduce_animation">アニメーションを減らす</string>
     <string name="reduce_animation_subtitle">メインプレイヤーのグラデーションを動かさず固定します</string>
     <string name="reduce_dynamic_blur">動的なぼかしを減らす</string>

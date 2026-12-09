@@ -219,6 +219,8 @@
     <string name="show_nerd_stats">Afficher les statistiques techniques</string>
     <string name="show_nerd_stats_subtitle">Codec, débit et fréquence d\'échantillonnage sur le lecteur</string>
     <string name="theme">Thème</string>
+    <string name="light_performance_mode">Mode de performances légères</string>
+    <string name="light_performance_mode_subtitle">Désactive le flou, le verre, les arrière-plans animés, le mélange des couleurs de la pochette et les pochettes animées pour une app plus fluide et plus légère</string>
     <string name="reduce_animation">Réduire les animations</string>
     <string name="reduce_animation_subtitle">Fige le dégradé du lecteur principal au lieu de le faire dériver</string>
     <string name="reduce_dynamic_blur">Réduire le flou dynamique</string>

@@ -228,6 +228,8 @@
     <string name="show_nerd_stats">Показывать техническую статистику</string>
     <string name="show_nerd_stats_subtitle">Кодек, битрейт и частота дискретизации в плеере</string>
     <string name="theme">Тема</string>
+    <string name="light_performance_mode">Лёгкий режим производительности</string>
+    <string name="light_performance_mode_subtitle">Отключает размытие, стекло, анимированные фоны, смешивание цветов обложки и анимированные обложки, чтобы приложение работало плавнее и легче</string>
     <string name="reduce_animation">Уменьшить анимацию</string>
     <string name="reduce_animation_subtitle">Останавливает градиент главного плеера вместо плавного движения</string>
     <string name="reduce_dynamic_blur">Уменьшить динамическое размытие</string>

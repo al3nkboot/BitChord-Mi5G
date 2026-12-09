@@ -212,6 +212,8 @@
     <string name="show_nerd_stats">顯示技術統計資訊</string>
     <string name="show_nerd_stats_subtitle">在播放器上顯示編解碼器、位元率和取樣率</string>
     <string name="theme">主題</string>
+    <string name="light_performance_mode">輕量效能模式</string>
+    <string name="light_performance_mode_subtitle">關閉模糊、玻璃、動態背景、封面色彩混合與動態封面，讓應用程式更順暢、更輕盈</string>
     <string name="reduce_animation">減少動畫</string>
     <string name="reduce_animation_subtitle">讓主播放器的漸變保持靜止，而不是流動</string>
     <string name="reduce_dynamic_blur">減少動態模糊</string>
