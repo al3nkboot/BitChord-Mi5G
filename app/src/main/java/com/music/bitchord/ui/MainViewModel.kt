@@ -1621,6 +1621,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     _results.value = null
                     loadLibrarySongs()
                 }
+                loadLibrary()
                 loadHome()
             }
         }
@@ -1749,6 +1750,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun refresh(feed: Feed) {
         if (feed in _refreshing.value) return
+        if (feed == Feed.LIBRARY && AppSettings.offlineMode.value) {
+            _library.value = offlineLibraryPage()
+            return
+        }
         if ((feed == Feed.LIBRARY || feed == Feed.MIXES) && !_signedIn.value) return
         if (feed == Feed.HOME && AppSettings.offlineMode.value) {
             loadHome()
@@ -2165,13 +2170,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun loadLibrary() {
+        if (AppSettings.offlineMode.value) {
+            _library.value = offlineLibraryPage()
+            return
+        }
         if (!_signedIn.value) return
         val identity = listenerKey()
         _library.value = UiState.Loading
         viewModelScope.launch { fetchLibrary(identity) }
     }
 
+    /** No account shelves are available offline — the device's own are drawn beside this. */
+    private fun offlineLibraryPage(): UiState<LibraryPage> =
+        UiState.Success(LibraryPage(emptyList(), emptyList(), emptyList()))
+
     private suspend fun fetchLibrary(identity: String?) {
+        if (AppSettings.offlineMode.value) {
+            _library.value = offlineLibraryPage()
+            return
+        }
         val next = YtMusicRepository.library().fold(
             onSuccess = { page ->
                 // Liked Music is published with just its first page on the tab;
@@ -2184,7 +2201,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             },
             onFailure = { UiState.Error(it.friendly()) },
         )
-        if (identity == listenerKey()) _library.value = next
+        if (identity == listenerKey()) {
+            _library.value = if (AppSettings.offlineMode.value) offlineLibraryPage() else next
+        }
     }
 
     /**
@@ -3023,6 +3042,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             var monthlyListenerCount: String? = null
             /** Whether this artist is subscribed to — see [DetailPage.subscription]. */
             var subscription: SubscriptionState? = null
+            val offline = AppSettings.offlineMode.value
             val localPlaylist = com.music.bitchord.data.spotify.LocalPlaylistStore.getPlaylist(browseId)
             val remote = remoteLibrary(browseId)
             // A release downloaded whole and opened by its YouTube id — the
@@ -3061,6 +3081,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             val state = when {
                 local != null -> local
+                // Offline there is no listing to ask for. A release downloaded
+                // whole already has its tracks in hand; anything else is an
+                // honest empty page rather than a request that cannot finish.
+                offline -> if (onDevice.isEmpty()) {
+                    UiState.Error(text(R.string.no_tracks_here))
+                } else {
+                    UiState.Success(onDevice.withArtwork(thumbnailUrl ?: artwork))
+                }
                 resolved == BrowseType.ARTIST -> {
                     YtMusicRepository.artistPage(browseId).fold(
                         onSuccess = { page ->
@@ -3118,15 +3146,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }
             }
+            val shownState = if (offline && state is UiState.Success) {
+                val downloaded = downloadedTracksOnly(state.data)
+                if (downloaded.isEmpty()) {
+                    UiState.Error(text(R.string.no_tracks_here))
+                } else {
+                    UiState.Success(downloaded)
+                }
+            } else {
+                state
+            }
             // Update by id — the user may have pushed another page meanwhile.
             // A page showing its downloaded copy takes only a real listing: a
             // failed or empty fetch leaves the downloaded tracks up.
             _detailStack.value = _detailStack.value.map {
                 if (it.browseId == browseId &&
-                    (it.songs is UiState.Loading || (onDevice.isNotEmpty() && state is UiState.Success))
+                    (it.songs is UiState.Loading || (onDevice.isNotEmpty() && shownState is UiState.Success))
                 ) {
                     it.copy(
-                        songs = state,
+                        songs = shownState,
                         sections = sections,
                         thumbnailUrl = artwork ?: it.thumbnailUrl,
                         title = name ?: it.title,
@@ -3264,6 +3302,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return Downloads.getCollectionSongs(getApplication(), id)
     }
 
+    /** The tracks among [songs] that also exist on this device. */
+    private fun downloadedTracksOnly(songs: List<Song>): List<Song> {
+        val saved = Downloads.saved.value
+        return songs.filter { it.localUri != null || it.videoId in saved }
+    }
+
+    /** Trims an open page to its downloaded tracks, or to the empty state if none remain. */
+    private fun filterOpenDetailToDownloads(browseId: String) {
+        _detailStack.value = _detailStack.value.map { page ->
+            if (page.browseId != browseId) return@map page
+            val songs = (page.songs as? UiState.Success)?.data ?: return@map page
+            val downloaded = downloadedTracksOnly(songs)
+            page.copy(
+                songs = if (downloaded.isEmpty()) {
+                    UiState.Error(text(R.string.no_tracks_here))
+                } else {
+                    UiState.Success(downloaded)
+                },
+            )
+        }
+    }
+
     /**
      * The Cached songs folder: the YouTube and JioSaavn tracks the song cache
      * is holding, most recently played first. See [AudioCache.cachedSongs].
@@ -3296,8 +3356,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // otherwise start in the same main-loop turn as the state update,
             // making a ready first screen feel as if it were still loading.
             delay(150)
+            if (AppSettings.offlineMode.value) {
+                filterOpenDetailToDownloads(browseId)
+                return@launch
+            }
             var next: String? = token
             while (next != null) {
+                if (AppSettings.offlineMode.value) {
+                    filterOpenDetailToDownloads(browseId)
+                    return@launch
+                }
                 val token = next
                 // One dropped request used to end the walk for good, leaving a
                 // long playlist cut short on screen and in its menu (#1178).
@@ -3317,9 +3385,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 var progressed = false
                 val updated = stack.map { current ->
                     if (current.browseId != browseId) return@map current
-                    val existing = (current.songs as? UiState.Success)?.data ?: return@map current
+                    val existingAll = (current.songs as? UiState.Success)?.data ?: return@map current
+                    val offlineNow = AppSettings.offlineMode.value
+                    val existing = if (offlineNow) downloadedTracksOnly(existingAll) else existingAll
                     val known = existing.mapTo(HashSet()) { it.contextEntryKey() }
-                    val added = fetched.songs
+                    val fetchedSongs = if (offlineNow) downloadedTracksOnly(fetched.songs) else fetched.songs
+                    val added = fetchedSongs
                         .filter { known.add(it.contextEntryKey()) }
                         .withArtwork(artworkFallback)
                     val knownVideoIds = (existing + added).mapTo(HashSet()) { it.videoId }
@@ -3331,10 +3402,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     val addedSuggested = fetched.suggested
                         .filter { it.videoId !in knownVideoIds && knownSuggested.add(it.videoId) }
                         .withArtwork(artworkFallback)
-                    if (added.isEmpty() && addedSuggested.isEmpty()) return@map current
+                    if (added.isEmpty() && addedSuggested.isEmpty() && existing.size == existingAll.size) {
+                        return@map current
+                    }
                     progressed = true
                     current.copy(
-                        songs = UiState.Success(existing + added),
+                        songs = if (existing.isEmpty() && added.isEmpty()) {
+                            UiState.Error(text(R.string.no_tracks_here))
+                        } else {
+                            UiState.Success(existing + added)
+                        },
                         suggestedSongs = current.suggestedSongs + addedSuggested,
                         continuation = fetched.continuation,
                     )

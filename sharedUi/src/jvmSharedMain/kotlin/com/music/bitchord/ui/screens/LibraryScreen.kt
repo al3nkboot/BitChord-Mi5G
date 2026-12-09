@@ -116,6 +116,11 @@ fun LibraryScreen(
      * whole. Left off the page entirely while there are none.
      */
     deviceItems: List<ShelfItem>,
+    /**
+     * Offline there is no account library to draw: keep the device's folders
+     * and its downloaded releases, and leave out everything fetched online.
+     */
+    hideAccountContent: Boolean = false,
     /** The big "Library" heading; the desktop's pages carry none. */
     showTitle: Boolean = true,
 ) {
@@ -156,6 +161,10 @@ fun LibraryScreen(
                     )
                 }
             }
+            // Offline the account half is neither loaded nor shown — not even
+            // as an empty Playlists row or a sign-in prompt. The folders and
+            // the On-device shelf above are the whole library.
+            if (hideAccountContent) return@LazyColumn
             item(key = "replay") { replay() }
             if (!signedIn) {
                 item(key = "shelf:$PLAYLISTS") {

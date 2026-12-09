@@ -3571,6 +3571,7 @@ private fun BitChordApp(
                                 contentPadding = listPadding,
                                 links = libraryLinks(),
                                 deviceItems = libraryDeviceItems(downloadedReleases) + localPlaylistItems,
+                                hideAccountContent = offlineMode,
                             )
                         }
                     }
