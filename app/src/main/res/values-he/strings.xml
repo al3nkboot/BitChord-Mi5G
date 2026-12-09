@@ -701,6 +701,7 @@
         <item quantity="other">%1$d חודשי האזנה</item>
     </plurals>
     <string name="hebrew">עברית</string>
+    <string name="arabic">ערבית</string>
 
     <!-- Listen together -->
     <string name="listen_together">להאזין ביחד</string>
