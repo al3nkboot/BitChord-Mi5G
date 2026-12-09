@@ -149,6 +149,8 @@
     <string name="widget_preview_pill">Tytuł utworu - Artysta</string>
     <string name="download_quality">Jakość pobierania</string>
     <string name="download_wifi_only">Pobieraj tylko przez Wi-Fi</string>
+    <string name="offline_mode">Tryb offline</string>
+    <string name="offline_mode_subtitle">Nie ładuj treści online w ekranach Główna i Wyszukiwanie. Pobrane i lokalne utwory nadal będą odtwarzane.</string>
     <string name="spatial_audio">Dźwięk przestrzenny</string>
     <string name="spatial_audio_subtitle">Większa immersja dzięki poszerzeniu utworów stereo</string>
     <string name="spatial_audio_atmos_subtitle">Wstrzymane dla tego utworu – Dolby Atmos już jest przestrzenny</string>

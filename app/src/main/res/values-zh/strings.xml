@@ -141,6 +141,8 @@
     <string name="widget_preview_pill">歌曲标题 - 艺人</string>
     <string name="download_quality">下载质量</string>
     <string name="download_wifi_only">仅通过 Wi-Fi 下载</string>
+    <string name="offline_mode">离线模式</string>
+    <string name="offline_mode_subtitle">不在首页和搜索中加载在线内容。已下载的歌曲和本地歌曲仍可播放。</string>
     <string name="spatial_audio">空间音频</string>
     <string name="spatial_audio_subtitle">拓宽立体声音轨，带来更沉浸的体验</string>
     <string name="spatial_audio_atmos_subtitle">此曲目已暂停 — Dolby Atmos 本身就是空间音频</string>

@@ -155,6 +155,8 @@
     <string name="widget_preview_pill">Şarkı adı - Sanatçı</string>
     <string name="download_quality">İndirme kalitesi</string>
     <string name="download_wifi_only">Yalnızca Wi-Fi üzerinden indir</string>
+    <string name="offline_mode">Çevrimdışı mod</string>
+    <string name="offline_mode_subtitle">Ana Sayfa ve Arama\'da çevrimiçi içerik yükleme. İndirilen ve yerel şarkılar yine de çalar.</string>
     <string name="convert_to_audio">Sese dönüştür</string>
     <string name="convert_to_video">Videoya dönüştür</string>
     <string name="converting_to_audio">Sese dönüştürülüyor…</string>

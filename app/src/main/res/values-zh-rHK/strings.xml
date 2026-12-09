@@ -141,6 +141,8 @@
     <string name="widget_preview_pill">歌曲標題 - 藝人</string>
     <string name="download_quality">下載質量</string>
     <string name="download_wifi_only">僅透過 Wi-Fi 下載</string>
+    <string name="offline_mode">離線模式</string>
+    <string name="offline_mode_subtitle">不在首頁和搜尋中載入線上內容。已下載的歌曲和本機歌曲仍可播放。</string>
     <string name="spatial_audio">空間音訊</string>
     <string name="spatial_audio_subtitle">拓寬立體聲音軌，帶來更沉浸的體驗</string>
     <string name="spatial_audio_atmos_subtitle">此曲目已暫停 — Dolby Atmos 本身就是空間音訊</string>

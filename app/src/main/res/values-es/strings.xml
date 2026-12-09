@@ -147,6 +147,8 @@
     <string name="widget_preview_pill">Título de la canción - Artista</string>
     <string name="download_quality">Calidad de descarga</string>
     <string name="download_wifi_only">Descargar solo mediante Wi-Fi</string>
+    <string name="offline_mode">Modo sin conexión</string>
+    <string name="offline_mode_subtitle">No cargar contenido en línea en Inicio y Búsqueda. Las canciones descargadas y locales se siguen reproduciendo.</string>
     <string name="spatial_audio">Audio espacial</string>
     <string name="spatial_audio_subtitle">Amplía las pistas estéreo para una experiencia más inmersiva</string>
     <string name="spatial_audio_atmos_subtitle">En pausa para esta pista: Dolby Atmos ya es espacial</string>

@@ -141,6 +141,8 @@
     <string name="widget_preview_pill">Judul lagu - Artis</string>
     <string name="download_quality">Kualitas unduhan</string>
     <string name="download_wifi_only">Unduh hanya lewat Wi-Fi</string>
+    <string name="offline_mode">Mode offline</string>
+    <string name="offline_mode_subtitle">Jangan muat konten online di Beranda dan Penelusuran. Lagu yang diunduh dan lagu lokal tetap dapat diputar.</string>
     <string name="spatial_audio">Audio spasial</string>
     <string name="spatial_audio_subtitle">Melebarkan trek stereo untuk pengalaman yang lebih imersif</string>
     <string name="spatial_audio_atmos_subtitle">Dijeda untuk lagu ini — Dolby Atmos sudah spasial</string>
