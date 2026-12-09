@@ -24,7 +24,6 @@ sealed interface AppRoute {
     data object Equalizer : AppRoute
     data object Replay : AppRoute
     data object History : AppRoute
-    data object Discord : AppRoute
     data object Downloads : AppRoute
 
     /** Settings → Backup and Restore → Google Drive backup. */

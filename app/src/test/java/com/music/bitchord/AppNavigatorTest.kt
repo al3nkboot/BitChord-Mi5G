@@ -43,19 +43,19 @@ class AppNavigatorTest {
     }
 
     @Test
-    fun backUnwindsAPlaylistOpenedFromDiscordUnderSettings() {
+    fun backUnwindsAPlaylistOpenedFromARouteUnderSettings() {
         navigator.push(AppRoute.Settings)
         navigator.push(AppRoute.AccountScrobbling)
-        navigator.push(AppRoute.Discord)
-        releases += "discord:playlist"
+        navigator.push(AppRoute.Sources)
+        releases += "sources:playlist"
         releases += "artist"
         assertNull(navigator.visibleEntry())
 
         assertTrue(navigator.pop())
-        assertEquals(listOf("discord:playlist"), releases)
+        assertEquals(listOf("sources:playlist"), releases)
         assertNull(navigator.visibleRoute())
         assertTrue(navigator.pop())
-        assertEquals(AppRoute.Discord, navigator.visibleRoute())
+        assertEquals(AppRoute.Sources, navigator.visibleRoute())
         assertTrue(navigator.pop())
         assertEquals(AppRoute.AccountScrobbling, navigator.visibleRoute())
         assertTrue(navigator.pop())
@@ -106,8 +106,8 @@ class AppNavigatorTest {
 
     @Test
     fun clearAndResetLeaveNothingBehind() {
-        navigator.push(AppRoute.Discord)
-        releases += "discord:playlist"
+        navigator.push(AppRoute.Sources)
+        releases += "sources:playlist"
         navigator.clear()
         assertTrue(navigator.entries.isEmpty())
         assertTrue(releases.isEmpty())

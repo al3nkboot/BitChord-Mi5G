@@ -86,8 +86,8 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             // this stops Media3 composing the lines it would have handed it.
             androidx.media3.common.util.Log.setLogLevel(androidx.media3.common.util.Log.LOG_LEVEL_OFF)
             // java.util.logging reaches logcat without android.util.Log, through
-            // the handler Android installs on its root logger — the Discord
-            // gateway's connection chatter went out that way.
+            // the handler Android installs on its root logger — third-party JVM
+            // libraries' connection chatter went out that way.
             java.util.logging.LogManager.getLogManager().reset()
             java.util.logging.Logger.getLogger("").level = java.util.logging.Level.OFF
         }
