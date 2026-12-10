@@ -1,5 +1,25 @@
 <div dir="rtl">
 
+# الإصدار ٠٫٢٫١
+
+- **ترجمة عربية أفضل:** أصبحت معظم شاشات التطبيق مترجمة إلى العربية بدل ظهورها بالإنجليزية، مثل المكتبة والبحث والمشغّل وقائمة الانتظار والكلمات.
+- **إصلاح العناوين الكبيرة:** لم يعد الحرف الأخير من العناوين الكبيرة ينزل وحده في سطر جديد عند استخدام الواجهة العربية، في المكتبة وصفحات التفاصيل والترحيب وقصة السنة.
+- **أسهم صحيحة في العربية:** زر الرجوع وأسهم الدخول في الصفوف صارت تشير إلى الاتجاه الصحيح في الواجهة العربية.
+- **نصوص أوضح:** صيغ المثنى لم تعد تكرر الرقم، وصُححت عبارات عربية ركيكة، وصار «وضع بدون إنترنت» هو الاسم الموحّد في الواجهة.
+
+</div>
+
+---
+
+## 0.2.1 (English)
+
+- Improved Arabic translation across the app (library, search, player, queue and lyrics screens now use the shared Arabic catalogue).
+- Fixed large Arabic titles that pushed their last letter onto a new line (library, detail, onboarding, Replay year slides).
+- Back and row disclosure arrows now point the correct way in Arabic.
+- Clearer Arabic wording: dual plurals no longer repeat the number, and clumsy phrases were reworded.
+
+<div dir="rtl">
+
 # الإصدار ٠٫٢٫٠
 
 - **واجهة عربية:** أصبح التطبيق متوفرًا باللغة العربية، وتختارها من الإعدادات ضمن لغة التطبيق.
