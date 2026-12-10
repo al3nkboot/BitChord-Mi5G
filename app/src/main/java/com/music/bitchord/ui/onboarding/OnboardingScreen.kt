@@ -44,6 +44,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import com.music.bitchord.ui.forRtlScript
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -220,7 +221,7 @@ private fun Title(text: String) {
             fontSize = 40.sp,
             lineHeight = 44.sp,
             letterSpacing = (-1.2).sp,
-        ),
+        ).forRtlScript(),
         color = Color.White,
     )
 }

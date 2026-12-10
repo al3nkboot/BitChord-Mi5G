@@ -1584,4 +1584,9 @@
     <string name="replay_year_summary_minutes">Dinlenen dakika</string>
     <string name="replay_year_mute">Hikâyenin sesini kapat</string>
     <string name="replay_year_unmute">Hikâyenin sesini aç</string>
+    <string name="no_downloaded_tracks">İndirilen parça yok</string>
+    <string name="download_recovery_channel_name">İndirme kurtarma</string>
+    <string name="download_recovery_channel_description">Yeniden başlatmayla kesilen indirmeleri sürdürür</string>
+    <string name="download_recovery_title">İndirmeler sürdürülüyor</string>
+    <string name="download_recovery_text">Kesilen kuyruk denetleniyor</string>
 </resources>

@@ -1671,4 +1671,9 @@
     <string name="replay_year_summary_minutes">Минут прослушано</string>
     <string name="replay_year_mute">Выключить звук истории</string>
     <string name="replay_year_unmute">Включить звук истории</string>
+    <string name="no_downloaded_tracks">Нет скачанных треков</string>
+    <string name="download_recovery_channel_name">Восстановление загрузок</string>
+    <string name="download_recovery_channel_description">Возобновляет загрузки, прерванные перезапуском</string>
+    <string name="download_recovery_title">Возобновление загрузок</string>
+    <string name="download_recovery_text">Проверка прерванной очереди</string>
 </resources>

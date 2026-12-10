@@ -1627,4 +1627,9 @@
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
     <string name="replay_year_mute">स्टोरी म्यूट करें</string>
     <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+    <string name="no_downloaded_tracks">कोई डाउनलोड किया गाना नहीं</string>
+    <string name="download_recovery_channel_name">डाउनलोड रिकवरी</string>
+    <string name="download_recovery_channel_description">रीस्टार्ट से रुके डाउनलोड फिर शुरू हो रहे हैं</string>
+    <string name="download_recovery_title">डाउनलोड फिर शुरू हो रहे हैं</string>
+    <string name="download_recovery_text">रुकी कतार की जाँच हो रही है</string>
 </resources>

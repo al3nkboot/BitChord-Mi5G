@@ -1474,4 +1474,9 @@
     <string name="replay_year_summary_minutes">감상한 시간(분)</string>
     <string name="replay_year_mute">스토리 음소거</string>
     <string name="replay_year_unmute">스토리 음소거 해제</string>
+    <string name="no_downloaded_tracks">다운로드한 곡이 없습니다</string>
+    <string name="download_recovery_channel_name">다운로드 복구</string>
+    <string name="download_recovery_channel_description">다시 시작으로 중단된 다운로드를 재개합니다</string>
+    <string name="download_recovery_title">다운로드를 재개하는 중</string>
+    <string name="download_recovery_text">중단된 대기열 확인 중</string>
 </resources>

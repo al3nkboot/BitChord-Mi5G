@@ -14,7 +14,7 @@
     <plurals name="uploading_song_count">
         <item quantity="zero">جارٍ رفع %1$d أغنية</item>
         <item quantity="one">جارٍ رفع %1$d أغنية</item>
-        <item quantity="two">جارٍ رفع %1$d أغنيتين</item>
+        <item quantity="two">جارٍ رفع أغنيتين</item>
         <item quantity="few">جارٍ رفع %1$d أغانٍ</item>
         <item quantity="many">جارٍ رفع %1$d أغنية</item>
         <item quantity="other">جارٍ رفع %1$d أغنية</item>
@@ -89,7 +89,7 @@
     <plurals name="song_count_plural">
         <item quantity="zero">%1$d أغنية</item>
         <item quantity="one">%1$d أغنية</item>
-        <item quantity="two">%1$d أغنيتان</item>
+        <item quantity="two">أغنيتان</item>
         <item quantity="few">%1$d أغانٍ</item>
         <item quantity="many">%1$d أغنية</item>
         <item quantity="other">%1$d أغنية</item>
@@ -97,7 +97,7 @@
     <plurals name="track_count_plural">
         <item quantity="zero">%1$d مقطع</item>
         <item quantity="one">%1$d مقطع</item>
-        <item quantity="two">%1$d مقطعان</item>
+        <item quantity="two">مقطعان</item>
         <item quantity="few">%1$d مقاطع</item>
         <item quantity="many">%1$d مقطعًا</item>
         <item quantity="other">%1$d مقطع</item>
@@ -105,7 +105,7 @@
     <plurals name="artist_count">
         <item quantity="zero">%1$d فنان</item>
         <item quantity="one">%1$d فنان</item>
-        <item quantity="two">%1$d فنانان</item>
+        <item quantity="two">فنانان</item>
         <item quantity="few">%1$d فنانين</item>
         <item quantity="many">%1$d فنانًا</item>
         <item quantity="other">%1$d فنان</item>
@@ -113,7 +113,7 @@
     <plurals name="album_count">
         <item quantity="zero">%1$d ألبوم</item>
         <item quantity="one">%1$d ألبوم</item>
-        <item quantity="two">%1$d ألبومان</item>
+        <item quantity="two">ألبومان</item>
         <item quantity="few">%1$d ألبومات</item>
         <item quantity="many">%1$d ألبومًا</item>
         <item quantity="other">%1$d ألبوم</item>
@@ -137,7 +137,7 @@
     <plurals name="downloading_song_count">
         <item quantity="zero">جارٍ تنزيل %1$d أغنية</item>
         <item quantity="one">جارٍ تنزيل %1$d أغنية</item>
-        <item quantity="two">جارٍ تنزيل %1$d أغنيتين</item>
+        <item quantity="two">جارٍ تنزيل أغنيتين</item>
         <item quantity="few">جارٍ تنزيل %1$d أغانٍ</item>
         <item quantity="many">جارٍ تنزيل %1$d أغنية</item>
         <item quantity="other">جارٍ تنزيل %1$d أغنية</item>
@@ -229,7 +229,7 @@
     <string name="widget_preview_pill">عنوان الأغنية - الفنان</string>
     <string name="download_quality">جودة التنزيل</string>
     <string name="download_wifi_only">التنزيل عبر Wi-Fi فقط</string>
-    <string name="offline_mode">وضع عدم الاتصال</string>
+    <string name="offline_mode">وضع بدون إنترنت</string>
     <string name="offline_mode_subtitle">لا تُحمّل محتوى عبر الإنترنت في الرئيسية والبحث. تظل الأغاني المُنزَّلة والمحلية قابلة للتشغيل.</string>
     <string name="convert_to_audio">التحويل إلى صوت</string>
     <string name="convert_to_video">التحويل إلى فيديو</string>
@@ -241,7 +241,7 @@
     <string name="dolby_atmos_unavailable">لا يستطيع هذا الجهاز تشغيل Atmos، لذا تُشغَّل هذه الأغاني بنسختها المعتادة</string>
     <string name="spatial_audio">الصوت المكاني</string>
     <string name="spatial_audio_subtitle">يوسّع المقاطع الاستيريو لإحساس أكثر غمرًا</string>
-    <string name="spatial_audio_atmos_subtitle">متوقف مؤقتًا لهذا المقطع — Dolby Atmos مكاني بالفعل</string>
+    <string name="spatial_audio_atmos_subtitle">متوقف مؤقتًا لهذا المقطع — Dolby Atmos صوت محيطي أصلًا</string>
     <string name="animated_cover_cellular">تشغيل الغلاف المتحرك عبر بيانات الهاتف</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">أغانيك وفنانيك وألبوماتك وأنواعك الأعلى</string>
@@ -296,7 +296,7 @@
     <string name="blocking">الحجب</string>
     <string name="crossfade">التلاشي المتقاطع</string>
     <string name="crossfade_subtitle">يمزج مقطعًا في المقطع التالي</string>
-    <string name="automix">Automix [بيتا]</string>
+    <string name="automix">Automix [تجريبي]</string>
     <string name="automix_art_transition">انتقال الغلاف</string>
     <string name="automix_art_transition_subtitle">يمزج أغلفة الألبومات بسلاسة بين المقاطع أثناء AutoMix.</string>
     <string name="automix_mini_art_transition">انتقال غلاف المشغّل المصغّر</string>
@@ -316,7 +316,7 @@
     <string name="content_preferences">تفضيلات المحتوى</string>
     <string name="hide_recents">إخفاء الأحدث</string>
     <string name="hide_home_videos">إخفاء الفيديوهات من الرئيسية</string>
-    <string name="hide_home_videos_subtitle">تُخفى أيضًا الرفوف التي لا تحتوي إلا على فيديوهات. يظل البحث والفنانون وقوائم التشغيل تعرضها</string>
+    <string name="hide_home_videos_subtitle">تُخفى أيضًا الأقسام التي تحتوي على فيديوهات فقط. يظل البحث والفنانون وقوائم التشغيل تعرضها</string>
     <string name="hide_top_picks">إخفاء أفضل الاختيارات لك</string>
     <string name="hide_home_moods">إخفاء اعثر على مزاجك</string>
     <string name="square_video_thumbnails">صور مصغّرة مربعة للفيديوهات</string>
@@ -350,7 +350,7 @@
     <string name="equalizer_bitstream_footer">يعمل المعادل على الصوت المفكوك. يُمرَّر هذا المقطع كتيار بتّات ليفكّ جهازك ترميزه، لذا لا توجد عينات هنا لتصفيتها.</string>
     <string name="system_equalizer">معادل صوت النظام</string>
     <string name="system_equalizer_subtitle">لوحة جهازك الخاصة</string>
-    <string name="system_equalizer_footer">يعمل بعد معادل BitChord على جلسة الصوت بأكملها. استخدام الاثنين يطبّق كليهما.</string>
+    <string name="system_equalizer_footer">يعمل بعد معادل BitChord على جلسة الصوت بأكملها. استعمال المعادلين معًا يجمع تأثيرهما.</string>
     <string name="eq_preset_flat">مسطّح</string>
     <string name="eq_preset_acoustic">أكوستيك</string>
     <string name="eq_preset_bass_boost">تعزيز الجهير</string>
@@ -626,7 +626,7 @@
     <plurals name="all_songs_downloaded">
         <item quantity="zero">اكتمل تنزيل %1$d أغنية</item>
         <item quantity="one">اكتمل تنزيل %1$d أغنية</item>
-        <item quantity="two">اكتمل تنزيل %1$d أغنية</item>
+        <item quantity="two">اكتمل تنزيل أغنيتين</item>
         <item quantity="few">اكتمل تنزيل %1$d أغنية</item>
         <item quantity="many">اكتمل تنزيل %1$d أغنية</item>
         <item quantity="other">اكتمل تنزيل %1$d أغنية</item>
@@ -647,7 +647,7 @@
     <plurals name="hour_count">
         <item quantity="zero">%1$d ساعة</item>
         <item quantity="one">%1$d ساعة</item>
-        <item quantity="two">%1$d ساعتان</item>
+        <item quantity="two">ساعتان</item>
         <item quantity="few">%1$d ساعات</item>
         <item quantity="many">%1$d ساعة</item>
         <item quantity="other">%1$d ساعة</item>
@@ -655,7 +655,7 @@
     <plurals name="songs_will_play_next">
         <item quantity="zero">ستُشغَّل %1$d أغنية تاليًا</item>
         <item quantity="one">ستُشغَّل %1$d أغنية تاليًا</item>
-        <item quantity="two">ستُشغَّل %1$d أغنيتان تاليًا</item>
+        <item quantity="two">ستُشغَّل أغنيتان تاليًا</item>
         <item quantity="few">ستُشغَّل %1$d أغانٍ تاليًا</item>
         <item quantity="many">ستُشغَّل %1$d أغنية تاليًا</item>
         <item quantity="other">ستُشغَّل %1$d أغنية تاليًا</item>
@@ -664,7 +664,7 @@
     <plurals name="songs_added_to_queue">
         <item quantity="zero">أُضيفت %1$d أغنية إلى قائمة الانتظار</item>
         <item quantity="one">أُضيفت %1$d أغنية إلى قائمة الانتظار</item>
-        <item quantity="two">أُضيفت %1$d أغنيتان إلى قائمة الانتظار</item>
+        <item quantity="two">أُضيفت أغنيتان إلى قائمة الانتظار</item>
         <item quantity="few">أُضيفت %1$d أغانٍ إلى قائمة الانتظار</item>
         <item quantity="many">أُضيفت %1$d أغنية إلى قائمة الانتظار</item>
         <item quantity="other">أُضيفت %1$d أغنية إلى قائمة الانتظار</item>
@@ -672,7 +672,7 @@
     <plurals name="queue_removed_count">
         <item quantity="zero">أُزيلت %1$d أغنية</item>
         <item quantity="one">أُزيلت %1$d أغنية</item>
-        <item quantity="two">أُزيلت %1$d أغنيتان</item>
+        <item quantity="two">أُزيلت أغنيتان</item>
         <item quantity="few">أُزيلت %1$d أغانٍ</item>
         <item quantity="many">أُزيلت %1$d أغنية</item>
         <item quantity="other">أُزيلت %1$d أغنية</item>
@@ -683,7 +683,7 @@
     <plurals name="add_to_playlists_count">
         <item quantity="zero">أضف إلى %1$d قائمة تشغيل</item>
         <item quantity="one">أضف إلى %1$d قائمة تشغيل</item>
-        <item quantity="two">أضف إلى %1$d قائمتَي تشغيل</item>
+        <item quantity="two">أضف إلى قائمتَي تشغيل</item>
         <item quantity="few">أضف إلى %1$d قوائم تشغيل</item>
         <item quantity="many">أضف إلى %1$d قائمة تشغيل</item>
         <item quantity="other">أضف إلى %1$d قائمة تشغيل</item>
@@ -691,7 +691,7 @@
     <plurals name="added_to_playlists_notice">
         <item quantity="zero">أُضيفت إلى %1$d قائمة تشغيل</item>
         <item quantity="one">أُضيفت إلى %1$d قائمة تشغيل</item>
-        <item quantity="two">أُضيفت إلى %1$d قائمتَي تشغيل</item>
+        <item quantity="two">أُضيفت إلى قائمتَي تشغيل</item>
         <item quantity="few">أُضيفت إلى %1$d قوائم تشغيل</item>
         <item quantity="many">أُضيفت إلى %1$d قائمة تشغيل</item>
         <item quantity="other">أُضيفت إلى %1$d قائمة تشغيل</item>
@@ -700,7 +700,7 @@
     <plurals name="log_copied_line_count">
         <item quantity="zero">نُسخ السجل · %1$d سطر</item>
         <item quantity="one">نُسخ السجل · %1$d سطر</item>
-        <item quantity="two">نُسخ السجل · %1$d سطران</item>
+        <item quantity="two">نُسخ السجل · سطران</item>
         <item quantity="few">نُسخ السجل · %1$d أسطر</item>
         <item quantity="many">نُسخ السجل · %1$d سطرًا</item>
         <item quantity="other">نُسخ السجل · %1$d سطر</item>
@@ -717,7 +717,7 @@
     <string name="listenbrainz_token">رمز ListenBrainz</string>
     <string name="listenbrainz_token_description">الصق رمز مستخدم ListenBrainz لتفعيل التسجيل.</string>
     <string name="listening_history">سجل الاستماع</string>
-    <string name="lyrics_sources_order">تُجرَّب المصادر بهذا الترتيب. اسحب لإعادة ترتيبها. يفوز أول مصدر يحتوي على كلمات، ما لم تكن لكلمات مقطعًا بمقطع أولوية.</string>
+    <string name="lyrics_sources_order">تُجرَّب المصادر بهذا الترتيب. اسحب لإعادة ترتيبها. يفوز أول مصدر يحتوي على كلمات، ما لم تكن الأولوية للكلمات المتزامنة مقطعًا مقطعًا.</string>
     <string name="max_delay">أقصى تأخير</string>
     <string name="max_delay_subtitle">أقصى تأخير للتسجيل بالثواني</string>
     <string name="min_song_duration">الحد الأدنى لمدة الأغنية</string>
@@ -822,7 +822,7 @@
     <plurals name="minute_count">
         <item quantity="zero">%1$d دقيقة</item>
         <item quantity="one">%1$d دقيقة</item>
-        <item quantity="two">%1$d دقيقتان</item>
+        <item quantity="two">دقيقتان</item>
         <item quantity="few">%1$d دقائق</item>
         <item quantity="many">%1$d دقيقة</item>
         <item quantity="other">%1$d دقيقة</item>
@@ -883,7 +883,7 @@
     <plurals name="replay_minutes_unit">
         <item quantity="zero">%1$s دقيقة</item>
         <item quantity="one">%1$s دقيقة</item>
-        <item quantity="two">%1$s دقيقتان</item>
+        <item quantity="two">دقيقتان</item>
         <item quantity="few">%1$s دقائق</item>
         <item quantity="many">%1$s دقيقة</item>
         <item quantity="other">%1$s دقيقة</item>
@@ -915,7 +915,7 @@
     <plurals name="replay_artist_count">
         <item quantity="zero">%1$s فنان</item>
         <item quantity="one">%1$s فنان</item>
-        <item quantity="two">%1$s فنانان</item>
+        <item quantity="two">فنانان</item>
         <item quantity="few">%1$s فنانين</item>
         <item quantity="many">%1$s فنانًا</item>
         <item quantity="other">%1$s فنان</item>
@@ -923,7 +923,7 @@
     <plurals name="replay_play_count">
         <item quantity="zero">%1$s تشغيل</item>
         <item quantity="one">%1$s تشغيل</item>
-        <item quantity="two">%1$s تشغيل</item>
+        <item quantity="two">مرتان</item>
         <item quantity="few">%1$s تشغيل</item>
         <item quantity="many">%1$s تشغيل</item>
         <item quantity="other">%1$s تشغيل</item>
@@ -931,7 +931,7 @@
     <plurals name="replay_song_count">
         <item quantity="zero">%1$s أغنية</item>
         <item quantity="one">%1$s أغنية</item>
-        <item quantity="two">%1$s أغنيتان</item>
+        <item quantity="two">أغنيتان</item>
         <item quantity="few">%1$s أغانٍ</item>
         <item quantity="many">%1$s أغنية</item>
         <item quantity="other">%1$s أغنية</item>
@@ -1029,7 +1029,7 @@
     <plurals name="listening_month_count">
         <item quantity="zero">%1$d شهر من الاستماع</item>
         <item quantity="one">%1$d شهر من الاستماع</item>
-        <item quantity="two">%1$d شهران من الاستماع</item>
+        <item quantity="two">شهران من الاستماع</item>
         <item quantity="few">%1$d أشهر من الاستماع</item>
         <item quantity="many">%1$d شهرًا من الاستماع</item>
         <item quantity="other">%1$d شهر من الاستماع</item>
@@ -1138,7 +1138,7 @@
     <string name="listen_together_leave">مغادرة الجلسة</string>
     <string name="listen_together_leave_subtitle">يواصل الآخرون الاستماع</string>
     <string name="listen_together_reconnecting">جارٍ إعادة الاتصال…</string>
-    <string name="listen_together_syncing_clock">جارٍ قياس الساعة…</string>
+    <string name="listen_together_syncing_clock">جارٍ قياس فرق التوقيت…</string>
     <string name="listen_together_in_sync">متزامن · %1$d ms رحلة ذهاب وعودة</string>
     <string name="listen_together_custom_server_dialog_title">الانضمام إلى جلسة على خادم مخصص؟</string>
     <string name="listen_together_custom_server_dialog_message">تُستضاف هذه الجلسة على خادم خارجي:\n\n%1$s\n\nهل تريد تبديل خادم الجلسة والانضمام إلى الجلسة %2$s؟</string>
@@ -1206,7 +1206,7 @@
     <string name="loudness_normalization_subtitle">يوازن كل مقطع إلى ارتفاع الصوت نفسه</string>
     <string name="loudness_off_on_speaker">تعطيل على سماعة الهاتف</string>
     <string name="loudness_target">ارتفاع الصوت المستهدف</string>
-    <string name="loudness_target_subtitle">الهدوء يناسب السماعات؛ والارتفاع يناسب السيارة أو سماعة الهاتف</string>
+    <string name="loudness_target_subtitle">الصوت الأهدأ يناسب سماعات الرأس، والأعلى يناسب السيارة أو سماعة الهاتف</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">ارتفاع الصوت</string>
     <string name="pipeline_loudness_gain">الكسب</string>
@@ -1378,7 +1378,7 @@
     <string name="drive_account_header">حساب Google</string>
     <string name="drive_connect_failed">تعذّر الاتصال: %1$s</string>
     <string name="drive_connect">ربط Google Drive</string>
-    <string name="drive_connect_subtitle">اختر حسابًا على هذا الهاتف لإنشاء نسخة احتياطية عليه</string>
+    <string name="drive_connect_subtitle">اختر حسابًا على هذا الهاتف لحفظ النسخة الاحتياطية فيه</string>
     <string name="drive_sign_in_again_subtitle">أُزيل الوصول إلى Google Drive. سجّل الدخول مجددًا لمواصلة النسخ الاحتياطي.</string>
     <string name="drive_sign_in_again">تسجيل الدخول</string>
     <string name="drive_restore_header">استعادة</string>
@@ -1473,7 +1473,7 @@
     <plurals name="replay_year_played_times">
         <item quantity="zero">شُغّلت %1$s مرة</item>
         <item quantity="one">شُغّلت %1$s مرة</item>
-        <item quantity="two">شُغّلت %1$s مرتين</item>
+        <item quantity="two">شُغّلت مرتين</item>
         <item quantity="few">شُغّلت %1$s مرات</item>
         <item quantity="many">شُغّلت %1$s مرة</item>
         <item quantity="other">شُغّلت %1$s مرة</item>
@@ -1512,4 +1512,9 @@
     <string name="replay_year_summary_minutes">دقائق الاستماع</string>
     <string name="replay_year_mute">كتم صوت القصة</string>
     <string name="replay_year_unmute">إلغاء كتم صوت القصة</string>
+    <string name="no_downloaded_tracks">لا توجد أغانٍ منزّلة</string>
+    <string name="download_recovery_channel_name">استعادة التنزيلات</string>
+    <string name="download_recovery_channel_description">استئناف التنزيلات التي انقطعت بسبب إعادة التشغيل</string>
+    <string name="download_recovery_title">جارٍ استئناف التنزيلات</string>
+    <string name="download_recovery_text">جارٍ فحص قائمة الانتظار المتوقفة</string>
 </resources>

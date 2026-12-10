@@ -1598,4 +1598,9 @@
     <string name="replay_year_summary_minutes">Menit didengarkan</string>
     <string name="replay_year_mute">Bisukan cerita</string>
     <string name="replay_year_unmute">Bunyikan cerita</string>
+    <string name="no_downloaded_tracks">Tidak ada trek yang diunduh</string>
+    <string name="download_recovery_channel_name">Pemulihan unduhan</string>
+    <string name="download_recovery_channel_description">Melanjutkan unduhan yang terputus karena mulai ulang</string>
+    <string name="download_recovery_title">Melanjutkan unduhan</string>
+    <string name="download_recovery_text">Memeriksa antrean yang terputus</string>
 </resources>

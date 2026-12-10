@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import com.music.bitchord.ui.forRtlScript
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -526,7 +527,7 @@ private fun Headline(parts: List<HeadlineRun>) {
                 ) { append(run.text) }
             }
         },
-        style = MaterialTheme.typography.displayLarge,
+        style = MaterialTheme.typography.displayLarge.forRtlScript(),
         fontSize = 30.sp,
         lineHeight = 37.sp,
         modifier = Modifier.fillMaxWidth(),
@@ -680,7 +681,7 @@ private fun ColumnScope.Genres(summary: ReplaySummary, headline: List<HeadlineRu
     Spacer(Modifier.weight(1f))
     Text(
         text = lead.title,
-        style = MaterialTheme.typography.displayLarge,
+        style = MaterialTheme.typography.displayLarge.forRtlScript(),
         fontSize = 60.sp,
         lineHeight = 62.sp,
         fontWeight = FontWeight.W800,
@@ -742,7 +743,7 @@ private fun BigStat(value: String, label: String) {
     Column(Modifier.padding(bottom = 22.dp)) {
         Text(
             text = value,
-            style = MaterialTheme.typography.headlineLarge,
+            style = MaterialTheme.typography.headlineLarge.forRtlScript(),
             fontWeight = FontWeight.W800,
             color = Color.White,
         )

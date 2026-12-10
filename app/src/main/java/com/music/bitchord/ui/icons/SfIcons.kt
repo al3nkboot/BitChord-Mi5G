@@ -133,7 +133,7 @@ object SfIcons {
     val Animation: ImageVector by lazy { bold(SfSymbols.Monochrome.SFFigureWalkMotion) }
     val Appearance: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPaintbrushPointed) }
     val Apps: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSquareGrid2x2) }
-    val ArrowBack: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronBackward) }
+    val ArrowBack: ImageVector by lazy { mirrored(bold(SfSymbols.Monochrome.SFChevronBackward)) }
     val AutoAwesome: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSparkles) }
     val BarChart: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChartBar) }
     val Bluetooth: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeadphones) }
@@ -142,7 +142,7 @@ object SfIcons {
     val Brightness: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSunMax) }
     val Cached: ImageVector by lazy { bold(SfSymbols.Monochrome.SFArrowTrianglehead2Clockwise) }
     val Check: ImageVector by lazy { bold(SfSymbols.Monochrome.SFCheckmark) }
-    val ChevronRight: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight) }
+    val ChevronRight: ImageVector by lazy { mirrored(bold(SfSymbols.Monochrome.SFChevronRight)) }
     val Clock: ImageVector by lazy { bold(SfSymbols.Monochrome.SFClock) }
     val Cloud: ImageVector by lazy { bold(SfSymbols.Monochrome.SFIcloud) }
     val CloudUpload: ImageVector by lazy { bold(SfSymbols.Monochrome.SFIcloudAndArrowUp) }
@@ -218,7 +218,7 @@ object SfIcons {
     val Heart: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeart) }
     val HeartFill: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeartFill) }
     val Info: ImageVector by lazy { bold(SfSymbols.Monochrome.SFInfoCircle) }
-    val Open: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight) }
+    val Open: ImageVector by lazy { mirrored(bold(SfSymbols.Monochrome.SFChevronRight)) }
     val Pencil: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPencil) }
     val Pin: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPin) }
     val Play: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPlay) }
@@ -277,6 +277,20 @@ object SfIcons {
             content()
             clearGroup()
         }.build()
+    }
+
+    /**
+     * A symbol that points along the reading direction (back, disclosure). Setting
+     * autoMirror lets Compose flip it in RTL, so Arabic gets a right-pointing back
+     * chevron without a second drawing or a per-call-site modifier.
+     */
+    private fun mirrored(regular: ImageVector): ImageVector = canvas(
+        name = regular.name + ".rtl",
+        width = regular.viewportWidth,
+        height = regular.viewportHeight,
+        autoMirror = true,
+    ) {
+        copyInto(this, regular.root)
     }
 
     /** Grown by half the stroke on every side, which the added line reaches into. */

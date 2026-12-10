@@ -1604,4 +1604,9 @@
     <string name="replay_year_summary_minutes">Minutos escuchados</string>
     <string name="replay_year_mute">Silenciar la historia</string>
     <string name="replay_year_unmute">Activar el sonido de la historia</string>
+    <string name="no_downloaded_tracks">No hay pistas descargadas</string>
+    <string name="download_recovery_channel_name">Recuperación de descargas</string>
+    <string name="download_recovery_channel_description">Reanuda las descargas interrumpidas por un reinicio</string>
+    <string name="download_recovery_title">Reanudando descargas</string>
+    <string name="download_recovery_text">Comprobando la cola interrumpida</string>
 </resources>

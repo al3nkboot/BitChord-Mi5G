@@ -1627,4 +1627,9 @@
     <string name="replay_year_summary_minutes">Gehörte Minuten</string>
     <string name="replay_year_mute">Story stummschalten</string>
     <string name="replay_year_unmute">Story-Ton einschalten</string>
+    <string name="no_downloaded_tracks">Keine heruntergeladenen Titel</string>
+    <string name="download_recovery_channel_name">Download-Wiederherstellung</string>
+    <string name="download_recovery_channel_description">Setzt Downloads fort, die durch einen Neustart unterbrochen wurden</string>
+    <string name="download_recovery_title">Downloads werden fortgesetzt</string>
+    <string name="download_recovery_text">Unterbrochene Warteschlange wird geprüft</string>
 </resources>
