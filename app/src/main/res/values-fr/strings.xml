@@ -1633,4 +1633,9 @@
     <string name="replay_year_summary_minutes">Minutes écoutées</string>
     <string name="replay_year_mute">Couper le son de la story</string>
     <string name="replay_year_unmute">Réactiver le son de la story</string>
+    <string name="no_downloaded_tracks">Aucun titre téléchargé</string>
+    <string name="download_recovery_channel_name">Récupération des téléchargements</string>
+    <string name="download_recovery_channel_description">Reprend les téléchargements interrompus par un redémarrage</string>
+    <string name="download_recovery_title">Reprise des téléchargements</string>
+    <string name="download_recovery_text">Vérification de la file interrompue</string>
 </resources>

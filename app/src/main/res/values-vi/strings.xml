@@ -1538,4 +1538,9 @@
     <string name="replay_year_summary_minutes">Số phút đã nghe</string>
     <string name="replay_year_mute">Tắt tiếng câu chuyện</string>
     <string name="replay_year_unmute">Bật tiếng câu chuyện</string>
+    <string name="no_downloaded_tracks">Không có bài hát nào đã tải xuống</string>
+    <string name="download_recovery_channel_name">Khôi phục tải xuống</string>
+    <string name="download_recovery_channel_description">Tiếp tục các lượt tải bị gián đoạn do khởi động lại</string>
+    <string name="download_recovery_title">Đang tiếp tục tải xuống</string>
+    <string name="download_recovery_text">Đang kiểm tra hàng đợi bị gián đoạn</string>
 </resources>

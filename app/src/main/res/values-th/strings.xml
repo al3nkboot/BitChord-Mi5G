@@ -1604,4 +1604,9 @@
     <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
     <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
     <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+    <string name="no_downloaded_tracks">ไม่มีเพลงที่ดาวน์โหลด</string>
+    <string name="download_recovery_channel_name">กู้คืนการดาวน์โหลด</string>
+    <string name="download_recovery_channel_description">ดำเนินการดาวน์โหลดที่ถูกขัดจังหวะโดยการรีสตาร์ตต่อ</string>
+    <string name="download_recovery_title">กำลังดำเนินการดาวน์โหลดต่อ</string>
+    <string name="download_recovery_text">กำลังตรวจสอบคิวที่ถูกขัดจังหวะ</string>
 </resources>

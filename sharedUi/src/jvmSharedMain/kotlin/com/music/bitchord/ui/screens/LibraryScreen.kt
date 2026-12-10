@@ -4,6 +4,8 @@ import com.music.bitchord.sharedui.resources.*
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
@@ -37,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
+import com.music.bitchord.ui.forRtlScript
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -139,10 +142,16 @@ fun LibraryScreen(
         ) {
             if (showTitle) {
                 item {
+                    // Arabic is drawn in a fallback face where negative tracking
+                    // mis-measures the line and orphans the last letter; at this
+                    // size the heading is one line, so pin it to one in RTL.
+                    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     Text(
                         text = stringResource(Res.string.library),
-                        style = MaterialTheme.typography.displayLarge,
+                        style = MaterialTheme.typography.displayLarge.forRtlScript(),
                         color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = if (rtl) 1 else Int.MAX_VALUE,
+                        softWrap = !rtl,
                         modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
                     )
                 }

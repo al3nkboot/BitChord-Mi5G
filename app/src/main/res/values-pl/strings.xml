@@ -1679,4 +1679,9 @@
     <string name="replay_year_summary_minutes">Przesłuchane minuty</string>
     <string name="replay_year_mute">Wycisz historię</string>
     <string name="replay_year_unmute">Włącz dźwięk historii</string>
+    <string name="no_downloaded_tracks">Brak pobranych utworów</string>
+    <string name="download_recovery_channel_name">Odzyskiwanie pobierania</string>
+    <string name="download_recovery_channel_description">Wznawia pobierania przerwane przez restart</string>
+    <string name="download_recovery_title">Wznawianie pobierania</string>
+    <string name="download_recovery_text">Sprawdzanie przerwanej kolejki</string>
 </resources>

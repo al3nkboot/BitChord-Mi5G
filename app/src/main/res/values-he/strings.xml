@@ -1637,4 +1637,9 @@
     <string name="replay_year_summary_minutes">דקות האזנה</string>
     <string name="replay_year_mute">השתקת הסיפור</string>
     <string name="replay_year_unmute">ביטול השתקת הסיפור</string>
+    <string name="no_downloaded_tracks">אין שירים שהורדו</string>
+    <string name="download_recovery_channel_name">שחזור הורדות</string>
+    <string name="download_recovery_channel_description">מחדש הורדות שנקטעו בהפעלה מחדש</string>
+    <string name="download_recovery_title">מחדש הורדות</string>
+    <string name="download_recovery_text">בודק את התור שנקטע</string>
 </resources>

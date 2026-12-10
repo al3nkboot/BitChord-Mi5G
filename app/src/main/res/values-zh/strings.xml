@@ -1598,4 +1598,9 @@
     <string name="replay_year_summary_minutes">收听分钟数</string>
     <string name="replay_year_mute">将故事静音</string>
     <string name="replay_year_unmute">取消故事静音</string>
+    <string name="no_downloaded_tracks">没有已下载的曲目</string>
+    <string name="download_recovery_channel_name">下载恢复</string>
+    <string name="download_recovery_channel_description">继续因重启而中断的下载</string>
+    <string name="download_recovery_title">正在继续下载</string>
+    <string name="download_recovery_text">正在检查中断的队列</string>
 </resources>
