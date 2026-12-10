@@ -142,7 +142,7 @@ private fun huge(size: TextUnit) = Huge.copy(fontSize = size, lineHeight = size 
 /** A line that sets a card up, arriving word by word from the top of the card. */
 @Composable
 private fun SetupLine(text: String, start: Long = 120) {
-    KineticText(listOf(HeadlineRun(text, bold = true)), start = start, style = Setup)
+    KineticText(listOf(HeadlineRun(text, bold = true)), start = start, style = Setup.forRtlScript())
 }
 
 // ── Cards ───────────────────────────────────────────────────────────────────
@@ -360,7 +360,7 @@ private fun ColumnScope.Minutes(year: ReplayYear, accent: Color, confetti: List<
             )
             Text(
                 pluralStringResource(R.plurals.replay_year_minutes_word, summary.minutes.toInt().coerceAtLeast(0)),
-                style = huge(40.sp),
+                style = huge(40.sp).forRtlScript(),
                 color = accent,
                 modifier = Modifier.enter(clock, reveal + 250),
             )
@@ -380,7 +380,7 @@ private fun ColumnScope.Minutes(year: ReplayYear, accent: Color, confetti: List<
             HeadlineRun(" " + stringResource(R.string.replay_year_minutes_days_end), bold = false),
         ),
         start = landed + 450,
-        style = Setup.copy(fontSize = 26.sp, lineHeight = 30.sp),
+        style = Setup.copy(fontSize = 26.sp, lineHeight = 30.sp).forRtlScript(),
     )
 }
 
@@ -395,7 +395,7 @@ private fun ColumnScope.BusiestDay(year: ReplayYear, accent: Color) {
     Spacer(Modifier.height(10.dp))
     Text(
         formatDay(context, busiest),
-        style = huge(58.sp),
+        style = huge(58.sp).forRtlScript(),
         color = accent,
         modifier = Modifier.slam(clock, reveal, from = 2.2f),
     )
@@ -994,7 +994,7 @@ private fun SummaryStat(label: String, value: String, start: Long, modifier: Mod
     val clock = LocalSlideClock.current
     Column(modifier.enter(clock, start, fromScale = 0.7f)) {
         Text(label, style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.W700), color = Color.White.copy(alpha = 0.7f))
-        Text(value, style = huge(30.sp).copy(letterSpacing = (-0.8).sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(value, style = huge(30.sp).copy(letterSpacing = (-0.8).sp).forRtlScript(), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

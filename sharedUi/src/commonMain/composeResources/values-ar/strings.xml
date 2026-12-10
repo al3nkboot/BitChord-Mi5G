@@ -54,6 +54,34 @@
     <string name="lyrics_already_in_language">هذه الكلمات مكتوبة بـ%1$s أصلًا</string>
     <string name="lyrics_already_romanized">هذه الكلمات بالحروف اللاتينية بالفعل</string>
     <string name="lyrics_by">الكلمات: %1$s</string>
+    <string-array name="lyrics_intro_lines">
+        <item>الإيقاع يقترب</item>
+        <item>الأغنية تبدأ</item>
+        <item>تسخين</item>
+        <item>نضبط الجو</item>
+        <item>الباس أولًا، والكلمات لاحقًا</item>
+        <item>ترقّبها</item>
+        <item>اشعر بالتصاعد</item>
+        <item>النبض فقط الآن</item>
+        <item>اللازمة قادمة</item>
+        <item>دعها تتنفس</item>
+        <item>الغناء يبدأ الآن</item>
+        <item>أول النغمات وصلت</item>
+    </string-array>
+    <string-array name="lyrics_loading_lines">
+        <item>نجلب الكلمات</item>
+        <item>نبحث عن الكلمات</item>
+        <item>نجلب المقاطع</item>
+        <item>الكلمات تُحمَّل</item>
+        <item>نراجع ورقة الكلمات</item>
+        <item>نبحث في دفتر الأغاني</item>
+        <item>نرتّب الكلمات</item>
+        <item>الكلمات في الطريق</item>
+        <item>نفتّش الأرشيف</item>
+        <item>نجد الكلمات المناسبة</item>
+        <item>الكلمات تتجمّع</item>
+        <item>وجدناها تقريبًا</item>
+    </string-array>
     <string name="lyrics_not_available">الكلمات غير متاحة</string>
     <string name="lyrics_offset">إزاحة الكلمات</string>
     <string name="lyrics_offset_description">القيم الموجبة تؤخّر ظهور الكلمات</string>

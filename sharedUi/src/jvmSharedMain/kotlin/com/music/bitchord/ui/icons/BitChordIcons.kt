@@ -438,12 +438,24 @@ object BitChordIcons {
 
     /** Plain chevron — a disclosure hint, not a directional arrow. */
     val ChevronRight: ImageVector by lazy {
+        // A disclosure chevron follows the reading direction.
+        chevronRight("bc_chevron_right", autoMirror = true)
+    }
+
+    /**
+     * The same chevron without auto-mirroring, for callers that flip it
+     * themselves in an RTL layout and would otherwise flip it twice.
+     */
+    val ChevronRightFixed: ImageVector by lazy {
+        chevronRight("bc_chevron_right_fixed", autoMirror = false)
+    }
+
+    private fun chevronRight(name: String, autoMirror: Boolean): ImageVector =
         ImageVector.Builder(
-            name = "bc_chevron_right",
+            name = name,
             defaultWidth = 24.dp, defaultHeight = 24.dp,
             viewportWidth = 24f, viewportHeight = 24f,
-            // A disclosure chevron follows the reading direction.
-            autoMirror = true,
+            autoMirror = autoMirror,
         ).apply {
             path(
                 stroke = stroke,
@@ -456,7 +468,6 @@ object BitChordIcons {
                 lineTo(9.5f, 17.8f)
             }
         }.build()
-    }
 
     /**
      * The player's like control, in two weights.

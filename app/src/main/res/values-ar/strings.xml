@@ -241,7 +241,7 @@
     <string name="dolby_atmos_unavailable">لا يستطيع هذا الجهاز تشغيل Atmos، لذا تُشغَّل هذه الأغاني بنسختها المعتادة</string>
     <string name="spatial_audio">الصوت المكاني</string>
     <string name="spatial_audio_subtitle">يوسّع المقاطع الاستيريو لإحساس أكثر غمرًا</string>
-    <string name="spatial_audio_atmos_subtitle">Dolby Atmos صوت محيطي أصلًا</string>
+    <string name="spatial_audio_atmos_subtitle">متوقف مؤقتًا لهذا المقطع — Dolby Atmos صوت محيطي أصلًا</string>
     <string name="animated_cover_cellular">تشغيل الغلاف المتحرك عبر بيانات الهاتف</string>
     <string name="replay">Replay</string>
     <string name="replay_subtitle">أغانيك وفنانيك وألبوماتك وأنواعك الأعلى</string>
@@ -316,7 +316,7 @@
     <string name="content_preferences">تفضيلات المحتوى</string>
     <string name="hide_recents">إخفاء الأحدث</string>
     <string name="hide_home_videos">إخفاء الفيديوهات من الرئيسية</string>
-    <string name="hide_home_videos_subtitle">تُخفى أيضًا الأقسام التي تحتوي على فيديوهات فقط</string>
+    <string name="hide_home_videos_subtitle">تُخفى أيضًا الأقسام التي تحتوي على فيديوهات فقط. يظل البحث والفنانون وقوائم التشغيل تعرضها</string>
     <string name="hide_top_picks">إخفاء أفضل الاختيارات لك</string>
     <string name="hide_home_moods">إخفاء اعثر على مزاجك</string>
     <string name="square_video_thumbnails">صور مصغّرة مربعة للفيديوهات</string>
@@ -350,7 +350,7 @@
     <string name="equalizer_bitstream_footer">يعمل المعادل على الصوت المفكوك. يُمرَّر هذا المقطع كتيار بتّات ليفكّ جهازك ترميزه، لذا لا توجد عينات هنا لتصفيتها.</string>
     <string name="system_equalizer">معادل صوت النظام</string>
     <string name="system_equalizer_subtitle">لوحة جهازك الخاصة</string>
-    <string name="system_equalizer_footer">استعمال المعادلين معًا يجمع تأثيرهما</string>
+    <string name="system_equalizer_footer">يعمل بعد معادل BitChord على جلسة الصوت بأكملها. استعمال المعادلين معًا يجمع تأثيرهما.</string>
     <string name="eq_preset_flat">مسطّح</string>
     <string name="eq_preset_acoustic">أكوستيك</string>
     <string name="eq_preset_bass_boost">تعزيز الجهير</string>
@@ -717,7 +717,7 @@
     <string name="listenbrainz_token">رمز ListenBrainz</string>
     <string name="listenbrainz_token_description">الصق رمز مستخدم ListenBrainz لتفعيل التسجيل.</string>
     <string name="listening_history">سجل الاستماع</string>
-    <string name="lyrics_sources_order">…ما لم تكن الأولوية للكلمات المتزامنة مقطعًا صوتيًا</string>
+    <string name="lyrics_sources_order">تُجرَّب المصادر بهذا الترتيب. اسحب لإعادة ترتيبها. يفوز أول مصدر يحتوي على كلمات، ما لم تكن الأولوية للكلمات المتزامنة مقطعًا مقطعًا.</string>
     <string name="max_delay">أقصى تأخير</string>
     <string name="max_delay_subtitle">أقصى تأخير للتسجيل بالثواني</string>
     <string name="min_song_duration">الحد الأدنى لمدة الأغنية</string>
@@ -1514,7 +1514,7 @@
     <string name="replay_year_unmute">إلغاء كتم صوت القصة</string>
     <string name="no_downloaded_tracks">لا توجد أغانٍ منزّلة</string>
     <string name="download_recovery_channel_name">استعادة التنزيلات</string>
-    <string name="download_recovery_channel_description">استئناف التنزيلات التي انقطع بسبب إعادة التشغيل</string>
+    <string name="download_recovery_channel_description">استئناف التنزيلات التي انقطعت بسبب إعادة التشغيل</string>
     <string name="download_recovery_title">جارٍ استئناف التنزيلات</string>
     <string name="download_recovery_text">جارٍ فحص قائمة الانتظار المتوقفة</string>
 </resources>

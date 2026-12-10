@@ -58,6 +58,21 @@ class SharedUiLocaleStringsTest {
             return out
         }
 
+        /** name → items, for `<string-array>` resources. */
+        private fun stringArrays(locale: String): Map<String, List<String>> {
+            val doc = parse(File(composeResources, "$locale/strings.xml"))
+            val nodes = doc.getElementsByTagName("string-array")
+            val out = LinkedHashMap<String, List<String>>()
+            for (i in 0 until nodes.length) {
+                val array = nodes.item(i) as Element
+                val items = array.getElementsByTagName("item")
+                out[array.getAttribute("name")] = (0 until items.length).map { index ->
+                    (items.item(index) as Element).textContent ?: ""
+                }
+            }
+            return out
+        }
+
         private val english: Map<String, String> by lazy { entries("values") }
         private val arabic: Map<String, String> by lazy { entries("values-ar") }
     }
@@ -76,5 +91,19 @@ class SharedUiLocaleStringsTest {
             placeholders(english.getValue(key)) != placeholders(arabic[key].orEmpty())
         }
         assertEquals("sharedUi keys whose Arabic drops or adds a placeholder", emptyList<String>(), mismatched)
+    }
+
+    @Test
+    fun arabicKeepsEveryStringArray() {
+        val englishArrays = stringArrays("values")
+        val arabicArrays = stringArrays("values-ar")
+        val missing = englishArrays.keys - arabicArrays.keys
+        assertTrue("sharedUi string-arrays with no Arabic: $missing", missing.isEmpty())
+        for ((name, englishItems) in englishArrays) {
+            val arabicItems = arabicArrays[name].orEmpty()
+            assertEquals("Arabic $name item count", englishItems.size, arabicItems.size)
+            val blank = arabicItems.withIndex().filter { it.value.isBlank() }.map { it.index }
+            assertTrue("Arabic $name has blank items at $blank", blank.isEmpty())
+        }
     }
 }
