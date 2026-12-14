@@ -1,5 +1,23 @@
 <div dir="rtl">
 
+# الإصدار ٠٫٢٫٢
+
+- **بيانات دخولك محفوظة بتشفير دائمًا:** صارت بيانات تسجيل الدخول تُحفظ مشفّرة في كل الأحوال، وهذا أكثر أمانًا لحسابك.
+- **تطبيق أخف وأنظف:** أُزيل ما تبقّى من أكواد الميزات المحذوفة سابقًا.
+- **حجم أصغر:** صار ملف التطبيق أصغر قليلًا.
+
+</div>
+
+---
+
+## 0.2.2 (English)
+
+- Login data is now always stored encrypted, even on devices where the encrypted store fails.
+- Leftover code from previously removed features was cleaned out.
+- Slightly smaller download size.
+
+<div dir="rtl">
+
 # الإصدار ٠٫٢٫١
 
 - **ترجمة عربية أفضل:** أصبحت معظم شاشات التطبيق مترجمة إلى العربية بدل ظهورها بالإنجليزية، مثل المكتبة والبحث والمشغّل وقائمة الانتظار والكلمات.

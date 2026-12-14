@@ -182,7 +182,7 @@ fun LibraryScreen(
                         onItemClick = onShelfItemClick,
                         onItemLongPress = onShelfItemLongPress,
                         onNewPlaylist = onNewPlaylist,
-                                                onShowAll = { onShowAll(emptyPlaylists) },
+                        onShowAll = { onShowAll(emptyPlaylists) },
                     )
                 }
                 item {
@@ -213,7 +213,7 @@ fun LibraryScreen(
                                 onItemClick = onShelfItemClick,
                                 onItemLongPress = onShelfItemLongPress,
                                 onNewPlaylist = onNewPlaylist,
-                                                                onShowAll = { onShowAll(emptyPlaylists) },
+                                onShowAll = { onShowAll(emptyPlaylists) },
                             )
                         }
                     }
@@ -226,7 +226,7 @@ fun LibraryScreen(
                                     onItemClick = onShelfItemClick,
                                     onItemLongPress = onShelfItemLongPress,
                                     onNewPlaylist = onNewPlaylist,
-                                                                        onShowAll = { onShowAll(pinnedFirst) },
+                                    onShowAll = { onShowAll(pinnedFirst) },
                                     pinnedPlaylists = pinnedPlaylists,
                                 )
                             } else {
