@@ -120,8 +120,9 @@ object AddonAuth {
         // those same names, the old plaintext entries read back as missing
         // (users lose their tester code) and stay on disk in clear. Passed as
         // the plain name instead, EncryptedPrefs moves them in, verifies the
-        // copy, deletes the plain file, and still falls back to that same file
-        // on a device whose Keystore is unusable.
+        // copy, and deletes the plain file only after that copy verifies; on
+        // a device whose Keystore is unusable the store fails closed to
+        // memory and the plain file is left untouched for a later launch.
         testerPrefs = EncryptedPrefs.open(context, "bitchord_tester_secure", "bitchord_tester")
         val p = EncryptedPrefs.open(context, "bitchord_addon_auth_secure", "bitchord_addon_auth")
         prefs = p

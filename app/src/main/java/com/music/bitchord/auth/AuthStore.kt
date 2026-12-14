@@ -11,8 +11,9 @@ import android.content.SharedPreferences
  * to the account, so it doesn't go in the plain prefs other credentials use.
  *
  * A restored file whose keyset this device can't unwrap is recreated, and a
- * Keystore that can't be used at all degrades to plain prefs rather than
- * crashing on launch; see [EncryptedPrefs]. Kept out of backups for the first
+ * Keystore that can't be used at all fails closed to an in-memory store
+ * rather than writing credentials in plaintext; see [EncryptedPrefs]. Kept
+ * out of backups for the first
  * reason, in backup_rules.xml and data_extraction_rules.xml.
  */
 class AuthStore(context: Context) {

@@ -20,7 +20,11 @@ import com.music.bitchord.data.DebugLog as Log
  * plain fallback collected meanwhile is moved back in.
  *
  * A Keystore that can't be used at all, which a handful of OEM builds ship,
- * still degrades to the plain file rather than failing launch.
+ * fails closed: the store lives in memory for this process only, so nothing
+ * credential-shaped is ever written in plaintext and the user signs in again
+ * on the next launch. A plain file left by the old fallback is neither read
+ * nor deleted in that state; it is moved in (and only then deleted) on the
+ * first launch where the encrypted store opens.
  */
 internal object EncryptedPrefs {
 
@@ -51,16 +55,16 @@ internal object EncryptedPrefs {
             val staleKeyset = isUnverifiable(e) &&
                 context.getSharedPreferences(name, Context.MODE_PRIVATE).contains(KEYSET_ENTRY)
             if (!staleKeyset) {
-                Log.w(TAG, "EncryptedSharedPreferences unavailable for $name, falling back: ${describe(e)}")
-                return context.getSharedPreferences(plainName, Context.MODE_PRIVATE)
+                Log.w(TAG, "EncryptedSharedPreferences unavailable for $name, failing closed: ${describe(e)}")
+                return EphemeralPrefs()
             }
             Log.w(TAG, "$name's keyset no longer matches this device's Keystore (${describe(e)}); recreating it")
             context.deleteSharedPreferences(name)
             try {
                 create(context, name)
             } catch (retry: Throwable) {
-                Log.w(TAG, "$name could not be recreated, falling back: ${describe(retry)}")
-                return context.getSharedPreferences(plainName, Context.MODE_PRIVATE)
+                Log.w(TAG, "$name could not be recreated, failing closed: ${describe(retry)}")
+                return EphemeralPrefs()
             }
         }
         moveIn(context, plainName, encrypted, name)
@@ -130,4 +134,63 @@ internal object EncryptedPrefs {
 
     private fun causes(e: Throwable): List<Throwable> =
         generateSequence(e) { it.cause?.takeIf { cause -> cause !== it } }.take(8).toList()
+}
+
+/**
+ * In-memory [SharedPreferences] for the fail-closed path: values live for
+ * this process only and are never written to disk, plaintext or otherwise.
+ */
+internal class EphemeralPrefs : SharedPreferences {
+    private val values = HashMap<String, Any?>()
+    private val listeners = mutableListOf<SharedPreferences.OnSharedPreferenceChangeListener>()
+
+    @Synchronized override fun getAll(): Map<String, *> = HashMap(values)
+    @Synchronized override fun getString(key: String, defValue: String?): String? =
+        values[key] as? String ?: defValue
+    @Synchronized override fun getStringSet(key: String, defValues: MutableSet<String>?): MutableSet<String>? =
+        (values[key] as? Set<*>)?.filterIsInstance<String>()?.toMutableSet() ?: defValues
+    @Synchronized override fun getInt(key: String, defValue: Int): Int = values[key] as? Int ?: defValue
+    @Synchronized override fun getLong(key: String, defValue: Long): Long = values[key] as? Long ?: defValue
+    @Synchronized override fun getFloat(key: String, defValue: Float): Float = values[key] as? Float ?: defValue
+    @Synchronized override fun getBoolean(key: String, defValue: Boolean): Boolean =
+        values[key] as? Boolean ?: defValue
+    @Synchronized override fun contains(key: String): Boolean = values.containsKey(key)
+    override fun edit(): SharedPreferences.Editor = Editor()
+    @Synchronized override fun registerOnSharedPreferenceChangeListener(
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
+    ) { listeners.add(listener) }
+    @Synchronized override fun unregisterOnSharedPreferenceChangeListener(
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
+    ) { listeners.remove(listener) }
+
+    private inner class Editor : SharedPreferences.Editor {
+        private val pending = HashMap<String, Any?>()
+        private var clearAll = false
+        override fun putString(key: String, value: String?) = apply { pending[key] = value }
+        override fun putStringSet(key: String, values: MutableSet<String>?) =
+            apply { pending[key] = values?.toSet() }
+        override fun putInt(key: String, value: Int) = apply { pending[key] = value }
+        override fun putLong(key: String, value: Long) = apply { pending[key] = value }
+        override fun putFloat(key: String, value: Float) = apply { pending[key] = value }
+        override fun putBoolean(key: String, value: Boolean) = apply { pending[key] = value }
+        override fun remove(key: String) = apply { pending[key] = null }
+        override fun clear() = apply { clearAll = true }
+        override fun commit(): Boolean { applyChanges(); return true }
+        override fun apply() = applyChanges()
+        private fun applyChanges() {
+            val changed: List<String>
+            val toNotify: List<SharedPreferences.OnSharedPreferenceChangeListener>
+            synchronized(this@EphemeralPrefs) {
+                if (clearAll) values.clear()
+                for ((key, value) in pending) {
+                    if (value == null) values.remove(key) else values[key] = value
+                }
+                changed = pending.keys.toList()
+                toNotify = listeners.toList()
+            }
+            for (listener in toNotify) for (key in changed) {
+                listener.onSharedPreferenceChanged(this@EphemeralPrefs, key)
+            }
+        }
+    }
 }
