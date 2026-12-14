@@ -89,7 +89,6 @@ fun LibraryScreen(
     onShelfItemClick: (ShelfItem) -> Unit,
     onShelfItemLongPress: (ShelfItem) -> Unit,
     onNewPlaylist: () -> Unit,
-    onImportSpotifyPlaylist: (() -> Unit)? = null,
     /**
      * A shelf's "Show all" — every shelf's row here stops at five cards (see
      * [LibraryGridShelf]), so this is the only way to reach whatever didn't
@@ -183,8 +182,7 @@ fun LibraryScreen(
                         onItemClick = onShelfItemClick,
                         onItemLongPress = onShelfItemLongPress,
                         onNewPlaylist = onNewPlaylist,
-                        onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                        onShowAll = { onShowAll(emptyPlaylists) },
+                                                onShowAll = { onShowAll(emptyPlaylists) },
                     )
                 }
                 item {
@@ -215,8 +213,7 @@ fun LibraryScreen(
                                 onItemClick = onShelfItemClick,
                                 onItemLongPress = onShelfItemLongPress,
                                 onNewPlaylist = onNewPlaylist,
-                                onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                                onShowAll = { onShowAll(emptyPlaylists) },
+                                                                onShowAll = { onShowAll(emptyPlaylists) },
                             )
                         }
                     }
@@ -229,8 +226,7 @@ fun LibraryScreen(
                                     onItemClick = onShelfItemClick,
                                     onItemLongPress = onShelfItemLongPress,
                                     onNewPlaylist = onNewPlaylist,
-                                    onImportSpotifyPlaylist = onImportSpotifyPlaylist,
-                                    onShowAll = { onShowAll(pinnedFirst) },
+                                                                        onShowAll = { onShowAll(pinnedFirst) },
                                     pinnedPlaylists = pinnedPlaylists,
                                 )
                             } else {
@@ -328,7 +324,6 @@ private fun PlaylistShelf(
     onItemClick: (ShelfItem) -> Unit,
     onItemLongPress: (ShelfItem) -> Unit,
     onNewPlaylist: () -> Unit,
-    onImportSpotifyPlaylist: (() -> Unit)? = null,
     onShowAll: () -> Unit,
     pinnedPlaylists: List<String> = emptyList(),
 ) {
@@ -340,15 +335,6 @@ private fun PlaylistShelf(
                 subtitle = stringResource(Res.string.saved_to_youtube_music),
                 onClick = onNewPlaylist,
             )
-            if (onImportSpotifyPlaylist != null) {
-                NewShelfCard(
-                    icon = BitChordIcons.Download,
-                    label = stringResource(Res.string.import_spotify),
-                    subtitle = stringResource(Res.string.import_spotify_subtitle),
-                    onClick = onImportSpotifyPlaylist,
-                    logo = Res.drawable.spotify_logo,
-                )
-            }
         }
     }
 

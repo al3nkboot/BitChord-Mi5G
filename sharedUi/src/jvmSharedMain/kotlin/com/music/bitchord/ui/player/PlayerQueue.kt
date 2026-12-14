@@ -229,8 +229,8 @@ internal class QueueTracks(
 internal fun splitQueue(queue: List<Song>, currentIndex: Int, showHistory: Boolean = false): QueueTracks {
     if (currentIndex !in queue.indices) return QueueTracks.EMPTY
     // Keyed by the entry's own id, so a row keeps its identity through a reorder.
-    // Entries without one (a party's tracks, a queue restored from before ids
-    // existed) fall back to the song plus how many times it has come up so far
+    // Entries without one (a queue restored from before ids existed) fall back
+    // to the song plus how many times it has come up so far
     // — never its position, which changes on every swap and would end the drag.
     val seen = HashMap<String, Int>()
     val occurrence = IntArray(queue.size) { i ->
@@ -341,10 +341,7 @@ internal fun InlineQueue(
     queue: List<Song>,
     currentIndex: Int,
     autoplayEnabled: Boolean,
-    /**
-     * Read-only: the party's running order is the host's while this is set, so
-     * the queue is here to be looked at and scrolled, not worked.
-     */
+    /** Read-only while this is set: the queue is looked at, not worked. */
     controlsLocked: Boolean,
     hazeState: HazeState,
     onJumpTo: (Int) -> Unit,
@@ -1001,7 +998,7 @@ private class QueueDrag(private val listState: LazyListState) {
     var tracks = QueueTracks.EMPTY
     var onMove: (Int, Int) -> Unit = { _, _ -> }
 
-    /** See [PartySync.beginQueueDrag]: a jam hears about the reorder once, on drop. */
+    /** A drag started or stopped, so the caller hears about a reorder once. */
     var onActiveChange: (Boolean) -> Unit = {}
 
     /** [QUEUE_EDGE_SCROLL_ZONE] and [QUEUE_EDGE_SCROLL_SPEED], in pixels. */

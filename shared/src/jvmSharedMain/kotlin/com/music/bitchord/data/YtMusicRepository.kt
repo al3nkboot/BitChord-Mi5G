@@ -11,11 +11,9 @@ import com.music.bitchord.data.model.ArtistPage
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeFeed
 import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.KeyedMix
 import com.music.bitchord.data.model.LibraryPage
 import com.music.bitchord.data.model.LibraryState
 import com.music.bitchord.data.model.LikeStatus
-import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.playlistMoves
 import com.music.bitchord.data.model.PlaylistPrivacy
 import com.music.bitchord.data.model.SearchFilter
@@ -300,16 +298,7 @@ object YtMusicRepository {
     private suspend fun shelvesOf(browseId: String): List<HomeShelf> =
         InnertubeParser.parseHome(Innertube.browse(browseId))
 
-    /** The server-defined mood and genre categories used by Explore. */
-    suspend fun moodAndGenres(): Result<List<MoodGenreSection>> = call("moods-and-genres") {
-        InnertubeParser.parseMoodAndGenres(Innertube.browse("FEmusic_moods_and_genres"))
-    }
-
-    /**
-     * The playlist shelves behind one mood/genre category. This result also
-     * supplies its tile artwork, so caching it avoids a second request when a
-     * user taps a category whose cover has already appeared.
-     */
+    /** The playlist shelves behind one mood/genre category, cached. */
     suspend fun moodGenreShelves(browseId: String, params: String?): Result<List<HomeShelf>> {
         val key = "$browseId:${params.orEmpty()}"
         moodGenreShelfCache[key]?.let { return Result.success(it) }
@@ -317,14 +306,6 @@ object YtMusicRepository {
             InnertubeParser.parseHome(Innertube.browse(browseId, params))
         }.also { result -> result.getOrNull()?.let { moodGenreShelfCache.putIfAbsent(key, it) } }
     }
-
-    /** A category card borrows the first real cover from the playlists it opens. */
-    suspend fun moodGenreArtwork(browseId: String, params: String?): Result<String?> =
-        moodGenreShelves(browseId, params).map { shelves ->
-            shelves.asSequence().flatMap { it.items.asSequence() }
-                .mapNotNull(ShelfItem::thumbnailUrl)
-                .firstOrNull()
-        }
 
     /** One page of a search response, with the token for its next page if present. */
     data class SearchPage(
@@ -1210,47 +1191,6 @@ object YtMusicRepository {
     suspend fun mixedForYou(): Result<List<ShelfItem>> = call("mixedForYou") {
         if (Innertube.cookie == null) return@call emptyList()
         InnertubeParser.parseTwoRowItemsDeep(Innertube.browse("FEmusic_mixed_for_you"))
-    }
-
-    /**
-     * [mixedForYou], each card beside its English title.
-     *
-     * The page says what kind of mix a card is only in its title ("Discover
-     * Mix", "Chill Mix 2"), and YouTube translates those titles. So the page is
-     * read twice when the app is in another language: once in that language,
-     * to show, and once in English, to sort by — the two matched up by the
-     * mix's playlist id, which is the same in both. In English the one request
-     * serves for both. If the English read fails, or a card is missing from
-     * it, that card's own title stands in.
-     */
-    suspend fun mixedForYouKeyed(): Result<List<KeyedMix>> = call("mixedForYouKeyed") {
-        if (Innertube.cookie == null) return@call emptyList()
-        coroutineScope {
-            val shown = async {
-                InnertubeParser.parseTwoRowItemsDeep(Innertube.browse("FEmusic_mixed_for_you"))
-            }
-            val english = if (Innertube.currentLanguage.startsWith("en")) {
-                null
-            } else {
-                async {
-                    try {
-                        InnertubeParser.parseTwoRowItemsDeep(
-                            Innertube.browse("FEmusic_mixed_for_you", language = "en"),
-                        )
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Log.w(TAG, "mixedForYou in English failed; sorting by shown titles: ${e.message}")
-                        null
-                    }
-                }
-            }
-            val items = shown.await()
-            val englishTitles = english?.await().orEmpty()
-                .associate { (it.browseId ?: it.title) to it.title }
-            items.map { KeyedMix(it, englishTitles[it.browseId ?: it.title] ?: it.title) }
-                .also { mixes -> Log.d(TAG, "mixedForYou: ${mixes.joinToString { it.englishTitle }}") }
-        }
     }
 
     /**

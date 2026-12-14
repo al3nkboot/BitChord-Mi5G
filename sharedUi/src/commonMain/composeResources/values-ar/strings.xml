@@ -10,7 +10,6 @@
     <string name="automix_not_supported_video">Automix غير مدعوم في الأغاني المصوّرة</string>
     <string name="best_part">أفضل جزء</string>
     <string name="best_part_description">الانتقال إلى أفضل جزء</string>
-    <string name="automix_stopped_in_party">Automix: توقف في الاستماع الجماعي</string>
     <string name="autoplay">التشغيل التلقائي</string>
     <string name="autoplay_empty_description">سيستمر تشغيل موسيقى مشابهة</string>
     <string name="autoplay_off">التشغيل التلقائي متوقف</string>
@@ -22,8 +21,6 @@
     <string name="cast_casting">جارٍ البثّ</string>
     <string name="cast_connecting">جارٍ الاتصال…</string>
     <string name="cast_row_subtitle">Chromecast ومكبرات Google Cast</string>
-    <string name="watch_output">الساعة</string>
-    <string name="watch_output_subtitle">التشغيل على مكبر الساعة أو سماعاتها</string>
     <string name="channel_count">%1$d قناة</string>
     <string name="choose_lyrics_provider">اختر مصدر الكلمات</string>
     <string name="clear">مسح</string>
@@ -39,16 +36,6 @@
     <string name="increase_lyrics_offset">زيادة إزاحة الكلمات</string>
     <string name="instrumental">موسيقى بلا كلمات</string>
     <string name="like">إعجاب</string>
-    <string name="listen_together">الاستماع معًا</string>
-    <string name="listen_together_away">غائب — مقعده محفوظ</string>
-    <string name="listen_together_host">المضيف</string>
-    <string name="listen_together_in_party">في جلسة · %1$s</string>
-    <string name="listen_together_jam">جلسة %1$s</string>
-    <string name="listen_together_jam_unnamed">الاستماع الجماعي</string>
-    <string name="listen_together_manage">إدارة</string>
-    <string name="listen_together_open">الاستماع الجماعي</string>
-    <string name="listen_together_open_count">الاستماع الجماعي · %1$d</string>
-    <string name="listen_together_you">أنت</string>
     <string name="mixing">جارٍ المزج</string>
     <string name="lossless">دون فقدان</string>
     <string name="lyrics_already_in_language">هذه الكلمات مكتوبة بـ%1$s أصلًا</string>
@@ -109,7 +96,6 @@
     <string name="open_lyrics">الكلمات</string>
     <string name="pause">إيقاف مؤقت</string>
     <string name="play">تشغيل</string>
-    <string name="played_by">بأداء %1$s</string>
     <string name="playing_from">يُشغَّل من %1$s</string>
     <string name="playing_radio">تشغيل راديو %1$s</string>
     <string name="queue">قائمة الانتظار</string>
@@ -144,7 +130,6 @@
     <string name="card_views_format">%1$s مشاهدة</string>
     <string name="clear_search">مسح البحث</string>
     <string name="downloaded">تم التنزيل</string>
-    <string name="explore">استكشاف</string>
     <string name="library">المكتبة</string>
     <string name="library_sign_in_description">سجّل الدخول إلى حساب Google لعرض الأغاني التي أعجبتك وقوائم التشغيل وسجل YouTube Music.</string>
     <string name="new_playlist">قائمة تشغيل جديدة</string>
@@ -205,13 +190,9 @@
     <string name="your_listening_experience">تجربة استماعك</string>
     <string name="default_replay_holder">مستمع BitChord</string>
     <string name="member_since">عضو منذ</string>
-    <string name="import_spotify">استيراد Spotify</string>
-    <string name="import_spotify_subtitle">من رابط قائمة تشغيل</string>
     <string name="sign_in_with_google">تسجيل الدخول بـGoogle</string>
     <string name="top_picks_for_you">أفضل اختيارات لك</string>
     <string name="top_pick_made_for_you">مختارة لك</string>
-    <string name="mixes_yours">مزجاتك</string>
-    <string name="mixes_none">لا مزجات بعد. واصل الاستماع ليصنع لك YouTube Music بعضها.</string>
     <string name="top_pick_mood_for_you">مزاجك</string>
     <string name="top_pick_featuring">بمشاركة %1$s</string>
     <string name="top_pick_and_similar">%1$s وفنانون مشابهون</string>

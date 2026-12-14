@@ -100,7 +100,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val disableBlendEffects get() = AppSettings.disableBlendEffects
         override val showNerdStats get() = AppSettings.showNerdStats
         override val showBestPart get() = AppSettings.showBestPart
-        override val showListenTogetherButton = MutableStateFlow(false)
         override val smartAnalysis get() = AppSettings.smartAnalysis
         override val automixDetail get() = AppSettings.automixDetail
         override val smartFadeEnabled get() = AppSettings.smartFadeEnabled
@@ -185,10 +184,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
             AudioOutputStatus.current.value.toOutputFormat(BitPerfectOutput.status.value),
         )
     }
-
-    // The app has no group-listening sessions, so the shared player's party
-    // surfaces stay in their neutral, out-of-party state.
-    override val party: StateFlow<PartyUi> = MutableStateFlow(PartyUi())
 
     override suspend fun translateLyrics(
         trackId: String,

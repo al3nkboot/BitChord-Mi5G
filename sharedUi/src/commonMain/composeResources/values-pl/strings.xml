@@ -8,7 +8,6 @@
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">Automix · ten utwór: %1$s · następny: %2$s</string>
     <string name="automix_not_supported_video">Automix nie jest obsługiwany dla utworów wideo</string>
-    <string name="automix_stopped_in_party">Automix: zatrzymany podczas wspólnego słuchania</string>
     <string name="autoplay">Autoodtwarzanie</string>
     <string name="autoplay_empty_description">Podobna muzyka będzie nadal odtwarzana</string>
     <string name="autoplay_off">Autoodtwarzanie wyłączone</string>
@@ -35,16 +34,6 @@
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="instrumental">Instrumentalny</string>
     <string name="like">Lubię</string>
-    <string name="listen_together">Słuchajcie razem</string>
-    <string name="listen_together_away">Poza zasięgiem — miejsce jest trzymane</string>
-    <string name="listen_together_host">Gospodarz</string>
-    <string name="listen_together_in_party">W imprezie · %1$s</string>
-    <string name="listen_together_jam">Jam użytkownika %1$s</string>
-    <string name="listen_together_jam_unnamed">Wspólne słuchanie</string>
-    <string name="listen_together_manage">Zarządzaj</string>
-    <string name="listen_together_open">Słuchajcie razem</string>
-    <string name="listen_together_open_count">Wspólne słuchanie · %1$d</string>
-    <string name="listen_together_you">Ty</string>
     <string name="mixing">Miksowanie</string>
     <string name="lossless">Lossless</string>
     <string name="lyrics_already_in_language">Ten tekst jest już w języku %1$s</string>
@@ -104,7 +93,6 @@
     <string name="open_lyrics">Lyrics</string>
     <string name="pause">Wstrzymaj</string>
     <string name="play">Odtwórz</string>
-    <string name="played_by">Played by %1$s</string>
     <string name="playing_from">Playing from %1$s</string>
     <string name="playing_radio">Odtwarzanie radia %1$s</string>
     <string name="queue">Kolejka</string>
@@ -138,7 +126,6 @@
     <string name="card_views_format">%1$s wyświetleń</string>
     <string name="clear_search">Wyczyść wyszukiwanie</string>
     <string name="downloaded">Pobrane</string>
-    <string name="explore">Odkrywaj</string>
     <string name="library">Biblioteka</string>
     <string name="library_sign_in_description">Zaloguj się na swoje konto Google, aby zobaczyć polubione piosenki, playlisty i historię YouTube Music.</string>
     <string name="new_playlist">Nowa playlista</string>
@@ -193,8 +180,6 @@
     <string name="your_listening_experience">Twoje doświadczenie ze słuchaniem</string>
     <string name="default_replay_holder">Słuchacz BitChord</string>
     <string name="member_since">Członek od</string>
-    <string name="import_spotify">Importuj z Spotify</string>
-    <string name="import_spotify_subtitle">Z linku do playlisty</string>
     <string name="search_library_empty">Szukaj utworów w folderze muzyki lokalnej.</string>
     <string name="search_library_hint">Utwory, wykonawcy i albumy</string>
     <string name="search_library_no_results">NIC w muzyce lokalnej nie pasuje do „%1$s”.</string>
@@ -207,6 +192,4 @@
     <string name="queue_download">Pobierz</string>
     <string name="queue_selection_remove">Usuń</string>
     <string name="queue_add_all_to_playlist">Dodaj wszystkie do playlisty</string>
-    <string name="mixes_yours">Twoje miksy</string>
-    <string name="mixes_none">Nie ma jeszcze miksów. Słuchaj dalej, a YouTube Music przygotuje je dla Ciebie.</string>
 </resources>
