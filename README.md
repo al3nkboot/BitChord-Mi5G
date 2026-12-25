@@ -49,6 +49,15 @@ https://github.com/al3nkboot/BitChord-Mi5G/releases
 
 لتثبيت الملف يلزمك السماح بتثبيت التطبيقات من مصادر غير معروفة. اختر ملف المعالج ذي الستين وأربعة بت لمعظم الهواتف الحديثة، أو الملف الشامل إن لم تكن متأكدًا.
 
+ملفات الإصدار الحالي 0.2.2:
+
+- للهواتف الحديثة:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/BitChord-Mi5G-0.2.2-arm64.apk
+- النسخة الشاملة لكل الأجهزة:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/BitChord-Mi5G-0.2.2-universal.apk
+- ملف البصمات للتحقق من سلامة التنزيل:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/SHA256SUMS
+
 ## الشكر والترخيص
 
 هذا المشروع مبني على مشروع بيت كورد الأصلي وفريق المساهمين فيه، وكل الفضل في الأصل لهم:
@@ -86,7 +95,10 @@ Explore, Radio, Spotify, Discord Rich Presence, Last.fm / ListenBrainz scrobblin
 
 **What is new in 0.2.2:** login data is now always stored encrypted, leftover code from previously removed features was cleaned out, and the download size is slightly smaller.
 
-**Download (latest: Lite 0.2.2):** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones.
+**Download (latest: Lite 0.2.2):** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones:
+- arm64: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/BitChord-Mi5G-0.2.2-arm64.apk
+- universal: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/BitChord-Mi5G-0.2.2-universal.apk
+- checksums: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.2.2/SHA256SUMS
 
 **License and credit:** all credit goes to the upstream [BitChord](https://github.com/TeamBitChord/BitChord) authors and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), unchanged from upstream; it is a modified version, and the changes are recorded in the git history. Not affiliated with YouTube or Google.
 
