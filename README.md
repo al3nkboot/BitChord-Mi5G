@@ -36,7 +36,13 @@ BitChord Mi5G
 
 تحفظ النسخة الاحتياطية الإعدادات وسجل الاستماع فقط، في مجلد مخفي لا يراه غير التطبيق. لا تُحفظ فيها الأغاني المنزّلة نفسها، ويمكنك إعادة تنزيلها.
 
-## التنزيل
+## الجديد في 0.2.2
+
+- بيانات دخولك صارت محفوظة بتشفير دائمًا وفي كل الأحوال، وهذا أكثر أمانًا لحسابك.
+- أُزيل ما تبقّى من أكواد الميزات المحذوفة سابقًا، فصار التطبيق أنظف.
+- صار حجم ملف التطبيق أصغر قليلًا.
+
+## التنزيل — أحدث إصدار 0.2.2
 
 حمّل ملف التثبيت من صفحة الإصدارات:
 https://github.com/al3nkboot/BitChord-Mi5G/releases
@@ -45,8 +51,8 @@ https://github.com/al3nkboot/BitChord-Mi5G/releases
 
 ## الشكر والترخيص
 
-هذا المشروع مبني على مشروع بيت كورد الأصلي لصاحبه كوشاغرا سينغ وفريق المساهمين فيه، وكل الفضل في الأصل لهم:
-https://github.com/kushagrasinghx/BitChord
+هذا المشروع مبني على مشروع بيت كورد الأصلي وفريق المساهمين فيه، وكل الفضل في الأصل لهم:
+https://github.com/TeamBitChord/BitChord
 
 المشروع مرخّص برخصة جنو العامة الإصدار الثالث، ونص الرخصة محفوظ كما هو في ملف الرخصة. هذه نسخة معدّلة من الأصل، والتعديلات موثّقة في سجل الإيداعات في هذا المستودع، والشيفرة المصدرية متاحة لكل من يحصل على التطبيق.
 
@@ -63,7 +69,7 @@ https://paypal.me/Midroid5G
 
 # BitChord Mi5G Lite
 
-A lightweight, modified fork of the open-source [BitChord](https://github.com/kushagrasinghx/BitChord) music player, focused on downloading music and playing it offline rather than on online content.
+A lightweight, modified fork of the open-source [BitChord](https://github.com/TeamBitChord/BitChord) music player, focused on downloading music and playing it offline rather than on online content.
 
 **What Lite is**
 - Home, Library and Search only; downloads come first in the Library.
@@ -78,8 +84,10 @@ A lightweight, modified fork of the open-source [BitChord](https://github.com/ku
 **What was removed**
 Explore, Radio, Spotify, Discord Rich Presence, Last.fm / ListenBrainz scrobbling, Listen Together, Wear OS and the upstream update check. Replay is kept.
 
-**Download:** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones.
+**What is new in 0.2.2:** login data is now always stored encrypted, leftover code from previously removed features was cleaned out, and the download size is slightly smaller.
 
-**License and credit:** all credit goes to the upstream [BitChord](https://github.com/kushagrasinghx/BitChord) authors and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), unchanged from upstream; it is a modified version, and the changes are recorded in the git history. Not affiliated with YouTube or Google.
+**Download (latest: Lite 0.2.2):** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones.
+
+**License and credit:** all credit goes to the upstream [BitChord](https://github.com/TeamBitChord/BitChord) authors and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), unchanged from upstream; it is a modified version, and the changes are recorded in the git history. Not affiliated with YouTube or Google.
 
 **Support:** [PayPal](https://paypal.me/Midroid5G) — @midroid5G
