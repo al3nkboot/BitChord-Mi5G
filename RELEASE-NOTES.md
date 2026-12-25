@@ -1,5 +1,42 @@
 <div dir="rtl">
 
+# الإصدار ٠٫٣٫٠
+
+- **غلاف بملء الشاشة:** على الجهاز اللوحي وفي الوضع الأفقي صار غلاف الأغنية يكبر ويملأ الشاشة، مع خلفية متحركة ناعمة تأخذ ألوان الغلاف.
+- **خلفية متحركة في كل الصفحات:** في الوضع الأفقي وعلى الجهاز اللوحي تظهر الخلفية المتحركة خلف جميع أقسام المشغّل، وليست مقصورة على الصفحة الرئيسية.
+- **كلمات أدق:** الأسطر التي فيها ملاحظة موسيقية فقط في كلمات يوتيوب ميوزك تُعامل الآن كفواصل موسيقية بدل أسطر غنائية، فلا تختل مزامنة الكلمات.
+- **ملاحظات:** هذا الإصدار يضيف ميزتين من المشروع الأصلي بعد مراجعتهما، ويبقى التركيز على التنزيل والتشغيل بدون إنترنت.
+
+## ملفات التحميل
+
+- للهواتف الحديثة (ستين وأربعة بت):
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-arm64.apk
+- النسخة الشاملة لكل الأجهزة:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-universal.apk
+- ملف البصمات للتحقق من سلامة التنزيل:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/SHA256SUMS
+
+الملفان موقّعان بنفس مفتاح الإصدارات السابقة، فيركّبان فوقها مباشرة بدون حذف التطبيق.
+
+## الدعم
+
+لدعم صاحب هذه النسخة @midroid5G:
+https://paypal.me/Midroid5G
+
+</div>
+
+---
+
+## 0.3.0 (English)
+
+- Full-screen cover art on tablets and in landscape, with a live mesh backdrop coloured from the artwork.
+- The mesh backdrop now sits behind every player pane in landscape and on tablets.
+- YouTube Music note-only lyric lines are treated as instrumental breaks instead of sung lines.
+
+**Files:** `BitChord-Mi5G-0.3.0-arm64.apk` (most modern phones), `BitChord-Mi5G-0.3.0-universal.apk` and `SHA256SUMS`, attached to this release. Signed with the same key as the previous releases.
+
+<div dir="rtl">
+
 # الإصدار ٠٫٢٫٢
 
 - **بيانات دخولك محفوظة بتشفير دائمًا:** صارت بيانات تسجيل الدخول تُحفظ مشفّرة في كل الأحوال، وهذا أكثر أمانًا لحسابك.
