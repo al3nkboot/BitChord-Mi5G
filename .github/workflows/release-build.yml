@@ -29,13 +29,20 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Set up Android SDK
-      uses: android-actions/setup-android@v3
+    # The ubuntu-latest image already ships the Android SDK (ANDROID_HOME)
+    # and cmdline-tools, so setup-android is not needed. The old
+    # android-actions/setup-android@v3 step was removed: it runs
+    # `sdkmanager tools`, a package that no longer exists, and failed the
+    # job before any build step ran.
+    - name: Accept Android SDK licenses
+      run: |
+        yes | sdkmanager --licenses > /dev/null 2>&1 || \
+          echo "::warning::sdkmanager not runnable — relying on licenses already accepted in the runner image"
 
     # Versions mirror the project's local SDK: compileSdk 37, CMake 3.22.1
     # (externalNativeBuild), AGP 8.10.1's default NDK 27.0.12077973.
     # Non-fatal on purpose: AGP auto-downloads any SDK component that is
-    # still missing (licenses are accepted by setup-android), so a renamed
+    # still missing (licenses are accepted in the step above), so a renamed
     # sdkmanager package must not fail the whole build.
     - name: Install SDK packages (platform 37, CMake, NDK)
       run: |
