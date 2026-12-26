@@ -1408,4 +1408,7 @@
     <string name="download_recovery_channel_description">Melanjutkan unduhan yang terputus karena mulai ulang</string>
     <string name="download_recovery_title">Melanjutkan unduhan</string>
     <string name="download_recovery_text">Memeriksa antrean yang terputus</string>
+    <string name="lock_screen_player">Pemutar di atas layar kunci</string>
+    <string name="lock_screen_player_subtitle">Jeda atau lewati lagu tanpa membuka kunci ponsel</string>
+    <string name="lock_screen_player_needs_permission_subtitle">Memerlukan izin “Tampil di atas aplikasi lain” — ketuk untuk memberikan</string>
 </resources>

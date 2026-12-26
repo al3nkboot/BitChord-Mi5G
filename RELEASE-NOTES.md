@@ -1,5 +1,47 @@
 <div dir="rtl">
 
+# الإصدار ٠٫٤٫٠
+
+- **مشغّل فوق شاشة القفل:** فعّله من الإعدادات لتوقيف الأغنية أو تخطيها دون فتح قفل هاتفك، وسيطلب إذن العرض فوق التطبيقات عند التفعيل فقط.
+- **بحث في مكتبتك:** حقل بحث جديد أعلى صفحة المكتبة يرشّح قوائمك وتنزيلاتك أثناء الكتابة، مع عرض النتائج قائمةً مرتبة.
+- **عرض القائمة في المكتبة:** صار بإمكانك تبديل صفحة أي رف بين بطاقات شبكية وصفوف قائمة من زر العرض أعلى الصفحة.
+- **تخزين مؤقت أذكى:** صار التطبيق يكيّف حجم التخزين المؤقت مع سرعة شبكتك وكونها محدودة البيانات، فلا يهدر بياناتك على صوت قد لا تسمعه.
+- **كلمات من ملف بجانب الأغنية:** إذا وُجد ملف كلمات بنفس اسم الأغنية وبجانبها على جهازك يعرضه التطبيق دون إنترنت.
+- **ملاحظات:** يشمل هذا الإصدار كل ما جاء في الإصدار ٠٫٣٫٠ أيضًا، مثل الغلاف بملء الشاشة والخلفية المتحركة وكلمات يوتيوب ميوزك الأدق.
+
+## ملفات التحميل
+
+- للهواتف الحديثة (ستين وأربعة بت):
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-arm64.apk
+- النسخة الشاملة لكل الأجهزة:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-universal.apk
+- ملف البصمات للتحقق من سلامة التنزيل:
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/SHA256SUMS
+
+الملفان موقّعان بنفس مفتاح الإصدارات السابقة، فيركّبان فوقها مباشرة بدون حذف التطبيق.
+
+## الدعم
+
+لدعم صاحب هذه النسخة @midroid5G:
+https://paypal.me/Midroid5G
+
+</div>
+
+---
+
+## 0.4.0 (English)
+
+- Lock-screen player: enable it in Settings to pause or skip without unlocking your phone; the overlay permission is asked for only when you turn it on.
+- Library search: a search field at the top of the Library filters your playlists and downloads as you type, with results as a tidy list.
+- Library list view: any shelf's page can switch between grid cards and list rows from the view button at its top.
+- Smart buffering: the player now sizes its buffer to your network's speed and metered state, so it stops spending data on audio you may never hear.
+- Lyrics from a file beside the song: an .lrc file named after a local track is now shown, offline.
+- This release also includes everything from 0.3.0.
+
+**Files:** `BitChord-Mi5G-0.4.0-arm64.apk` (most modern phones), `BitChord-Mi5G-0.4.0-universal.apk` and `SHA256SUMS`, attached to this release. Signed with the same key as the previous releases.
+
+<div dir="rtl">
+
 # الإصدار ٠٫٣٫٠
 
 - **غلاف بملء الشاشة:** على الجهاز اللوحي وفي الوضع الأفقي صار غلاف الأغنية يكبر ويملأ الشاشة، مع خلفية متحركة ناعمة تأخذ ألوان الغلاف.

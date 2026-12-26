@@ -1447,4 +1447,7 @@
     <string name="download_recovery_channel_description">מחדש הורדות שנקטעו בהפעלה מחדש</string>
     <string name="download_recovery_title">מחדש הורדות</string>
     <string name="download_recovery_text">בודק את התור שנקטע</string>
+    <string name="lock_screen_player">נגן מעל מסך הנעילה</string>
+    <string name="lock_screen_player_subtitle">השהה או דלג על הרצועה מבלי לפתוח את נעילת הטלפון</string>
+    <string name="lock_screen_player_needs_permission_subtitle">נדרשת הרשאת «הצגה מעל אפליקציות אחרות» — הקש כדי להעניק אותה</string>
 </resources>

@@ -2,6 +2,7 @@ package com.music.bitchord.playback
 
 import android.app.PendingIntent
 import android.content.Context
+import android.net.ConnectivityManager
 import android.content.Intent
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -7184,17 +7185,32 @@ class PlaybackService : MediaLibraryService() {
      *    Resuming is given more room than starting: a stall means the network
      *    is genuinely struggling, and coming back with a second of audio in
      *    hand only buys the next stall.
+     *
+     * The numbers themselves now come from [SmartBuffering], chosen per
+     * player build from the bandwidth meter's running estimate and the
+     * active network's metered flag: the tuning above is its standard
+     * profile, a metered or slow link gets a smaller ceiling and shorter
+     * read-ahead so it stops spending data on audio that may never play,
+     * and a fast unmetered link gets a larger ceiling. The back buffer
+     * stays out of the profiles for the reason given above.
      */
-    private fun farBufferingLoadControl() = DefaultLoadControl.Builder()
-        .setBufferDurationsMs(
-            DefaultLoadControl.DEFAULT_MIN_BUFFER_MS,
-            /* maxBufferMs = */ FAR_BUFFER_MS,
-            /* bufferForPlaybackMs = */ START_PLAYBACK_MS,
-            /* bufferForPlaybackAfterRebufferMs = */ RESUME_PLAYBACK_MS,
+    private fun farBufferingLoadControl(): DefaultLoadControl {
+        val profile = SmartBuffering.profileFor(
+            bitrateEstimateBps = DefaultBandwidthMeter.getSingletonInstance(this).bitrateEstimate,
+            metered = (getSystemService(CONNECTIVITY_SERVICE) as? ConnectivityManager)
+                ?.isActiveNetworkMetered ?: false,
         )
-        .setTargetBufferBytes(FAR_BUFFER_BYTES)
-        .setBackBuffer(/* backBufferDurationMs = */ BACK_BUFFER_MS, /* retainBackBufferFromKeyframe = */ true)
-        .build()
+        return DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                profile.minBufferMs,
+                profile.maxBufferMs,
+                profile.bufferForPlaybackMs,
+                profile.bufferForPlaybackAfterRebufferMs,
+            )
+            .setTargetBufferBytes(profile.targetBufferBytes)
+            .setBackBuffer(/* backBufferDurationMs = */ BACK_BUFFER_MS, /* retainBackBufferFromKeyframe = */ true)
+            .build()
+    }
 
     /**
      * Renderers whose audio sink only skips silence worth skipping.

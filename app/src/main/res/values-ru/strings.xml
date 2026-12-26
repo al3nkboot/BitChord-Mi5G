@@ -1481,4 +1481,7 @@
     <string name="download_recovery_channel_description">Возобновляет загрузки, прерванные перезапуском</string>
     <string name="download_recovery_title">Возобновление загрузок</string>
     <string name="download_recovery_text">Проверка прерванной очереди</string>
+    <string name="lock_screen_player">Плеер поверх экрана блокировки</string>
+    <string name="lock_screen_player_subtitle">Ставьте на паузу или пропускайте трек, не разблокируя телефон</string>
+    <string name="lock_screen_player_needs_permission_subtitle">Нужно разрешение «Поверх других приложений» — нажмите, чтобы выдать его</string>
 </resources>

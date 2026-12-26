@@ -240,6 +240,7 @@ fun SettingsScreen(
     val automixPerformance by AppSettings.automixPerformanceMode.collectAsStateWithLifecycle()
     val skipSilence by AppSettings.skipSilence.collectAsStateWithLifecycle()
     val sleepTimerFadeOut by AppSettings.sleepTimerFadeOut.collectAsStateWithLifecycle()
+    val lockScreenPlayer by AppSettings.lockScreenPlayer.collectAsStateWithLifecycle()
     val dolbyAtmos by AppSettings.dolbyAtmos.collectAsStateWithLifecycle()
     val directSourceStream by AppSettings.directSourceStream.collectAsStateWithLifecycle()
     // A property of the hardware, so it is read once rather than remembered
@@ -929,6 +930,43 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setSleepTimerFadeOut(!sleepTimerFadeOut) },
+                )
+            }
+            val lockScreenPlayerTitle = stringResource(R.string.lock_screen_player)
+            row(lockScreenPlayerTitle, "lock", "overlay") {
+                // The switch is the ask: turning it on without the overlay
+                // permission sends the listener to the system's grant screen
+                // rather than failing silently later, and the row says which
+                // of the two states it is in.
+                val overlayGranted = Settings.canDrawOverlays(context)
+                val toggleLockScreenPlayer = { on: Boolean ->
+                    AppSettings.setLockScreenPlayer(on)
+                    if (on && !Settings.canDrawOverlays(context)) {
+                        runCatching {
+                            context.startActivity(
+                                Intent(
+                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                    Uri.parse("package:${context.packageName}"),
+                                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    }
+                }
+                SettingsRow(
+                    icon = SfIcons.Lock,
+                    title = lockScreenPlayerTitle,
+                    subtitle = if (overlayGranted) {
+                        stringResource(R.string.lock_screen_player_subtitle)
+                    } else {
+                        stringResource(R.string.lock_screen_player_needs_permission_subtitle)
+                    },
+                    trailing = {
+                        IosSwitch(
+                            checked = lockScreenPlayer,
+                            onCheckedChange = toggleLockScreenPlayer,
+                        )
+                    },
+                    onClick = { toggleLockScreenPlayer(!lockScreenPlayer) },
                 )
             }
             val spatialAudioTitle = stringResource(R.string.spatial_audio)

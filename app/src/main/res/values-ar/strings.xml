@@ -732,6 +732,9 @@
     <string name="start_sleep_timer">بدء المؤقت</string>
     <string name="sleep_timer_fade_out">التلاشي قبل الإيقاف</string>
     <string name="sleep_timer_fade_out_subtitle">يخفض مستوى الصوت تدريجيًا خلال آخر 30 ثانية</string>
+    <string name="lock_screen_player">المشغّل فوق شاشة القفل</string>
+    <string name="lock_screen_player_subtitle">إيقاف الأغنية أو تخطيها دون فتح قفل الهاتف</string>
+    <string name="lock_screen_player_needs_permission_subtitle">يحتاج إذن «العرض فوق التطبيقات الأخرى» — اضغط لمنحه</string>
     <string name="sources_no_lossless">لا يمكن لأي مصدر مفعّل توفير صوت دون فقدان. أضف إضافة لتشغيل ملفات دون فقدان من دون تحويل.</string>
     <string name="sources_order_footer">إذا لم يتوفر مقطع في مصدر أو تعذّر الوصول إليه، يجرّب BitChord المصدر التالي. ويمكن للمصادر الأعلى من YouTube أن تستبدل تسجيله عندما تعيد نسخة أفضل.</string>
     <string name="sources_order_header">المصادر، تُجرَّب بهذا الترتيب</string>

@@ -101,7 +101,31 @@ object EmbeddedLyrics {
     /** The raw LRC text for the file, preferring this app's word-timed field. */
     private fun read(context: Context, uri: Uri): String? =
         sidecar(uri.path.takeIf { uri.scheme == "file" })
+            ?: namedSidecar(uri.path.takeIf { uri.scheme == "file" })
             ?: open(context, uri)?.use { fromBytes(it.readAtMost(MAX_TAG_BYTES)) }
+
+    /**
+     * A `.lrc` file named after the audio file itself, sitting beside it —
+     * `song.mp3` reads `song.lrc`. That is the naming every other player and
+     * every lyrics tool a listener already has uses for a local file, and it
+     * is how lyrics travel with a device library that this app did not
+     * download: no tag inside the container, and no network to ask. Tried
+     * before the container read, because a sidecar the listener put there on
+     * purpose outranks whatever a tagger once wrote inside the file.
+     */
+    internal fun namedSidecar(path: String?): String? {
+        val audio = path?.let(::File)?.takeIf { it.isFile } ?: return null
+        if (audio.name.endsWith(".m3u8", ignoreCase = true)) return null
+        val base = audio.name.substringBeforeLast('.', "")
+        if (base.isEmpty()) return null
+        val file = File(audio.parentFile ?: return null, "$base.lrc")
+        // Bounded like [sidecar]: the size on disk is all that says how big one is.
+        if (!file.isFile || file.length() !in 1..MAX_TAG_BYTES.toLong()) return null
+        return runCatching { file.readText() }
+            .onFailure { Log.d(TAG, "could not read $file: ${it.message}") }
+            .getOrNull()
+            ?.takeIf { it.isNotBlank() }
+    }
 
     /**
      * The `lyrics.lrc` written next to the offline package playlist at [path].

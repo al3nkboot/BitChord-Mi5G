@@ -252,6 +252,15 @@ object AppSettings {
     val offlineMode = MutableStateFlow(false)
 
     /**
+     * A small player drawn over the lock screen, so the track can be paused
+     * or skipped without unlocking the phone. Off by default, and it needs
+     * the overlay permission on top of the switch: the switch is what asks
+     * for it, by sending the listener to the system's grant screen — never
+     * a prompt at launch. See LockScreenOverlay.
+     */
+    val lockScreenPlayer = MutableStateFlow(false)
+
+    /**
      * A preset over the visual-effect switches: turns off blur, glass,
      * animated backgrounds, artwork colour blending and animated artwork.
      * Off by default; the values it overrides are saved so turning it off
@@ -975,6 +984,7 @@ object AppSettings {
         downloadQuality.value = readDownloadQuality()
         wifiOnlyDownloads.value = prefs.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         offlineMode.value = prefs.getBoolean(KEY_OFFLINE_MODE, false)
+        lockScreenPlayer.value = prefs.getBoolean(KEY_LOCK_SCREEN_PLAYER, false)
         lightPerformanceMode.value = prefs.getBoolean(KEY_LIGHT_PERFORMANCE_MODE, false)
         exportDownloads.value = prefs.getBoolean(KEY_EXPORT_DOWNLOADS, false)
         syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
@@ -1269,6 +1279,11 @@ object AppSettings {
     fun setOfflineMode(value: Boolean) {
         offlineMode.value = value
         prefs.edit().putBoolean(KEY_OFFLINE_MODE, value).apply()
+    }
+
+    fun setLockScreenPlayer(value: Boolean) {
+        lockScreenPlayer.value = value
+        prefs.edit().putBoolean(KEY_LOCK_SCREEN_PLAYER, value).apply()
     }
 
     /**
@@ -2135,6 +2150,7 @@ object AppSettings {
     private const val KEY_QUALITY_DOWNLOAD = "audio_quality_download"
     private const val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
     private const val KEY_OFFLINE_MODE = "offline_mode"
+    private const val KEY_LOCK_SCREEN_PLAYER = "lock_screen_player"
     private const val KEY_LIGHT_PERFORMANCE_MODE = "light_performance_mode"
     private const val KEY_LIGHT_PREV_REDUCE_ANIMATION = "light_prev_reduce_animation"
     private const val KEY_LIGHT_PREV_REDUCE_DYNAMIC_BLUR = "light_prev_reduce_dynamic_blur"
