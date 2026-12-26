@@ -36,27 +36,30 @@ BitChord Mi5G
 
 تحفظ النسخة الاحتياطية الإعدادات وسجل الاستماع فقط، في مجلد مخفي لا يراه غير التطبيق. لا تُحفظ فيها الأغاني المنزّلة نفسها، ويمكنك إعادة تنزيلها.
 
-## الجديد في 0.3.0
+## الجديد في 0.4.0
 
-- **غلاف بملء الشاشة:** على الجهاز اللوحي وفي الوضع الأفقي صار غلاف الأغنية يكبر ويملأ الشاشة، مع خلفية متحركة ناعمة تأخذ ألوان الغلاف.
-- **خلفية متحركة في كل الصفحات:** في الوضع الأفقي وعلى الجهاز اللوحي تظهر الخلفية المتحركة خلف جميع أقسام المشغّل، وليست مقصورة على الصفحة الرئيسية.
-- **كلمات أدق:** الأسطر التي فيها ملاحظة موسيقية فقط في كلمات يوتيوب ميوزك تُعامل الآن كفواصل موسيقية بدل أسطر غنائية، فلا تختل مزامنة الكلمات.
+- **مشغّل فوق شاشة القفل:** فعّله من الإعدادات لتوقيف الأغنية أو تخطيها دون فتح قفل هاتفك، وسيطلب إذن العرض فوق التطبيقات عند التفعيل فقط.
+- **بحث في مكتبتك:** حقل بحث جديد أعلى صفحة المكتبة يرشّح قوائمك وتنزيلاتك أثناء الكتابة، مع عرض النتائج قائمةً مرتبة.
+- **عرض القائمة في المكتبة:** صار بإمكانك تبديل صفحة أي رف بين بطاقات شبكية وصفوف قائمة من زر العرض أعلى الصفحة.
+- **تخزين مؤقت أذكى:** صار التطبيق يكيّف حجم التخزين المؤقت مع سرعة شبكتك وكونها محدودة البيانات، فلا يهدر بياناتك على صوت قد لا تسمعه.
+- **كلمات من ملف بجانب الأغنية:** إذا وُجد ملف كلمات بنفس اسم الأغنية وبجانبها على جهازك يعرضه التطبيق دون إنترنت.
+- ويشمل هذا الإصدار كل ما جاء في الإصدار السابق: الغلاف بملء الشاشة على الجهاز اللوحي والوضع الأفقي، والخلفية المتحركة، وكلمات أدق.
 
-## التنزيل — أحدث إصدار 0.3.0
+## التنزيل — أحدث إصدار 0.4.0
 
 حمّل ملف التثبيت من صفحة الإصدارات:
 https://github.com/al3nkboot/BitChord-Mi5G/releases
 
 لتثبيت الملف يلزمك السماح بتثبيت التطبيقات من مصادر غير معروفة. اختر ملف المعالج ذي الستين وأربعة بت لمعظم الهواتف الحديثة، أو الملف الشامل إن لم تكن متأكدًا.
 
-ملفات الإصدار الحالي 0.3.0:
+ملفات الإصدار الحالي 0.4.0:
 
 - للهواتف الحديثة:
-https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-arm64.apk
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-arm64.apk
 - النسخة الشاملة لكل الأجهزة:
-https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-universal.apk
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-universal.apk
 - ملف البصمات للتحقق من سلامة التنزيل:
-https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/SHA256SUMS
+https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/SHA256SUMS
 
 ## الشكر والترخيص
 
@@ -93,12 +96,12 @@ A lightweight, modified fork of the open-source [BitChord](https://github.com/Te
 **What was removed**
 Explore, Radio, Spotify, Discord Rich Presence, Last.fm / ListenBrainz scrobbling, Listen Together, Wear OS and the upstream update check. Replay is kept.
 
-**What is new in 0.2.2:** login data is now always stored encrypted, leftover code from previously removed features was cleaned out, and the download size is slightly smaller.
+**What is new in 0.4.0:** a lock-screen player you enable in Settings (the overlay permission is asked for only then), search and a list view in the Library, smart buffering that adapts to your network, and lyrics read from an .lrc file beside a local song. It also includes everything from 0.3.0.
 
-**Download (latest: Lite 0.3.0):** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones:
-- arm64: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-arm64.apk
-- universal: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/BitChord-Mi5G-0.3.0-universal.apk
-- checksums: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.3.0/SHA256SUMS
+**Download (latest: Lite 0.4.0):** [Releases](https://github.com/al3nkboot/BitChord-Mi5G/releases). Pick the arm64 APK for most modern phones:
+- arm64: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-arm64.apk
+- universal: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/BitChord-Mi5G-0.4.0-universal.apk
+- checksums: https://github.com/al3nkboot/BitChord-Mi5G/releases/download/v0.4.0/SHA256SUMS
 
 **License and credit:** all credit goes to the upstream [BitChord](https://github.com/TeamBitChord/BitChord) authors and contributors. This fork is licensed under the [GNU GPL v3](LICENSE), unchanged from upstream; it is a modified version, and the changes are recorded in the git history. Not affiliated with YouTube or Google.
 

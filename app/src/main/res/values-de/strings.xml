@@ -1437,4 +1437,7 @@
     <string name="download_recovery_channel_description">Setzt Downloads fort, die durch einen Neustart unterbrochen wurden</string>
     <string name="download_recovery_title">Downloads werden fortgesetzt</string>
     <string name="download_recovery_text">Unterbrochene Warteschlange wird geprüft</string>
+    <string name="lock_screen_player">Player über dem Sperrbildschirm</string>
+    <string name="lock_screen_player_subtitle">Pausiere oder überspringe den Titel, ohne das Telefon zu entsperren</string>
+    <string name="lock_screen_player_needs_permission_subtitle">Benötigt die Berechtigung „Über anderen Apps anzeigen“ — tippe, um sie zu erteilen</string>
 </resources>

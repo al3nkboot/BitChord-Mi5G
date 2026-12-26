@@ -131,6 +131,10 @@
     <string name="clear_search">Clear search</string>
     <string name="downloaded">Downloaded</string>
     <string name="library">Library</string>
+    <string name="library_grid_view">Grid view</string>
+    <string name="library_list_view">List view</string>
+    <string name="library_no_results">Nothing in your library matches “%1$s”.</string>
+    <string name="library_search_hint">Search your library</string>
     <string name="library_sign_in_description">Sign in to your Google account to see your liked songs, playlists, and YouTube Music history.</string>
     <string name="new_playlist">New playlist</string>
     <string name="on_device">On Device</string>

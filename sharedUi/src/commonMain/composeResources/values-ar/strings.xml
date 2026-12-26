@@ -131,6 +131,10 @@
     <string name="clear_search">مسح البحث</string>
     <string name="downloaded">تم التنزيل</string>
     <string name="library">المكتبة</string>
+    <string name="library_grid_view">عرض الشبكة</string>
+    <string name="library_list_view">عرض القائمة</string>
+    <string name="library_no_results">لا شيء في مكتبتك يطابق «%1$s».</string>
+    <string name="library_search_hint">ابحث في مكتبتك</string>
     <string name="library_sign_in_description">سجّل الدخول إلى حساب Google لعرض الأغاني التي أعجبتك وقوائم التشغيل وسجل YouTube Music.</string>
     <string name="new_playlist">قائمة تشغيل جديدة</string>
     <string name="on_device">على الجهاز</string>

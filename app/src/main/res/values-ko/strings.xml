@@ -1284,4 +1284,7 @@
     <string name="download_recovery_channel_description">다시 시작으로 중단된 다운로드를 재개합니다</string>
     <string name="download_recovery_title">다운로드를 재개하는 중</string>
     <string name="download_recovery_text">중단된 대기열 확인 중</string>
+    <string name="lock_screen_player">잠금 화면 위 플레이어</string>
+    <string name="lock_screen_player_subtitle">휴대전화 잠금을 해제하지 않고 일시 정지하거나 건너뛸 수 있습니다</string>
+    <string name="lock_screen_player_needs_permission_subtitle">‘다른 앱 위에 표시’ 권한이 필요합니다 — 탭하여 허용하세요</string>
 </resources>

@@ -1437,4 +1437,7 @@
     <string name="download_recovery_channel_description">रीस्टार्ट से रुके डाउनलोड फिर शुरू हो रहे हैं</string>
     <string name="download_recovery_title">डाउनलोड फिर शुरू हो रहे हैं</string>
     <string name="download_recovery_text">रुकी कतार की जाँच हो रही है</string>
+    <string name="lock_screen_player">लॉक स्क्रीन के ऊपर प्लेयर</string>
+    <string name="lock_screen_player_subtitle">फ़ोन अनलॉक किए बिना ट्रैक को रोकें या छोड़ें</string>
+    <string name="lock_screen_player_needs_permission_subtitle">“अन्य ऐप्स के ऊपर दिखाएँ” अनुमति आवश्यक है — देने के लिए टैप करें</string>
 </resources>

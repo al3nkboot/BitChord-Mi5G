@@ -1414,4 +1414,7 @@
     <string name="download_recovery_channel_description">ดำเนินการดาวน์โหลดที่ถูกขัดจังหวะโดยการรีสตาร์ตต่อ</string>
     <string name="download_recovery_title">กำลังดำเนินการดาวน์โหลดต่อ</string>
     <string name="download_recovery_text">กำลังตรวจสอบคิวที่ถูกขัดจังหวะ</string>
+    <string name="lock_screen_player">เครื่องเล่นเหนือหน้าจอล็อก</string>
+    <string name="lock_screen_player_subtitle">หยุดชั่วคราวหรือข้ามเพลงได้โดยไม่ต้องปลดล็อกโทรศัพท์</string>
+    <string name="lock_screen_player_needs_permission_subtitle">ต้องใช้สิทธิ์ “แสดงทับแอปอื่น” — แตะเพื่ออนุญาต</string>
 </resources>

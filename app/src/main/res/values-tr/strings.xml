@@ -1394,4 +1394,7 @@
     <string name="download_recovery_channel_description">Yeniden başlatmayla kesilen indirmeleri sürdürür</string>
     <string name="download_recovery_title">İndirmeler sürdürülüyor</string>
     <string name="download_recovery_text">Kesilen kuyruk denetleniyor</string>
+    <string name="lock_screen_player">Kilit ekranının üzerinde oynatıcı</string>
+    <string name="lock_screen_player_subtitle">Telefonun kilidini açmadan parçayı duraklatın veya atlayın</string>
+    <string name="lock_screen_player_needs_permission_subtitle">“Diğer uygulamaların üzerinde göster” izni gerekir — vermek için dokunun</string>
 </resources>

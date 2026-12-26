@@ -1408,4 +1408,7 @@
     <string name="download_recovery_channel_description">繼續因重新啟動而中斷的下載</string>
     <string name="download_recovery_title">正在繼續下載</string>
     <string name="download_recovery_text">正在檢查中斷的佇列</string>
+    <string name="lock_screen_player">鎖屏上方播放器</string>
+    <string name="lock_screen_player_subtitle">無需解鎖手機即可暫停或跳過曲目</string>
+    <string name="lock_screen_player_needs_permission_subtitle">需要「在其他應用上層顯示」權限 — 點按即可授予</string>
 </resources>

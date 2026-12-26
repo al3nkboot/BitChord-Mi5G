@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import com.music.bitchord.ui.components.ShelfRow
@@ -36,18 +38,23 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import com.music.bitchord.ui.forRtlScript
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.HomeShelf
@@ -60,6 +67,7 @@ import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.components.LIBRARY_GRID_SPACING
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
+import com.music.bitchord.ui.components.SearchField
 import com.music.bitchord.ui.components.PullToRefresh
 import com.music.bitchord.ui.components.SHELF_CARD_WIDTH
 import com.music.bitchord.ui.components.libraryGrid
@@ -128,6 +136,25 @@ fun LibraryScreen(
 ) {
     val pinnedPlaylists by AppUi.host.pinnedPlaylists.collectAsStateWithLifecycle()
     val onDevice = stringResource(Res.string.on_device)
+    // The library search: a filter over everything this page already holds —
+    // the folder links, the on-device shelf and the account shelves — rather
+    // than a second fetch. While it is non-blank the page is its results and
+    // nothing else, drawn as rows: the list view a shelf of cards can't give.
+    var query by remember { mutableStateOf("") }
+    val trimmedQuery = query.trim()
+    val searchResults = remember(trimmedQuery, state, deviceItems, links) {
+        if (trimmedQuery.isEmpty()) {
+            emptyList()
+        } else {
+            val shelves = (state as? UiState.Success)?.data?.shelves.orEmpty()
+            (links.map { it.item } + deviceItems + shelves.flatMap { it.items })
+                .filter {
+                    it.title.contains(trimmedQuery, ignoreCase = true) ||
+                        it.subtitle.contains(trimmedQuery, ignoreCase = true)
+                }
+                .distinctBy { it.browseId ?: it.videoId ?: it.title }
+        }
+    }
     PullToRefresh(
         refreshing = refreshing,
         onRefresh = onRefresh,
@@ -154,6 +181,33 @@ fun LibraryScreen(
                         modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
                     )
                 }
+            }
+            item(key = "library_search") {
+                SearchField(
+                    query = query,
+                    onQueryChange = { query = it },
+                    onSubmit = {},
+                    placeholder = stringResource(Res.string.library_search_hint),
+                    modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 4.dp),
+                )
+            }
+            if (trimmedQuery.isNotEmpty()) {
+                if (searchResults.isEmpty()) {
+                    item(key = "library_search_empty") {
+                        MessageState(message = stringResource(Res.string.library_no_results, trimmedQuery))
+                    }
+                } else {
+                    val resultKeys = shelfCardKeys(searchResults)
+                    items(searchResults.size, key = { "search:${resultKeys[it]}" }) { index ->
+                        val item = searchResults[index]
+                        LibraryItemRow(
+                            item = item,
+                            onClick = { onShelfItemClick(item) },
+                            onLongPress = { onShelfItemLongPress(item) },
+                        )
+                    }
+                }
+                return@LazyColumn
             }
             if (links.isNotEmpty()) {
                 item(key = "links") { LibraryLinkList(links = links, onClick = onShelfItemClick) }
@@ -314,6 +368,57 @@ private val LINK_ICON_SIZE = 24.dp
 private val LINK_ICON_GAP = 16.dp
 
 /**
+ * One library entry as a row — thumbnail, title, subtitle — the list view of
+ * the same card the shelves draw as a square. Used by the library search's
+ * results and by [LibraryGridPage]'s list layout, so the two read as one.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@Composable
+internal fun LibraryItemRow(
+    item: ShelfItem,
+    onClick: () -> Unit,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .combinedClickable(onClick = onClick, onLongClick = onLongPress)
+            .padding(horizontal = PAGE_GUTTER, vertical = 8.dp),
+    ) {
+        AsyncImage(
+            model = item.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(56.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+        )
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (item.subtitle.isNotBlank()) {
+                Text(
+                    text = item.subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+/**
  * The one shelf on this page that can be written to: it leads with the tile
  * that creates a playlist, and holding a card gets rename and delete on top of
  * the queue actions every other shelf's menu offers.
@@ -443,35 +548,85 @@ fun LibraryGridPage(
     // more deliberate signal than a pin and is left to reorder the whole grid,
     // pinned cards included.
     val sortedShelf = shelf.pinnedFirst(pinnedPlaylists).sortedForLibrary(librarySort)
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        val grid = libraryGrid(maxWidth - PAGE_GUTTER * 2)
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(grid.columns),
-            state = gridState,
-            contentPadding = contentPadding,
-            horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-            modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+    // The same entries as cards or as rows, the reader's choice, kept for the
+    // life of the page. Rows are what a long shelf of near-identical covers
+    // wants: titles readable at a glance instead of under thumbnails.
+    var asList by remember { mutableStateOf(false) }
+    Column(modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_GUTTER),
+            horizontalArrangement = Arrangement.End,
         ) {
-            if (onNewPlaylist != null) {
-                item(key = "leading") {
-                    NewShelfCard(
-                        icon = BitChordIcons.Plus,
-                        label = stringResource(Res.string.new_playlist),
-                        subtitle = stringResource(Res.string.saved_to_youtube_music),
-                        onClick = onNewPlaylist,
-                        modifier = Modifier.fillMaxWidth(),
+            IconButton(onClick = { asList = false }) {
+                Icon(
+                    imageVector = BitChordIcons.GridView,
+                    contentDescription = stringResource(Res.string.library_grid_view),
+                    tint = if (asList) {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    } else {
+                        MaterialTheme.colorScheme.primary
+                    },
+                )
+            }
+            IconButton(onClick = { asList = true }) {
+                Icon(
+                    imageVector = BitChordIcons.ListView,
+                    contentDescription = stringResource(Res.string.library_list_view),
+                    tint = if (asList) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+            }
+        }
+        if (asList) {
+            val rowKeys = shelfCardKeys(sortedShelf.items)
+            LazyColumn(
+                contentPadding = contentPadding,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                items(sortedShelf.items.size, key = { "row:${rowKeys[it]}" }) { index ->
+                    val item = sortedShelf.items[index]
+                    LibraryItemRow(
+                        item = item,
+                        onClick = { onItemClick(item) },
+                        onLongPress = { onItemLongPress(item) },
                     )
                 }
             }
-            items(sortedShelf.items, key = { it.browseId ?: it.title }) { item ->
-                ShelfCard(
-                    item = item,
-                    onClick = { onItemClick(item) },
-                    onLongPress = { onItemLongPress(item) },
-                    modifier = Modifier.fillMaxWidth(),
-                    isPinned = item.browseId != null && item.browseId in pinnedPlaylists,
-                )
+            return@Column
+        }
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val grid = libraryGrid(maxWidth - PAGE_GUTTER * 2)
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(grid.columns),
+                state = gridState,
+                contentPadding = contentPadding,
+                horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
+                modifier = Modifier.padding(horizontal = PAGE_GUTTER),
+            ) {
+                if (onNewPlaylist != null) {
+                    item(key = "leading") {
+                        NewShelfCard(
+                            icon = BitChordIcons.Plus,
+                            label = stringResource(Res.string.new_playlist),
+                            subtitle = stringResource(Res.string.saved_to_youtube_music),
+                            onClick = onNewPlaylist,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+                items(sortedShelf.items, key = { it.browseId ?: it.title }) { item ->
+                    ShelfCard(
+                        item = item,
+                        onClick = { onItemClick(item) },
+                        onLongPress = { onItemLongPress(item) },
+                        modifier = Modifier.fillMaxWidth(),
+                        isPinned = item.browseId != null && item.browseId in pinnedPlaylists,
+                    )
+                }
             }
         }
     }

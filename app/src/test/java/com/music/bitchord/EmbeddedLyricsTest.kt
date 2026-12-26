@@ -269,6 +269,30 @@ class EmbeddedLyricsTest {
         assertNull(EmbeddedLyrics.sidecar(null))
     }
 
+    // ---- Named sidecars beside local files ---------------------------------
+
+    @Test
+    fun `a local file reads the lrc named after it`() {
+        val root = createTempDirectory("namedsidecar").toFile().also(File::deleteOnExit)
+        File(root, "song.mp3").writeBytes(byteArrayOf(1, 2, 3))
+        File(root, "song.lrc").writeText(lrc)
+        assertEquals(lrc, EmbeddedLyrics.namedSidecar(File(root, "song.mp3").path))
+    }
+
+    @Test
+    fun `a named sidecar is absent rather than wrong`() {
+        val root = createTempDirectory("namedsidecar").toFile().also(File::deleteOnExit)
+        File(root, "song.mp3").writeBytes(byteArrayOf(1, 2, 3))
+        // No .lrc at all, a blank one, and a playlist (packages use the other reader).
+        assertNull(EmbeddedLyrics.namedSidecar(File(root, "song.mp3").path))
+        File(root, "song.lrc").writeText("  \n")
+        assertNull(EmbeddedLyrics.namedSidecar(File(root, "song.mp3").path))
+        File(root, "playlist.m3u8").writeText("#EXTM3U\n")
+        File(root, "playlist.lrc").writeText(lrc)
+        assertNull(EmbeddedLyrics.namedSidecar(File(root, "playlist.m3u8").path))
+        assertNull(EmbeddedLyrics.namedSidecar(null))
+    }
+
     /** A package directory holding a playlist plus whatever [files] the case needs. */
     private fun packageDir(vararg files: Pair<String, String>): File {
         val root = createTempDirectory("offline").toFile().also(File::deleteOnExit)

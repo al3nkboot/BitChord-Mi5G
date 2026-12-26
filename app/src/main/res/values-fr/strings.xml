@@ -1443,4 +1443,7 @@
     <string name="download_recovery_channel_description">Reprend les téléchargements interrompus par un redémarrage</string>
     <string name="download_recovery_title">Reprise des téléchargements</string>
     <string name="download_recovery_text">Vérification de la file interrompue</string>
+    <string name="lock_screen_player">Lecteur par-dessus l\'écran de verrouillage</string>
+    <string name="lock_screen_player_subtitle">Mettez en pause ou passez le titre sans déverrouiller le téléphone</string>
+    <string name="lock_screen_player_needs_permission_subtitle">Nécessite l\'autorisation « Afficher par-dessus d\'autres applications » — touchez pour l\'accorder</string>
 </resources>
