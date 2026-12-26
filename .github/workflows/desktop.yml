@@ -7,8 +7,6 @@ name: Desktop
 # - Pushes to main and pull requests that touch web/: build all three and
 #   keep the installers as workflow artifacts (Actions → the run → Artifacts).
 # - Run workflow (workflow_dispatch): the same, on any branch.
-# - A published GitHub release: the same, versioned from its tag (v1.10 →
-#   1.10.0), and the installers are attached to that release.
 on:
   push:
     branches: [main]
@@ -20,8 +18,6 @@ on:
       - 'web/**'
       - '.github/workflows/desktop.yml'
   workflow_dispatch:
-  release:
-    types: [published]
 
 concurrency:
   group: desktop-${{ github.workflow }}-${{ github.ref }}
