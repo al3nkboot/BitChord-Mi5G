@@ -67,36 +67,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      # A release ships Listen Together and addon auth, so it needs the real
-      # addresses: the repository secrets VITE_PARTY_SERVER_URL and
-      # BITCHORD_ADDON_AUTH_URL, the values web/app/.env.local holds locally.
-      # Other builds fall back to a placeholder, as the Web workflow does.
-      - name: Check the release settings
-        if: github.event_name == 'release'
-        env:
-          PARTY: ${{ secrets.VITE_PARTY_SERVER_URL || vars.VITE_PARTY_SERVER_URL }}
-          AUTH: ${{ secrets.BITCHORD_ADDON_AUTH_URL }}
-        run: |
-          missing=0
-          if [ -z "$PARTY" ]; then echo "::error::Set the repository secret VITE_PARTY_SERVER_URL before releasing the desktop app."; missing=1; fi
-          if [ -z "$AUTH" ]; then echo "::error::Set the repository secret BITCHORD_ADDON_AUTH_URL before releasing the desktop app."; missing=1; fi
-          exit $missing
-
-      - name: Version from the release tag
-        if: github.event_name == 'release'
-        working-directory: web/desktop
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          version="${TAG#v}"
-          case "$version" in
-            *.*.*) ;;
-            *.*) version="$version.0" ;;
-            *) version="$version.0.0" ;;
-          esac
-          npm pkg set version="$version"
-          echo "Desktop version $version"
-
       - name: Typecheck
         run: pnpm --filter @bitchord/desktop typecheck
 
@@ -123,13 +93,3 @@ jobs:
             web/desktop/release/*.AppImage
             web/desktop/release/*.deb
           if-no-files-found: error
-
-      - name: Attach to the release
-        if: github.event_name == 'release'
-        working-directory: web/desktop/release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          shopt -s nullglob
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber *.exe *.dmg *.AppImage *.deb
