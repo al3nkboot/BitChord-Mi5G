@@ -2,6 +2,19 @@
 
 # النسخة الخفيفة من بيت كورد
 
+<p align="center">
+  <img src="Banner.png" width="720" alt="BitChord Mi5G">
+</p>
+
+[![Latest release](https://img.shields.io/github/v/release/al3nkboot/BitChord-Mi5G?label=release&color=2ea44f)](https://github.com/al3nkboot/BitChord-Mi5G/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/al3nkboot/BitChord-Mi5G/total?label=downloads&color=blue)](https://github.com/al3nkboot/BitChord-Mi5G/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/al3nkboot/BitChord-Mi5G/check.yml?label=CI)](https://github.com/al3nkboot/BitChord-Mi5G/actions/workflows/check.yml)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](#)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-green.svg)](LICENSE)
+[![PayPal Support](https://img.shields.io/badge/PayPal-Midroid5G-00457C?logo=paypal&logoColor=white)](https://paypal.me/Midroid5G)
+[![X @midroid5G](https://img.shields.io/badge/X-%40midroid5G-000000?logo=x&logoColor=white)](https://x.com/midroid5G)
+
 نسخة خفيفة ومعدّلة من المشغّل الموسيقي مفتوح المصدر الأصلي، صُنعت لمن يريد تطبيقًا سلسًا يركّز على الموسيقى المنزّلة والمحلية، لا على المحتوى عبر الإنترنت.
 
 الاسم الكامل للتطبيق:
